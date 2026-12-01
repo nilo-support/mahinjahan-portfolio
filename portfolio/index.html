@@ -4085,6 +4085,11 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
     transition: transform .42s cubic-bezier(.2, .8, .2, 1);
   }
   @media (prefers-reduced-motion: reduce) { .lb-media { transition: none; } }
+
+  /* Netlify's edge injects a "Powered by Netlify" badge (an iframe) into every
+     page on the free plan; keep it off the site. If Netlify renames the frame,
+     this stops matching and the badge comes back. */
+  #nl-badge-frame { display: none !important; }
 </style>
 </head>
 <body>
