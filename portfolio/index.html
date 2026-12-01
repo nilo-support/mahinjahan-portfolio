@@ -3608,6 +3608,7 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
   .deep-dive.expanded .dd-body { padding-bottom: 26px; }
   .dd-body > .dd-inner > p { margin-top: 14px; font-size: 17.6px; letter-spacing: .014em; font-weight: 400; line-height: 1.545; }
   .dd-body > .dd-inner > p:first-child { margin-top: 0; }
+  .dd-body > .dd-inner > .case-cards + p { margin-top: 24px; }
   .dd-body em { font-style: normal; font-weight: 600; color: var(--ink); }
   @media (max-width: 560px) {
     .deep-dive > summary { padding: 18px 22px; gap: 16px; }
@@ -5147,6 +5148,35 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
         <p>Without a mouth there is far less expressive range, so the warmth has to come from motion, which is harder to get right and slower to build. Worth it: a companion you feel judged by is not a companion.</p>
         </div>
       </div>
+
+      <details class="deep-dive">
+        <summary><span class="jobi-companion note-companion dd-companion" data-companion="sir" data-pose="inspect"><object type="image/svg+xml" data-src="/assets/case-jobi/companions/jobi-inspect.svg" aria-label="Deep dive" tabindex="-1"></object></span><span class="dd-title"><b>Deep Dive:</b> One voice didn&rsquo;t fit everyone</span><span class="dd-chev"></span></summary>
+        <div class="dd-wrap"><div class="dd-body"><div class="dd-inner">
+          <p>Jobi started with one personality that spoke to everyone the same way. But the same words land differently with different people. After a rejection, one person wants Jobi to say &ldquo;It&rsquo;s okay, on to the next one&rdquo;; another wants it to slow down and look at what could have gone better. There is no way to know in advance which one a person needs, so the voice went through three versions.</p>
+          <div class="case-cards">
+            <div class="case-card">
+              <h4>1. Jobi mirrors you</h4>
+              <p>Jobi read how you write and, over time, spoke more like you. It rarely had enough to go on, and after a rejection some people want the opposite of their own mood: someone to pull them out of it.</p>
+            </div>
+            <div class="case-card">
+              <h4>2. You build Jobi</h4>
+              <p>Onboarding let you choose Jobi&rsquo;s traits. In the first round of the beta it worked better, and people chose very different mixes. But it felt manufactured: people had built a Jobi to suit them, not met one who was on their side.</p>
+            </div>
+            <div class="case-card">
+              <h4>3. You pick a companion</h4>
+              <p>The Jobiverse: a family of companions, each with its own way of speaking and of helping when things get hard. 57% chose a companion other than the default, and once people had picked one, very few switched.</p>
+            </div>
+          </div>
+          <p>Staying with one character is what attachment looks like. Rather than bending one mascot to fit each person, Jobi offers a cast and lets people choose, and the choosing is what made it personal.</p>
+          <div class="callout">
+            <span class="jobi-companion note-companion" data-companion="lady" data-pose="welcome"><object type="image/svg+xml" data-src="/assets/case-jobi/companions/jobi-welcome.svg" aria-label="Lady Jobi" tabindex="-1"></object></span>
+            <div>
+              <div class="tag">The trade-off</div>
+              <p>Every companion needs its own voice written for every moment, from a first interview to a final-round rejection, so the cast can only grow as fast as we can write for it. And nobody gets a Jobi tuned exactly to them, only the closest character. Worth it: a character you chose feels like someone; a personality you configured feels like a setting.</p>
+            </div>
+          </div>
+        </div></div></div>
+      </details>
     </section>
 
     <section id="j-solution" data-nav>
@@ -6248,13 +6278,29 @@ document.querySelectorAll('.case [id$="-tldr"]').forEach(t => {
       notes.forEach(function (n) { mount(n, '#phase-idle', false); });
     }
     /* a note inside a closed drawer has no box to intersect, so it waits for
-       the drawer to open instead */
+       the drawer to open instead. One the observer reached while the drawer
+       was shut can be left holding a blank document rather than the drawing,
+       so anything that isn't showing an SVG by then is mounted again. */
     document.querySelectorAll('.deep-dive').forEach(function (dd) {
       dd.addEventListener('toggle', function () {
         if (!dd.open) return;
-        dd.querySelectorAll('.note-companion').forEach(function (n) {
-          var o = n.querySelector('object');
-          if (o && !o.getAttribute('data')) mount(n, '#phase-idle', false);
+        dd.querySelectorAll('.dd-inner .note-companion').forEach(function (n) {
+          var o = n.querySelector('object'), d = null;
+          if (!o) return;
+          try { d = o.contentDocument; } catch (e) {}
+          if (d && d.documentElement && d.documentElement.nodeName.toLowerCase() === 'svg') return;
+          /* the drawer takes it from here: the observer would otherwise mount it
+             a second time in the same frame, and Chrome can settle that race on
+             the blank page. A half-loaded object is swapped for a fresh one
+             rather than pointed at about:blank and back. */
+          if (noteIO) noteIO.unobserve(n);
+          if (o.getAttribute('data')) {
+            var fresh = o.cloneNode(false);
+            fresh.removeAttribute('data');
+            o.replaceWith(fresh);
+            n.__bound = false;
+          }
+          mount(n, '#phase-idle', false);
         });
       });
     });
