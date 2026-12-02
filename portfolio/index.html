@@ -4087,6 +4087,440 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
   }
   @media (prefers-reduced-motion: reduce) { .lb-media { transition: none; } }
 
+  /* ---------- the footer: Bonk-a-Jobi ----------
+     A meadow across the bottom of home, so the page ends somewhere, with a
+     whack-a-mole in it. It comes up out of the page rather than sitting on
+     it: the far hills start as a haze and only firm up as they come nearer,
+     so there is no edge between the last row of work and the grass. It meets
+     the page halfway: the captions, keys and colours are the portfolio's
+     (mono capitals, square keys with a darker bottom edge, a square tile by
+     the name like the headline's, the mascot's colour for the score), and
+     only what the game shouts (its name, the figures, the points and the
+     banners) is in Fredoka, a round face that suits the characters,
+     filled with colour and edged in white. Light by day; under the night sky the
+     same scene goes moonlit, with fireflies. Everything is painted from the
+     palette below. */
+  #home .hp { padding-bottom: 0; }
+  .bp {
+    --bp-display: 'Fredoka', var(--font);
+    --bp-far: #E8F4E0; --bp-mid: #D7EDCA; --bp-near: #C6E6B3; --bp-grass: #BBE1A6; --bp-grass-2: #B2DC9B;
+    --bp-tuft: #87C870; --bp-tuft-2: #73B95D;
+    --bp-tree: #9FD688; --bp-tree-lo: #8ACA72; --bp-tree-hi: #C2E8AE; --bp-trunk: #C1956B;
+    --bp-dirt-hi: #F5D8AC; --bp-dirt-top: #E2B07A; --bp-dirt: #C98D56; --bp-dirt-dark: #AE7142;
+    --bp-pit-1: #714729; --bp-pit-2: #3F2617; --bp-pit-3: #22130A;
+    --bp-shade: rgba(50, 112, 36, .16);
+    --bp-soil: #F2E1C3; --bp-soil-dot: #E7CEA6;
+    --bp-ink: #14141B; --bp-cap: #485A4A; --bp-base-ink: #6E4D30;
+    --bp-track: rgba(20, 50, 20, .13); --bp-edge: #FFFFFF; --bp-title: #138A5C;
+    position: relative; align-self: stretch; box-sizing: border-box; margin-top: clamp(150px, 13vw, 230px);
+    color: var(--bp-ink); font-family: var(--font); font-size: 15px; line-height: 1.5; letter-spacing: .014em;
+  }
+  /* under the night sky: the same meadow by moonlight */
+  body.home-active.mascot-moon:has(.nightfall.on) .bp {
+    --bp-far: #24384A; --bp-mid: #27434A; --bp-near: #2A4C46; --bp-grass: #2E5747; --bp-grass-2: #2B5243;
+    --bp-tuft: #3E7257; --bp-tuft-2: #35654C;
+    --bp-tree: #2F5E4C; --bp-tree-lo: #284F41; --bp-tree-hi: #3F765E; --bp-trunk: #5B4434;
+    --bp-dirt-hi: #AC8666; --bp-dirt-top: #88644B; --bp-dirt: #6F4F3A; --bp-dirt-dark: #573B2A;
+    --bp-pit-1: #3E291C; --bp-pit-2: #22160E; --bp-pit-3: #120B06;
+    --bp-shade: rgba(0, 0, 0, .26);
+    --bp-soil: #2A2433; --bp-soil-dot: #362D41;
+    --bp-ink: #EEF4FF; --bp-cap: #B7C9BE; --bp-base-ink: #D3C6B8;
+    --bp-track: rgba(255, 255, 255, .14); --bp-edge: #10192E; --bp-title: #8EE6B8;
+  }
+  .bp p { margin: 0; }
+  .bp-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  #bp-pit .s1 { stop-color: var(--bp-pit-1); }
+  #bp-pit .s2 { stop-color: var(--bp-pit-2); }
+  #bp-pit .s3 { stop-color: var(--bp-pit-3); }
+
+  /* the hills, in three depths. The far and middle ones are faded in from
+     nothing at their tops, so they rise out of whatever the page is showing
+     (white, the sun's wash, the rain, the night) without an edge */
+  .bp-sky { position: relative; height: clamp(130px, 13vw, 220px); }
+  .bp-layer { position: absolute; inset: 0; }
+  .bp-layer.far {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 18%, #000 80%);
+            mask-image: linear-gradient(to bottom, transparent 18%, #000 80%);
+  }
+  .bp-layer.mid {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 42%, #000 82%);
+            mask-image: linear-gradient(to bottom, transparent 42%, #000 82%);
+  }
+  .bp-hills { position: absolute; left: 0; bottom: -1px; width: 100%; height: calc(100% + 1px); display: block; }
+  .bp-hills .h-far { fill: var(--bp-far); }
+  .bp-hills .h-mid { fill: var(--bp-mid); }
+  .bp-hills .h-near { fill: var(--bp-near); }
+  .bp-hills .h-lawn { fill: var(--bp-grass); }
+  .bp-prop { position: absolute; display: block; overflow: visible; transform: translateX(-50%); }
+  .bp-prop .t-lo { fill: var(--bp-tree-lo); }
+  .bp-prop .t-mid { fill: var(--bp-tree); }
+  .bp-prop .t-hi { fill: var(--bp-tree-hi); }
+  .bp-prop .t-trunk { fill: var(--bp-trunk); }
+  .bp-tree { width: clamp(34px, 3.6vw, 58px); }
+  .bp-tree.sm { width: clamp(24px, 2.4vw, 40px); }
+  .bp-bush { width: clamp(44px, 4.6vw, 74px); }
+
+  /* the lawn: mown stripes that widen toward you, so it lies down flat */
+  .bp-meadow {
+    position: relative; padding: 0 var(--edge) clamp(34px, 3.4vw, 50px);
+    background: linear-gradient(to bottom,
+      var(--bp-grass) 0 7%, var(--bp-grass-2) 7% 14%, var(--bp-grass) 14% 23%,
+      var(--bp-grass-2) 23% 34%, var(--bp-grass) 34% 47%, var(--bp-grass-2) 47% 62%,
+      var(--bp-grass) 62% 80%, var(--bp-grass-2) 80% 100%);
+    -webkit-user-select: none; user-select: none;
+  }
+  .bp-garden { position: absolute; inset: 0; pointer-events: none; }
+  .bp-fl { position: absolute; width: 18px; height: 18px; transform: translate(-50%, -50%); }
+  .bp-fl.sm { width: 13px; height: 13px; }
+  .bp-flies { display: none; position: absolute; inset: 0; }
+  body.home-active.mascot-moon:has(.nightfall.on) .bp-flies { display: block; }
+  .bp-flies i {
+    position: absolute; width: 5px; height: 5px; border-radius: 50%;
+    background: #FFF4A6; box-shadow: 0 0 9px 3px rgba(255, 233, 120, .5);
+    animation: bpFirefly 7s ease-in-out infinite;
+  }
+  .bp-flies i:nth-child(2n) { animation-duration: 9s; animation-delay: -3s; }
+  .bp-flies i:nth-child(3n) { animation-duration: 8s; animation-delay: -5s; }
+  @keyframes bpFirefly {
+    0%, 100% { transform: translate(0, 0); opacity: .15; }
+    25% { transform: translate(14px, -10px); opacity: 1; }
+    50% { transform: translate(-6px, -22px); opacity: .45; }
+    75% { transform: translate(-16px, -6px); opacity: 1; }
+  }
+
+  /* the bar, set like the home's own captions: the name, a mono line under
+     it, the counters as mono labels over figures, and two keys */
+  .bp-bar {
+    position: relative; z-index: 2; display: flex; align-items: flex-end; flex-wrap: wrap;
+    gap: 18px 36px; max-width: 1180px; margin: 0 auto;
+  }
+  /* the title as a lockup: the tile, then the name over its mono line,
+     the tile's white edge lined up with the edge of the page's content */
+  .bp-title { display: flex; align-items: center; gap: clamp(14px, 1.3vw, 20px); margin-right: auto; }
+  /* the tile, a cousin of the headline's spark and eyes in the CV key's
+     green, edged in white like the name, with the real Jobi popping up out
+     of the bottom of it */
+  .bp-tile {
+    position: relative; flex: none; display: block; overflow: hidden;
+    width: clamp(66px, 5.8vw, 92px); height: clamp(66px, 5.8vw, 92px);
+    margin-left: clamp(3px, .3vw, 5px); background: #2FBF85;
+    box-shadow: 0 0 0 clamp(3px, .3vw, 5px) var(--bp-edge);
+  }
+  .bp-tile img {
+    position: absolute; left: -12%; top: -8%; width: 124%; height: auto; max-width: none;
+    animation: bpTilePeek 3.4s cubic-bezier(.3, .9, .4, 1) infinite;
+  }
+  .bp-tile img:not([src]) { visibility: hidden; }
+  /* the name is lettered like the game's own shouts (+1, Faster!, Time!):
+     the round face, filled, edged in white; in green, the meadow's own */
+  .bp-name {
+    font-family: var(--bp-display); font-size: clamp(38px, 3.6vw, 62px); font-weight: 700;
+    line-height: 1.05; letter-spacing: 0; white-space: nowrap;
+    color: var(--bp-title); -webkit-text-stroke: .16em var(--bp-edge); paint-order: stroke fill;
+  }
+  @keyframes bpTilePeek {
+    0%, 6%    { transform: translateY(72%); }
+    18%       { transform: translateY(-3%); }
+    24%, 66%  { transform: none; }
+    78%, 100% { transform: translateY(72%); }
+  }
+  .bp-tagline, .bp-stat span, .bp-hint {
+    font-family: var(--hp-mono); font-size: 11.5px; line-height: 1.45; font-weight: 400;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--bp-cap);
+  }
+  .bp-tagline { margin-top: 12px !important; }
+  .bp-stats { display: flex; gap: 30px; }
+  .bp-stat { display: flex; flex-direction: column; gap: 7px; min-width: 3.6em; }
+  .bp-stat b {
+    display: block; font-family: var(--bp-display); font-size: 34px; font-weight: 600; line-height: 1; letter-spacing: -.01em;
+    color: var(--bp-ink); font-variant-numeric: tabular-nums; transform-origin: 0 100%;
+  }
+  .bp-stat-score b, .bp-stat-best.live b { color: var(--accent); }
+  .bp-stat b.bump { animation: bpBump .3s cubic-bezier(.3, 1.6, .5, 1); }
+  @keyframes bpBump { 0% { transform: scale(1); } 35% { transform: scale(1.22); } 100% { transform: scale(1); } }
+  .bp.hurry .bp-stat-time b, .bp.bonus .bp-stat-time b { color: #D7264F; }
+  .bp.bonus .bp-stat-time span { color: #D7264F; }
+
+  /* square keys, cousins of CV and LinkedIn: a darker edge along the
+     bottom, up a little under the pointer, down when pressed */
+  .bp-keys { display: flex; gap: 10px; }
+  .bp-key {
+    appearance: none; position: relative; display: grid; place-items: center;
+    width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 0;
+    background: var(--k-bg); color: var(--k-ink);
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .2);
+    transition: transform .22s var(--ease-out), box-shadow .1s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bp-key:hover { transform: translateY(-2px); }
+  .bp-key:active { transform: translateY(1px); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .2); transition-duration: .06s; }
+  .bp-key:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .bp-key svg { display: block; width: 52%; height: 52%; }
+  .bp-sound { --k-bg: #F5B83D; --k-ink: #14141B; }
+  .bp-reset { --k-bg: #EF476F; --k-ink: #FFFFFF; }
+  .bp-reset.spin svg { animation: bpSpin .5s var(--ease-out); }
+  @keyframes bpSpin { from { transform: rotate(-300deg); } to { transform: none; } }
+  /* after Time the molehills go quiet, and Restart hops now and then to say
+     it is the way back in; a press on the field gives it a shake */
+  .bp.over .bp-reset { animation: bpNudge 1.7s cubic-bezier(.3, .7, .4, 1) infinite; }
+  .bp.over .bp-reset.poke { animation: bpPoke .42s linear; }
+  @keyframes bpNudge {
+    0%, 58%, 100% { transform: none; }
+    66% { transform: translateY(-7px) rotate(-7deg); }
+    76% { transform: translateY(0) rotate(5deg); }
+    86% { transform: rotate(-2deg); }
+  }
+  @keyframes bpPoke {
+    0%, 100% { transform: none; }
+    20% { transform: translateX(-4px) rotate(-8deg); } 40% { transform: translateX(4px) rotate(7deg); }
+    60% { transform: translateX(-3px) rotate(-4deg); } 80% { transform: translateX(2px) rotate(2deg); }
+  }
+  .bp-sound .off, .bp-sound[aria-pressed="false"] .on { display: none; }
+  .bp-sound[aria-pressed="false"] .off { display: block; }
+
+  /* the field: molehills at fixed spots, the effects drawn over them */
+  .bp-field {
+    position: relative; z-index: 1; width: 100%; max-width: 1040px; aspect-ratio: 1000 / 259;
+    margin: 36px auto 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  }
+  .bp-holes { position: absolute; inset: 0; }
+  .bp-holes.shake { animation: bpShake .22s linear; }
+  @keyframes bpShake {
+    15% { transform: translate(-4px, 2px); } 35% { transform: translate(4px, -2px); }
+    55% { transform: translate(-3px, 1px); } 75% { transform: translate(2px, -1px); }
+  }
+  .bp-hole {
+    appearance: none; position: absolute; display: block; margin: 0; padding: 0; border: 0; border-radius: 0; background: none;
+    left: calc(var(--x) - var(--w) / 2); top: var(--t); width: var(--w); aspect-ratio: 300 / 250;
+    /* only the character itself takes the hit (.m-hit), so the boxes, which
+       overlap between the rows, never steal one */
+    pointer-events: none; outline: none;
+  }
+  .bp-hole[data-slot="b1"] { --x: 25%;   --w: 19.5%; --t: 0%; }
+  .bp-hole[data-slot="b2"] { --x: 50%;   --w: 19.5%; --t: 0%; }
+  .bp-hole[data-slot="b3"] { --x: 75%;   --w: 19.5%; --t: 0%; }
+  .bp-hole[data-slot="f1"] { --x: 12.5%; --w: 23%;   --t: 25.9%; }
+  .bp-hole[data-slot="f2"] { --x: 37.5%; --w: 23%;   --t: 25.9%; }
+  .bp-hole[data-slot="f3"] { --x: 62.5%; --w: 23%;   --t: 25.9%; }
+  .bp-hole[data-slot="f4"] { --x: 87.5%; --w: 23%;   --t: 25.9%; }
+  .bp-hole svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .bp-hole .m-shade { fill: var(--bp-shade); }
+  .bp-hole .m-base, .bp-hole .m-lip { fill: var(--bp-dirt-dark); }
+  .bp-hole .m-top, .bp-hole .m-lip-top { fill: var(--bp-dirt-top); }
+  .bp-hole .m-edge { fill: none; stroke: var(--bp-dirt-hi); stroke-width: 3.5; stroke-linecap: round; }
+  .bp-hole .m-pebble { fill: var(--bp-dirt); }
+  .bp-hole .m-tuft { fill: var(--bp-tuft); }
+  .bp-hole .m-tuft.b { fill: var(--bp-tuft-2); }
+  .bp-hole .m-hit { fill: none; pointer-events: all; }
+  .bp-hole:focus-visible .m-top, .bp-hole:focus-visible .m-lip-top { stroke: var(--accent); stroke-width: 6; }
+  /* the character: down in the ground, up to peek with a little stretch,
+     and squashed flat, then wobbling, when it is bonked. --bp-tempo runs
+     from 1 down to about .6 through a round, so they pop quicker as it
+     speeds up. The arms are a second layer over the front lip: they show
+     once it is up, hands on the rim, and go a beat before it ducks, so
+     they are never seen sliding into the dirt */
+  .bp-hole .m-rise { transform: translateY(228px); transition: transform calc(.22s * var(--bp-tempo, 1)) cubic-bezier(.5, 0, .85, .4) .05s; }
+  .bp-hole.up .m-rise { transform: translateY(0); transition: transform calc(.36s * var(--bp-tempo, 1)) cubic-bezier(.22, 1.5, .45, 1); }
+  .bp-hole.hit:not(.up) .m-rise { transition: transform .17s cubic-bezier(.6, 0, 1, .55) .05s; }
+  .bp-hole .m-paws { opacity: 0; transition: opacity .05s linear; }
+  .bp-hole.up .m-paws { opacity: 1; transition: opacity .1s linear calc(.19s * var(--bp-tempo, 1)); }
+  .bp-hole .m-squash { transform-box: view-box; transform-origin: 150px 198px; }
+  .bp-hole.up:not(.hit) .m-squash { animation: bpPeek .5s cubic-bezier(.3, .8, .4, 1) both; }
+  @keyframes bpPeek {
+    0% { transform: scale(.86, 1.14); } 45% { transform: scale(1.06, .95); }
+    75% { transform: scale(.98, 1.02); } 100% { transform: none; }
+  }
+  .bp-hole.hit .m-squash { animation: bpBonk .46s linear both; }
+  @keyframes bpBonk {
+    0%   { transform: none; }
+    9%   { transform: scale(1.28, .66); }
+    26%  { transform: scale(1.24, .7) rotate(-2deg); }
+    44%  { transform: scale(.9, 1.14) rotate(4deg); }
+    62%  { transform: scale(1.06, .95) rotate(-3deg); }
+    80%  { transform: scale(.98, 1.02) rotate(1.5deg); }
+    100% { transform: none; }
+  }
+
+  /* the effects layer, in the page's colours: the tiles' amber and pink,
+     the keys' green, and the mascot's own colour for the points */
+  .bp-fx { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .bp-fx > span { position: absolute; display: block; }
+  .bp-fx svg { display: block; overflow: visible; }
+  .bp-pow { width: 0; height: 0; }
+  .bp-pow svg {
+    position: absolute; width: calc(150px * var(--s, 1)); height: calc(150px * var(--s, 1));
+    left: calc(-75px * var(--s, 1)); top: calc(-75px * var(--s, 1));
+    animation: bpPow .4s cubic-bezier(.2, .8, .3, 1) forwards;
+  }
+  .bp-pow .ring { fill: none; stroke: #FFFFFF; stroke-width: 5; }
+  .bp-pow .burst { fill: #FFE7A8; stroke: #F5B83D; stroke-width: 5; stroke-linejoin: round; }
+  .bp-pow .core { fill: #FFFFFF; }
+  @keyframes bpPow {
+    0% { transform: scale(.2) rotate(-25deg); opacity: 1; }
+    55% { opacity: 1; }
+    100% { transform: scale(1.12) rotate(10deg); opacity: 0; }
+  }
+  .bp-bit { width: 17px; height: 17px; margin: -8.5px 0 0 -8.5px; animation: bpBit .7s cubic-bezier(.15, .75, .35, 1) forwards; filter: drop-shadow(0 1px 1px rgba(10, 12, 30, .22)); }
+  .bp-bit svg { width: 100%; height: 100%; }
+  .bp-bit path { fill: var(--c); stroke: var(--c); stroke-width: 3; stroke-linejoin: round; }
+  .bp-bit.sq { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; background: var(--c); }
+  @keyframes bpBit {
+    0%   { transform: translate(0, 0) scale(.3) rotate(0deg); opacity: 1; }
+    50%  { transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--r)); opacity: 1; }
+    100% { transform: translate(calc(var(--dx) * 1.12), calc(var(--dy) + 30px)) scale(.5) rotate(calc(var(--r) * 1.6)); opacity: 0; }
+  }
+  .bp-dizzy { width: 0; height: 0; animation: bpDizzy .72s linear forwards; }
+  .bp-dizzy i {
+    position: absolute; left: 0; top: 0;
+    width: calc(19px * var(--s, 1)); height: calc(19px * var(--s, 1)); margin: calc(-9.5px * var(--s, 1));
+    animation: bpOrbit .6s linear infinite;
+  }
+  .bp-dizzy i:nth-child(2) { animation-delay: -.2s; }
+  .bp-dizzy i:nth-child(3) { animation-delay: -.4s; }
+  .bp-dizzy svg { width: 100%; height: 100%; }
+  .bp-dizzy path { fill: #F5B83D; stroke: #F5B83D; stroke-width: 2.5; stroke-linejoin: round; }
+  @keyframes bpOrbit {
+    0%    { transform: translate(calc(44px * var(--s, 1)), 0) scale(1); }
+    12.5% { transform: translate(calc(31px * var(--s, 1)), calc(8px * var(--s, 1))) scale(1.1); }
+    25%   { transform: translate(0, calc(11px * var(--s, 1))) scale(1.2); }
+    37.5% { transform: translate(calc(-31px * var(--s, 1)), calc(8px * var(--s, 1))) scale(1.1); }
+    50%   { transform: translate(calc(-44px * var(--s, 1)), 0) scale(1); }
+    62.5% { transform: translate(calc(-31px * var(--s, 1)), calc(-8px * var(--s, 1))) scale(.85); }
+    75%   { transform: translate(0, calc(-11px * var(--s, 1))) scale(.75); }
+    87.5% { transform: translate(calc(31px * var(--s, 1)), calc(-8px * var(--s, 1))) scale(.85); }
+    100%  { transform: translate(calc(44px * var(--s, 1)), 0) scale(1); }
+  }
+  @keyframes bpDizzy { 0% { opacity: 0; } 12% { opacity: 1; } 74% { opacity: 1; } 100% { opacity: 0; } }
+  /* the point: the round face, in the mascot's colour, edged so it holds
+     on the grass and the characters alike */
+  .bp-plus {
+    transform: translate(-50%, -50%); white-space: nowrap;
+    font: 700 max(26px, calc(42px * var(--s, 1)))/1 var(--bp-display); letter-spacing: -.01em;
+    color: var(--accent); -webkit-text-stroke: 7px var(--bp-edge); paint-order: stroke fill;
+    animation: bpPlus .9s cubic-bezier(.2, .8, .3, 1) forwards;
+  }
+  @keyframes bpPlus {
+    0%   { opacity: 0; transform: translate(-50%, -30%) scale(.3); }
+    16%  { opacity: 1; transform: translate(-50%, -80%) scale(1.25); }
+    30%  { transform: translate(-50%, -85%) scale(1); }
+    72%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -160%) scale(.95); }
+  }
+  /* Go!, the tens, the speed-ups, a new best, and Time */
+  .bp-banner {
+    z-index: 4; transform: translate(-50%, -50%); white-space: nowrap; text-align: center;
+    font: 700 clamp(46px, 6.4vw, 96px)/.95 var(--bp-display); letter-spacing: -.02em;
+    color: var(--accent); -webkit-text-stroke: 11px var(--bp-edge); paint-order: stroke fill;
+    animation: bpBanner 1.2s cubic-bezier(.2, .9, .3, 1) forwards;
+  }
+  .bp-banner.cheer, .bp-banner.speed, .bp-banner.bonus { font-size: clamp(36px, 4.6vw, 66px); }
+  .bp-banner.speed, .bp-banner.bonus { color: #EF476F; }
+  .bp-banner.bonus { animation-duration: 1.7s; }
+  .bp-banner.end { animation-duration: 2.2s; }
+  .bp-banner small {
+    display: block; margin-top: .14em; font-size: .4em; font-weight: 600; letter-spacing: 0;
+    color: var(--bp-ink); -webkit-text-stroke-width: 7px;
+  }
+  @keyframes bpBanner {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(.2) rotate(-8deg); }
+    18%  { opacity: 1; transform: translate(-50%, -50%) scale(1.12) rotate(2deg); }
+    30%  { transform: translate(-50%, -50%) scale(1) rotate(0); }
+    82%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -60%) scale(1.03); }
+  }
+  .bp-puff { width: 0; height: 0; }
+  .bp-puff i {
+    position: absolute; left: 0; top: 0; width: 20px; height: 20px; margin: -10px; border-radius: 50%;
+    background: var(--pf); animation: bpPuff .5s cubic-bezier(.2, .7, .3, 1) forwards;
+  }
+  .bp-puff.grass { --pf: rgba(255, 255, 255, .85); }
+  .bp-puff.dust { --pf: #F4E3C9; }
+  .bp-puff i:nth-child(1) { --dx: -22px; --dy: -6px; }
+  .bp-puff i:nth-child(2) { --dx: 20px; --dy: -8px; }
+  .bp-puff i:nth-child(3) { --dx: -4px; --dy: -18px; width: 26px; height: 26px; margin: -13px; }
+  .bp-puff i:nth-child(4) { --dx: 10px; --dy: 3px; width: 15px; height: 15px; margin: -7.5px; }
+  @keyframes bpPuff {
+    0% { transform: translate(0, 0) scale(.3); opacity: .95; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(1.25); opacity: 0; }
+  }
+  .bp-conf {
+    width: 9px; height: 13px; margin: -6.5px 0 0 -4.5px; background: var(--c);
+    animation: bpConf 1.4s cubic-bezier(.15, .6, .35, 1) var(--delay, 0ms) both;
+  }
+  @keyframes bpConf {
+    0%   { transform: translate(0, 0) rotate(0); opacity: 1; }
+    45%  { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 1; }
+    100% { transform: translate(calc(var(--dx) * 1.15), calc(var(--dy) + 190px)) rotate(calc(var(--r) * 2.5)); opacity: 0; }
+  }
+
+  .bp-hint { position: relative; z-index: 2; max-width: 1180px; margin: 26px auto 0 !important; text-align: center; }
+
+  /* the ground under the lawn: the sign, and the weather credit */
+  .bp-base {
+    position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 32px; flex-wrap: wrap;
+    padding: 36px var(--edge) 24px;
+    background-color: var(--bp-soil);
+    background-image: radial-gradient(circle, var(--bp-soil-dot) 1.8px, transparent 2.3px), radial-gradient(circle, var(--bp-soil-dot) 1.2px, transparent 1.7px);
+    background-size: 38px 24px, 27px 19px; background-position: 6px 32px, 19px 43px;
+    color: var(--bp-base-ink);
+  }
+  .bp-base::before {
+    content: ''; position: absolute; left: 0; right: 0; top: 0; height: 15px;
+    background: radial-gradient(circle at 50% 0, var(--bp-grass-2) 14px, transparent 14.6px) 0 0 / 32px 15px repeat-x;
+  }
+  .bp-sign { font-size: 13.6px; }
+  /* the weather note, out of the page's corner and into the footer's last
+     row; an id here so none of the sky's colour rules for the corner reach it */
+  #home .bp .hp-mode { position: static; max-width: 58ch; margin: 0; color: var(--bp-base-ink); text-align: right; }
+
+  @media (max-width: 900px) {
+    .bp { margin: 110px -20px 0; }
+    .bp-sky { height: 120px; }
+    .bp-meadow { padding: 0 20px 28px; }
+    .bp-bar { gap: 18px 20px; }
+    .bp-title { width: 100%; }
+    .bp-name { font-size: 36px; }
+    .bp-tile { width: 60px; height: 60px; margin-left: 3px; box-shadow: 0 0 0 3px var(--bp-edge); }
+    .bp-stats { gap: 22px; margin-right: auto; }
+    .bp-stat { min-width: 0; }
+    .bp-stat b { font-size: 28px; }
+    .bp-key { width: 40px; height: 40px; }
+    .bp-field { margin-top: 26px; aspect-ratio: 1000 / 372; }
+    .bp-hole[data-slot="b1"] { --x: 33.5%; --w: 28%; --t: 0%; }
+    .bp-hole[data-slot="b2"] { --x: 66.5%; --w: 28%; --t: 0%; }
+    .bp-hole[data-slot="f1"] { --x: 17%;   --w: 33%; --t: 26.1%; }
+    .bp-hole[data-slot="f2"] { --x: 50%;   --w: 33%; --t: 26.1%; }
+    .bp-hole[data-slot="f3"] { --x: 83%;   --w: 33%; --t: 26.1%; }
+    .bp-hole[data-slot="b3"], .bp-hole[data-slot="f4"] { display: none; }
+    .bp-fl.wide { display: none; }
+    .bp-base { padding: 30px 20px 22px; flex-direction: column; align-items: flex-start; }
+    #home .bp .hp-mode { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bp-hole .m-rise, .bp-hole.up .m-rise, .bp-hole.hit:not(.up) .m-rise { transition-duration: .1s; transition-timing-function: linear; }
+    .bp-hole.up:not(.hit) .m-squash, .bp-hole.hit .m-squash, .bp-flies i,
+    .bp-tile img, .bp.over .bp-reset { animation: none; }
+  }
+
+  /* the cursor over the holes: a squeaky toy mallet in the tiles' pink and
+     amber, edged in white like the arrow, with the arrow's name tag still
+     beside it. Its head sits on the pointer; at rest it is raised, and
+     pressing swings it down */
+  #cursor-orb .cur-hammer { display: none; }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    #cursor-orb .cur-hammer {
+      position: absolute; left: -22px; top: -22px; width: 64px; height: 64px; overflow: visible;
+      transform-origin: 47px 47px; transform: rotate(24deg);
+      transition: transform .24s cubic-bezier(.25, 1.6, .45, 1);
+      filter: drop-shadow(0 2px 3px rgba(10, 12, 30, .3));
+    }
+    body.bp-aim #cursor-orb .cur-hammer { display: block; }
+    body.bp-aim #cursor-orb .cur-arrow { display: none; }
+    body.bp-aim #cursor-orb .cur-tag,
+    body.bp-aim #cursor-orb.cur-flip .cur-tag { left: auto; right: 22px; top: 20px; transform-origin: 100% 0; }
+    body.bp-aim.cursor-down #cursor-orb .cur-hammer { transform: rotate(-8deg); transition: transform .055s cubic-bezier(.6, 0, 1, .6); }
+  }
+
   /* Netlify's edge injects a "Powered by Netlify" badge (an iframe) into every
      page on the free plan; keep it off the site. If Netlify renames the frame,
      this stops matching and the badge comes back. */
@@ -4265,7 +4699,7 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
   </nav>
 
 <div id="curtain"></div>
-<div id="cursor-orb" aria-hidden="true"><svg class="cur-arrow" viewBox="0 0 22 22"><path d="M2 2 L20 8.6 L12 11.6 L8.8 19.8 Z"/></svg><span class="cur-tag">You</span></div>
+<div id="cursor-orb" aria-hidden="true"><svg class="cur-arrow" viewBox="0 0 22 22"><path d="M2 2 L20 8.6 L12 11.6 L8.8 19.8 Z"/></svg><svg class="cur-hammer" viewBox="0 0 80 80"><defs><linearGradient id="mh-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB8C8"/><stop offset=".3" stop-color="#F8728F"/><stop offset=".7" stop-color="#EF476F"/><stop offset="1" stop-color="#C42F55"/></linearGradient><linearGradient id="mh-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEDBE"/><stop offset=".35" stop-color="#F9C95E"/><stop offset=".75" stop-color="#F5B83D"/><stop offset="1" stop-color="#D19320"/></linearGradient><linearGradient id="mh-wood" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#FFEBCB"/><stop offset=".5" stop-color="#EDBB7E"/><stop offset="1" stop-color="#C48A50"/></linearGradient><linearGradient id="mh-grip" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#6FE0B2"/><stop offset=".5" stop-color="#2FBF85"/><stop offset="1" stop-color="#1F9A69"/></linearGradient></defs><g transform="translate(28 28) rotate(-45)" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"><rect x="-4.5" y="11" width="9" height="42" rx="4.5" fill="url(#mh-wood)"/><rect x="-5.75" y="33" width="11.5" height="19" rx="5.5" fill="url(#mh-grip)"/><path d="M-4.6 39.5 4.6 36.6M-4.6 45 4.6 42.1M-4.6 50.3 4.6 47.6" fill="none" stroke="#1F9A69" stroke-width="2" stroke-linecap="round"/><circle cy="56.5" r="5.5" fill="url(#mh-pink)"/><rect x="-17" y="-13" width="34" height="26" rx="7" fill="url(#mh-pink)"/><rect x="-24.5" y="-15.5" width="10" height="31" rx="5" fill="url(#mh-gold)"/><rect x="14.5" y="-15.5" width="10" height="31" rx="5" fill="url(#mh-gold)"/><path d="M0-6.6 2-2.4 6.5-1.9 3.2 1.2 4.1 5.6 0 3.4-4.1 5.6-3.2 1.2-6.5-1.9-2-2.4Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.6"/><g stroke="none" fill="#FFFFFF"><rect x="-11" y="-9.5" width="17" height="3.6" rx="1.8" opacity=".75"/><rect x="-22.2" y="-12" width="3" height="11" rx="1.5" opacity=".8"/><rect x="16.8" y="-12" width="3" height="11" rx="1.5" opacity=".8"/></g></g></svg><span class="cur-tag">You</span></div>
 
 <!-- HOME -->
 <section id="home" class="page current">
@@ -4518,8 +4952,83 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
 
     <div class="hp-strip" id="hp-strip" aria-label="Selected work"></div>
 
-    <p class="hp-mode"><span id="wx-now">London&rsquo;s weather is on its way.</span>
-      <span class="hp-src">via <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></span></p>
+    <!-- the footer: a meadow across the bottom of home with a small game in
+         it. The Jobiverse peek out of molehills; the first one you bonk starts
+         a 30-second round that speeds up as it goes, and after Time only
+         Restart brings them back. The molehills are drawn, and Jobi put in
+         the title's tile, by the script at the end of the page. -->
+    <footer class="bp" id="bp" aria-label="Bonk-a-Jobi, a small game">
+      <svg class="bp-defs" aria-hidden="true" focusable="false">
+        <defs>
+          <!-- what of a character shows: everything above the hole's middle
+               line, and below it only what is inside the opening, so going
+               down it disappears behind the front lip of the hole -->
+          <clipPath id="bp-clip" clipPathUnits="userSpaceOnUse"><path d="M-60-240H360V196H232A82 25 0 0 1 68 196H-60Z"/></clipPath>
+          <linearGradient id="bp-pit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s1"/><stop offset=".42" class="s2"/><stop offset="1" class="s3"/></linearGradient>
+          <linearGradient id="bp-depth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A0E07" stop-opacity="0"/><stop offset=".3" stop-color="#1A0E07" stop-opacity=".12"/><stop offset="1" stop-color="#1A0E07" stop-opacity=".6"/></linearGradient>
+          <symbol id="bp-flower-w" viewBox="-10 -10 20 20"><g fill="#FFFFFF"><circle cy="-4.6" r="3.8"/><circle cx="4.4" cy="-1.4" r="3.8"/><circle cx="2.7" cy="3.7" r="3.8"/><circle cx="-2.7" cy="3.7" r="3.8"/><circle cx="-4.4" cy="-1.4" r="3.8"/></g><circle r="2.8" fill="#F5B83D"/></symbol>
+          <symbol id="bp-flower-p" viewBox="-10 -10 20 20"><g fill="#FFB5C6"><circle cy="-4.6" r="3.8"/><circle cx="4.4" cy="-1.4" r="3.8"/><circle cx="2.7" cy="3.7" r="3.8"/><circle cx="-2.7" cy="3.7" r="3.8"/><circle cx="-4.4" cy="-1.4" r="3.8"/></g><circle r="2.8" fill="#FFF1A8"/></symbol>
+        </defs>
+      </svg>
+      <div class="bp-sky" aria-hidden="true">
+        <div class="bp-layer far">
+          <svg class="bp-hills" viewBox="0 0 1440 200" preserveAspectRatio="none"><path class="h-far" d="M0 200V92C130 58 270 44 410 62C560 82 650 46 800 42C950 38 1050 78 1190 72C1300 67 1380 50 1440 54V200Z"/></svg>
+        </div>
+        <div class="bp-layer mid">
+          <svg class="bp-hills" viewBox="0 0 1440 200" preserveAspectRatio="none"><path class="h-mid" d="M0 200V128C150 104 300 96 450 116C580 134 700 110 850 108C1000 106 1100 132 1240 126C1330 122 1400 112 1440 114V200Z"/></svg>
+          <svg class="bp-prop bp-bush" viewBox="0 0 60 30" style="left:30%;bottom:39%"><path class="t-lo" d="M2 30A12 12 0 0 1 16 14A15 15 0 0 1 44 14A12 12 0 0 1 58 30Z"/><path class="t-mid" d="M7 30A10 10 0 0 1 18 17A13 13 0 0 1 42 17A10 10 0 0 1 53 30Z"/><circle class="t-hi" cx="24" cy="11" r="3"/></svg>
+          <svg class="bp-prop bp-bush" viewBox="0 0 60 30" style="left:76%;bottom:36%"><path class="t-lo" d="M2 30A12 12 0 0 1 16 14A15 15 0 0 1 44 14A12 12 0 0 1 58 30Z"/><path class="t-mid" d="M7 30A10 10 0 0 1 18 17A13 13 0 0 1 42 17A10 10 0 0 1 53 30Z"/><circle class="t-hi" cx="24" cy="11" r="3"/></svg>
+        </div>
+        <div class="bp-layer near">
+          <svg class="bp-hills" viewBox="0 0 1440 200" preserveAspectRatio="none"><path class="h-near" d="M0 200V160C160 142 320 138 480 152C620 164 760 150 900 148C1060 146 1180 164 1320 158C1380 156 1420 152 1440 152V200Z"/><path class="h-lawn" d="M0 200V184C240 176 480 180 720 182C960 184 1200 176 1440 182V200Z"/></svg>
+          <svg class="bp-prop bp-tree" viewBox="0 0 40 56" style="left:4%;bottom:20%"><rect class="t-trunk" x="17" y="30" width="6" height="26" rx="3"/><circle class="t-lo" cx="20" cy="21" r="18"/><circle class="t-mid" cx="18.5" cy="19" r="15.5"/><circle class="t-hi" cx="13" cy="12" r="4.5"/></svg>
+          <svg class="bp-prop bp-tree sm" viewBox="0 0 40 56" style="left:7.4%;bottom:19%"><rect class="t-trunk" x="17" y="30" width="6" height="26" rx="3"/><circle class="t-lo" cx="20" cy="21" r="18"/><circle class="t-mid" cx="18.5" cy="19" r="15.5"/><circle class="t-hi" cx="13" cy="12" r="4.5"/></svg>
+          <svg class="bp-prop bp-tree" viewBox="0 0 40 56" style="left:95%;bottom:19%"><rect class="t-trunk" x="17" y="30" width="6" height="26" rx="3"/><circle class="t-lo" cx="20" cy="21" r="18"/><circle class="t-mid" cx="18.5" cy="19" r="15.5"/><circle class="t-hi" cx="13" cy="12" r="4.5"/></svg>
+        </div>
+      </div>
+      <div class="bp-meadow">
+        <div class="bp-garden" aria-hidden="true">
+          <svg class="bp-fl wide" style="left:3%;top:42%"><use href="#bp-flower-w"/></svg>
+          <svg class="bp-fl sm wide" style="left:5.5%;top:55%"><use href="#bp-flower-p"/></svg>
+          <svg class="bp-fl wide" style="left:2.5%;top:76%"><use href="#bp-flower-p"/></svg>
+          <svg class="bp-fl sm" style="left:9%;top:93%"><use href="#bp-flower-w"/></svg>
+          <svg class="bp-fl wide" style="left:96.5%;top:48%"><use href="#bp-flower-p"/></svg>
+          <svg class="bp-fl sm wide" style="left:94%;top:63%"><use href="#bp-flower-w"/></svg>
+          <svg class="bp-fl wide" style="left:97%;top:84%"><use href="#bp-flower-w"/></svg>
+          <svg class="bp-fl sm" style="left:88%;top:95%"><use href="#bp-flower-p"/></svg>
+          <svg class="bp-fl sm" style="left:52%;top:96%"><use href="#bp-flower-w"/></svg>
+          <span class="bp-flies"><i style="left:4%;top:40%"></i><i style="left:14%;top:72%"></i><i style="left:31%;top:30%"></i><i style="left:47%;top:88%"></i><i style="left:66%;top:34%"></i><i style="left:81%;top:80%"></i><i style="left:95%;top:46%"></i><i style="left:58%;top:12%"></i></span>
+        </div>
+        <div class="bp-bar">
+          <div class="bp-title">
+            <span class="bp-tile" aria-hidden="true"><img alt="" width="468" height="528" decoding="async"></span>
+            <div class="bp-words">
+              <p class="bp-name">Bonk-a-Jobi</p>
+              <p class="bp-tagline">A game &bull; How many in 30 seconds?</p>
+            </div>
+          </div>
+          <div class="bp-stats">
+            <p class="bp-stat bp-stat-score"><span>Score</span><b class="bp-score">0</b></p>
+            <p class="bp-stat bp-stat-time"><span>Time</span><b class="bp-time">0:30</b></p>
+            <p class="bp-stat bp-stat-best"><span>Best</span><b class="bp-best">0</b></p>
+          </div>
+          <div class="bp-keys">
+            <button class="bp-key bp-sound" type="button" aria-pressed="true" aria-label="Sound" data-cursor="Mute"><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.6h3.2L12 5.6v12.8l-4.8-4H4Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6M17.9 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.6h3.2L12 5.6v12.8l-4.8-4H4Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.6 9.6l4.8 4.8M20.4 9.6l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+            <button class="bp-key bp-reset" type="button" aria-label="Restart" data-cursor="Restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12.6a7 7 0 1 1-2.1-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M17.6 3.6v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+        <div class="bp-field" data-cursor="Bonk!" role="group" aria-label="Molehills; bonk a Jobi while it is up">
+          <div class="bp-holes"></div>
+          <div class="bp-fx" aria-hidden="true"></div>
+        </div>
+        <p class="bp-hint" aria-live="polite">Bonk a Jobi to start the clock</p>
+      </div>
+      <div class="bp-base">
+        <p class="bp-sign">Mahin Jahan &middot; Product designer in London</p>
+        <p class="hp-mode"><span id="wx-now">London&rsquo;s weather is on its way.</span>
+          <span class="hp-src">via <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></span></p>
+      </div>
+    </footer>
 
   </div>
 </section>
@@ -6106,8 +6615,11 @@ document.querySelectorAll('.case [id$="-tldr"]').forEach(t => {
          and settles to idle with its eyes on the cursor */
       const lockup = document.createElement('span');
       lockup.className = 'jobi-lockup';
-      lockup.innerHTML = '<span class="jobi-companion jobi-title-companion" data-companion="jobi">' +
-        '<object type="image/svg+xml" data-src="/assets/case-jobi/companions/jobi-welcome.svg" aria-hidden="true" tabindex="-1"></object></span>';
+      /* Cocoa rather than Jobi himself: Jobi's near-white body all but
+         disappears on the page's white, and Cocoa's brown holds its own beside
+         the black wordmark. Same rig, so the wave and the gaze still work. */
+      lockup.innerHTML = '<span class="jobi-companion jobi-title-companion" data-companion="cocoa">' +
+        '<object type="image/svg+xml" data-src="/assets/case-jobi/companions/cocoa-welcome.svg" aria-hidden="true" tabindex="-1"></object></span>';
       lockup.appendChild(img);
       h1.appendChild(lockup);
     } else {
@@ -7930,6 +8442,615 @@ updateRail();
   window.addEventListener('touchmove', hide, { passive: true });
   window.addEventListener('scroll', hide, { passive: true });
   window.addEventListener('resize', hide);
+})();
+</script>
+
+<script>
+/* ---------- the footer: Bonk-a-Jobi ----------
+   Whack-a-mole with the Jobiverse, and one question: how many can you bonk
+   in 30 seconds? Seven molehills (five on a phone) in two staggered rows;
+   the characters peek out of them while it waits, and the first one bonked
+   starts the clock. Every bonk is a point. The round gets faster as it
+   goes: they come up sooner and stay up for less, more of them at once
+   after 10 and after 20 seconds, and the last five tick down in pink.
+   Then bonus time: they keep coming, one at a time and quicker with each
+   bonk, every bonk still a point, until the first miss (a swing at the
+   grass, or one that gets away). That ends the round and its score is the
+   one kept. After that the molehills stay quiet until Restart. The best
+   score is kept, and passing it mid-round is called out there and then.
+   The tile by the name is the real Jobi, popping in and out of it.
+   The characters are the Jobi case study's own welcome rigs, rewritten once
+   into images that are always in their idle and wear their skin: the body
+   (and a copy of it with the eyes squeezed shut, > <, for the moment it is
+   hit), and the arms on their own. The body is clipped by the hole and the
+   arms are drawn over its front lip, so each one peeks out with its hands
+   on the rim; their float and arm sway are stilled so the two stay as one.
+   A pop or a bonk is then only an image swap. A hit is made to feel like
+   one: the squash and wobble, a star flash where the mallet landed,
+   sparkles, stars round the head, a shake, the point, and a note that
+   climbs while the bonks keep coming quickly. The sounds are made on the
+   spot with Web Audio and have their own key. Nothing loads until the
+   meadow is near, and nothing moves while it is out of sight. */
+(() => {
+  const foot = document.getElementById('bp');
+  if (!foot) return;
+  const body = document.body;
+  const field = foot.querySelector('.bp-field');
+  const pitEl = foot.querySelector('.bp-holes');
+  const fx = foot.querySelector('.bp-fx');
+  const tileImg = foot.querySelector('.bp-tile img');
+  const scoreEl = foot.querySelector('.bp-score');
+  const timeEl = foot.querySelector('.bp-time');
+  const timeCap = foot.querySelector('.bp-stat-time span');
+  const bestEl = foot.querySelector('.bp-best');
+  const bestStat = foot.querySelector('.bp-stat-best');
+  const hint = foot.querySelector('.bp-hint');
+  const soundBtn = foot.querySelector('.bp-sound');
+  const resetBtn = foot.querySelector('.bp-reset');
+  const ROUND = 30000;
+  const HINT = 'Bonk a Jobi to start the clock';
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  };
+
+  /* ---- the molehills ----
+     Drawn in a 300 x 250 box: a dirt mound with a dark opening (lighter on
+     its far wall), the character in a clip that ends at the front lip, the
+     lip drawn over it, and a few tufts, pebbles and flowers for variety. */
+  const SLOTS = ['b1', 'b2', 'b3', 'f1', 'f2', 'f3', 'f4'];
+  const TUFT = 'M-9 0C-9-6-11-11-14-14C-8-12-5-8-4-4C-4-10-2-16 2-20C1-14 1-8 2-3C4-8 8-11 13-12C9-8 7-4 6 0Z';
+  const tuft = (x, y, s, cls) => '<path class="m-tuft' + (cls ? ' ' + cls : '') + '" d="' + TUFT + '" transform="translate(' + x + ' ' + y + ') scale(' + s + ' ' + Math.abs(s) + ')"/>';
+  const pebble = (x, y, r) => '<ellipse class="m-pebble" cx="' + x + '" cy="' + y + '" rx="' + r + '" ry="' + (r * .62).toFixed(2) + '"/>';
+  const flower = (id, x, y, w) => '<use href="#' + id + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + w + '"/>';
+  /* where the rig sits: with its float stilled, this puts the hands on the
+     rim either side of the opening */
+  const FACE_Y = 3;
+  const DRESS = [
+    tuft(62, 233, 1.05) + tuft(236, 237, -1, 'b') + pebble(100, 224, 3.2) + pebble(204, 227, 2.4),
+    tuft(84, 239, 1.1, 'b') + flower('bp-flower-p', 176, 217, 22) + pebble(214, 229, 3),
+    tuft(54, 226, .95, 'b') + tuft(250, 229, -1.05) + pebble(140, 236, 2.8) + flower('bp-flower-w', 98, 221, 18),
+  ];
+  pitEl.innerHTML = SLOTS.map((slot, i) =>
+    '<button class="bp-hole" type="button" data-slot="' + slot + '" aria-label="Molehill ' + (i + 1) + '">' +
+      '<svg viewBox="0 0 300 250" aria-hidden="true" focusable="false">' +
+        '<ellipse class="m-shade" cx="150" cy="211" rx="128" ry="45"/>' +
+        '<ellipse class="m-base" cx="150" cy="200" rx="116" ry="42"/>' +
+        '<ellipse class="m-top" cx="150" cy="195" rx="108" ry="35"/>' +
+        '<ellipse cx="150" cy="196" rx="82" ry="25" fill="url(#bp-pit)"/>' +
+        '<g clip-path="url(#bp-clip)">' +
+          '<g class="m-rise">' +
+            '<g class="m-squash"><image class="m-face" x="32" y="' + FACE_Y + '" width="236" height="266"/></g>' +
+            '<rect class="m-hit" x="48" y="14" width="204" height="250"/>' +
+          '</g>' +
+          '<path d="M232 196A82 25 0 0 1 68 196Z" fill="url(#bp-depth)"/>' +
+        '</g>' +
+        '<path class="m-lip" d="M34 200A116 42 0 0 0 266 200L232 196A82 25 0 0 1 68 196Z"/>' +
+        '<path class="m-lip-top" d="M42 195A108 35 0 0 0 258 195L232 196A82 25 0 0 1 68 196Z"/>' +
+        '<path class="m-edge" d="M232 196A82 25 0 0 1 68 196"/>' +
+        '<g class="m-rise"><g class="m-squash"><image class="m-paws" x="32" y="' + FACE_Y + '" width="236" height="266"/></g></g>' +
+        DRESS[i % DRESS.length] +
+      '</svg>' +
+    '</button>').join('');
+  const holes = [...pitEl.querySelectorAll('.bp-hole')];
+  holes.forEach(h => { h._img = h.querySelector('.m-face'); h._paws = h.querySelector('.m-paws'); });
+  const live = () => holes.filter(h => h.offsetWidth > 0);
+
+  /* ---- the cast, as images ---- */
+  const DIR = '/assets/case-jobi/companions/';
+  const SKINS = {
+    jobi: { body: '#F7F4F1', leaf: '#0B8C6E', acc: 'none' },
+    miss: { body: '#FEE9F3', leaf: '#C23A25', acc: 'bow' },
+    sir:  { body: '#F9EECB', leaf: '#0B8C6E', acc: 'tophat', hidesSprout: true },
+    lady: { body: '#EDF2F5', leaf: '#7F67CB', acc: 'flower', plant: 'violets' },
+  };
+  const ACCS = ['bow', 'fedora', 'flower', 'tophat'];
+  const CAST = [['jobi', 'jobi'], ['miss', 'jobi'], ['sir', 'jobi'], ['lady', 'jobi'],
+                ['bloom', 'bloom'], ['coral', 'coral'], ['ember', 'ember'], ['cocoa', 'cocoa']];
+  /* the eyes squeezed shut, in the same ink and stroke as the rigs' own arcs */
+  const SHUT = '<g fill="none" stroke="#232323" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">' +
+               '<path d="M150 240L190 262L150 284"/><path d="M270 240L230 262L270 284"/></g>';
+  /* idle at once (the file's skip-to-idle rules made unconditional), with no
+     floor shadow (in a hole it would float on the dirt), and with the float,
+     the follow-through and the arm sway stilled, so the body and the arms,
+     drawn as two images, never drift apart. The blink, the gaze, the
+     breathing and the sprout's sway carry on */
+  const idleOnly = t => t.split('svg:has(#phase-idle:target) ').join('svg ')
+    .replace('</style>', '#idle-shadow{display:none!important}' +
+      '#idle-hover,#idle-jobi,#idle-body-follow,#idle-arm-left,#idle-arm-right{animation:none!important}</style>');
+  const armless = t => t.replace('</style>', '#idle-arm-left,#idle-arm-right{display:none!important}</style>');
+  const armsOnly = t => t.replace('</style>', '#idle-sprout,#idle-body{display:none!important}</style>');
+  const bonked = t => t.replace('<g id="idle-eyes">', '<g id="idle-eyes">' + SHUT)
+    .replace('</style>', '.idle-eye{display:none!important}</style>');
+  const skinned = (t, s) => {
+    const v = ['--jobi-body:' + s.body, '--jobi-leaf:' + s.leaf]
+      .concat(ACCS.map(a => '--jobi-acc-' + a + ':' + (a === s.acc ? 'inline' : 'none')))
+      .concat(['--jobi-sprout:' + (s.hidesSprout ? 'none' : 'inline'),
+               '--jobi-plant-leaf:' + (s.plant ? 'none' : 'inline'),
+               '--jobi-plant-violets:' + (s.plant === 'violets' ? 'inline' : 'none')]);
+    return t.replace('<svg ', '<svg style="' + v.join(';') + '" ');
+  };
+  const imageOf = async text => {
+    const url = URL.createObjectURL(new Blob([text], { type: 'image/svg+xml' }));
+    const img = new Image();
+    img.src = url;
+    try { await img.decode(); } catch (e) {}
+    return url;
+  };
+  /* the game's lettering, Fredoka, fetched with the characters so the page
+     above never waits on it; the page's own face stands in until it comes */
+  const font = () => {
+    if (document.getElementById('bp-font')) return;
+    const l = document.createElement('link');
+    l.id = 'bp-font'; l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Fredoka:wght@500..700&display=swap';
+    document.head.appendChild(l);
+  };
+  let faces = [], ready = false, loading = false;
+  const load = async () => {
+    if (loading) return;
+    loading = true;
+    font();
+    try {
+      const files = {};
+      await Promise.all([...new Set(CAST.map(c => c[1]))].map(async f => {
+        files[f] = idleOnly(await (await fetch(DIR + f + '-welcome.svg')).text());
+      }));
+      faces = await Promise.all(CAST.map(async ([who, file]) => {
+        const text = SKINS[who] ? skinned(files[file], SKINS[who]) : files[file];
+        /* the title's tile: Jobi himself, arms and all */
+        if (who === 'jobi') imageOf(text).then(u => { tileImg.src = u; });
+        const shell = armless(text);
+        const [idle, bonk, paws] = await Promise.all([imageOf(shell), imageOf(bonked(shell)), imageOf(armsOnly(text))]);
+        return { idle, bonk, paws };
+      }));
+      ready = true;
+      run();
+    } catch (e) { loading = false; }
+  };
+
+  /* ---- sound: made on the spot, nothing to download ---- */
+  let soundOn = store.get('bp-sound') !== 'off';
+  let ac = null, master = null, hiss = null;
+  const audio = () => {
+    if (!soundOn) return null;
+    if (!ac) {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      ac = new C();
+      master = ac.createGain();
+      master.gain.value = .42;
+      const squash = ac.createDynamicsCompressor();
+      master.connect(squash); squash.connect(ac.destination);
+    }
+    if (ac.state === 'suspended') ac.resume();
+    return ac;
+  };
+  const tone = (t, type, f0, f1, dur, vol, glide) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(f0, t);
+    if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + (glide || dur));
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + .006);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(master);
+    o.start(t); o.stop(t + dur + .03);
+  };
+  const noise = (t, dur, vol, f0, f1) => {
+    if (!hiss) {
+      hiss = ac.createBuffer(1, Math.floor(ac.sampleRate * .3), ac.sampleRate);
+      const d = hiss.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = hiss; f.type = 'bandpass'; f.Q.value = 1.1;
+    f.frequency.setValueAtTime(f0, t);
+    f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + .01);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(master);
+    s.start(t); s.stop(t + dur + .02);
+  };
+  /* bonks in quick succession climb a major pentatonic, so a good run sings */
+  const STEPS = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
+  const sfx = {
+    hit(n) {
+      if (!audio()) return;
+      const t = ac.currentTime;
+      const f = 587.33 * Math.pow(2, STEPS[Math.min(n, STEPS.length) - 1] / 12);
+      tone(t, 'sine', 210, 55, .14, .6);                       /* the thump */
+      noise(t, .045, .3, 2600, 900);                            /* the contact */
+      tone(t + .004, 'triangle', f * .8, f * 1.5, .1, .3, .05); /* the squeak */
+      tone(t + .05, 'sine', f * 2, f * 2, .16, .1);             /* and its ring */
+    },
+    whiff() {
+      if (!audio()) return;
+      noise(ac.currentTime, .13, .1, 500, 2400);
+    },
+    start() {
+      if (!audio()) return;
+      const t = ac.currentTime + .1;
+      tone(t, 'triangle', 784, 784, .1, .22);
+      tone(t + .1, 'triangle', 1175, 1175, .16, .22);
+    },
+    tick() {
+      if (!audio()) return;
+      tone(ac.currentTime, 'sine', 1320, 1320, .06, .14);
+    },
+    best() {
+      if (!audio()) return;
+      const t = ac.currentTime + .06;
+      [1046.5, 1318.5, 1568].forEach((f, i) => tone(t + i * .07, 'triangle', f, f, .18, .16));
+    },
+    end(record) {
+      if (!audio()) return;
+      const t = ac.currentTime;
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(t + i * .11, 'triangle', f, f, i === 3 ? .5 : .2, .22));
+      if (record) [1318.5, 1568, 2093].forEach((f, i) => tone(t + .5 + i * .07, 'sine', f, f, .22, .12));
+    },
+    faster() {
+      if (!audio()) return;
+      const t = ac.currentTime;
+      tone(t, 'triangle', 523.25, 1046.5, .14, .18, .11);
+      tone(t + .09, 'triangle', 784, 1568, .18, .16, .12);
+    },
+    bonus() {
+      if (!audio()) return;
+      const t = ac.currentTime + .04;
+      [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => tone(t + i * .06, 'triangle', f, f, .16, .18));
+    },
+    blip() {
+      if (!audio()) return;
+      tone(ac.currentTime, 'triangle', 880, 1320, .09, .2, .05);
+    },
+  };
+  const paintSound = () => {
+    soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    soundBtn.dataset.cursor = soundOn ? 'Mute' : 'Sound on';
+  };
+  paintSound();
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    store.set('bp-sound', soundOn ? 'on' : 'off');
+    paintSound();
+    sfx.blip();
+  });
+
+  /* ---- timers that a pause can clear in one go ---- */
+  const timers = new Set();
+  const later = (fn, ms) => {
+    const t = setTimeout(() => { timers.delete(t); fn(); }, ms);
+    timers.add(t);
+    return t;
+  };
+  const cancel = t => { clearTimeout(t); timers.delete(t); };
+  const clearAll = () => { timers.forEach(clearTimeout); timers.clear(); };
+
+  /* ---- effects ---- */
+  const STAR = '<svg viewBox="-12 -12 24 24"><path d="M0-9 2.7-3.4 8.8-2.7 4.3 1.5 5.5 7.6 0 4.6-5.5 7.6-4.3 1.5-8.8-2.7-2.7-3.4Z"/></svg>';
+  const POW = '<svg viewBox="-60 -60 120 120"><circle class="ring" r="36"/>' +
+              '<path class="burst" d="M0-46 10-18 38-28 21-5 46 8 17 14 19 42 0 23-19 42-17 14-46 8-21-5-38-28-10-18Z"/>' +
+              '<circle class="core" r="11"/></svg>';
+  /* the page's own colours: the headline tiles' amber and pink, the CV
+     key's green, the cloud's blue, and white */
+  const BITS = ['#F5B83D', '#EF476F', '#2FBF85', '#FFFFFF', '#3558D4', '#F5B83D'];
+  const put = (cls, x, y, html, life, vars) => {
+    const el = document.createElement('span');
+    el.className = cls;
+    el.style.left = x + 'px'; el.style.top = y + 'px';
+    if (vars) for (const k in vars) el.style.setProperty(k, vars[k]);
+    if (html) el.innerHTML = html;
+    fx.appendChild(el);
+    setTimeout(() => el.remove(), life);
+    return el;
+  };
+  const pointAt = e => {
+    const r = field.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+  /* a point on a molehill, fy down its box; s is its size against a 240px one */
+  const spot = (h, fy) => {
+    const r = field.getBoundingClientRect(), b = h.getBoundingClientRect();
+    return { x: b.left - r.left + b.width / 2, y: b.top - r.top + b.height * fy, s: b.width / 240 };
+  };
+  const bump = el => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); };
+  const puff = (x, y, kind) => put('bp-puff ' + kind, x, y, '<i></i><i></i><i></i><i></i>', 560);
+  /* one banner at a time: a cheer that lands on another waits its turn, and
+     any still waiting when time is up is dropped */
+  let bannerFree = 0;
+  const banner = (html, kind) => {
+    const end = kind === 'end', now = performance.now();
+    const wait = end || kind === 'bonus' ? 0 : Math.max(0, bannerFree - now);
+    bannerFree = now + wait + (end ? 2200 : 1000);
+    const show = () => {
+      if (!end && state !== 'play' && state !== 'bonus') return;
+      const r = field.getBoundingClientRect();
+      put('bp-banner' + (kind ? ' ' + kind : ''), r.width / 2, r.height * .42, html, end ? 2300 : 1300);
+    };
+    if (wait) later(show, wait); else show();
+  };
+  const confetti = () => {
+    if (still.matches) return;
+    const r = field.getBoundingClientRect();
+    for (let i = 0; i < 40; i++) {
+      const a = -Math.PI / 2 + (Math.random() - .5) * 2.6;
+      const d = 90 + Math.random() * 180;
+      put('bp-conf', r.width / 2, r.height * .45, '', 1700, {
+        '--dx': (Math.cos(a) * d * 1.6).toFixed(1) + 'px', '--dy': (Math.sin(a) * d).toFixed(1) + 'px',
+        '--r': Math.round(Math.random() * 720 - 360) + 'deg', '--c': BITS[i % BITS.length],
+        '--delay': Math.round(Math.random() * 140) + 'ms',
+      });
+    }
+  };
+  const shake = () => {
+    if (still.matches) return;
+    pitEl.classList.remove('shake'); void pitEl.offsetWidth; pitEl.classList.add('shake');
+  };
+
+  /* ---- the round ---- */
+  /* idle: peeking, waiting; play: the 30 seconds; bonus: until a miss;
+     over: quiet until Restart */
+  let state = 'idle';
+  let score = 0, left = ROUND, tick = null, mark = 0, lastSec = 99, passed = false, step = 0, extra = 0;
+  let quick = 0, lastHit = 0;    /* bonks in quick succession, for the climbing note */
+  let best = Number(store.get('bp-best')) || 0;
+  bestEl.textContent = best;
+  const fmt = ms => '0:' + String(Math.ceil(ms / 1000)).padStart(2, '0');
+  const say = t => { if (hint.textContent !== t) hint.textContent = t; };
+  /* how far into the round, eased so it starts gently and ends in a rush:
+     0 at the whistle, about .2 at 10 seconds, .53 at 20, 1 at Time */
+  const heat = () => { const t = Math.min(1, (ROUND - left) / ROUND); return t * (.4 + .6 * t); };
+  const tempo = k => foot.style.setProperty('--bp-tempo', (1 - .38 * k).toFixed(3));
+  /* and two steps up, each with one more of them up at once */
+  const SPEEDS = [[10, 'Faster!'], [20, 'Even faster!']];
+  const bonks = n => n === 1 ? '1 bonk' : n + ' bonks';
+
+  const clockOn = () => {
+    if (state !== 'play' || tick) return;
+    mark = performance.now();
+    tick = setInterval(() => {
+      const now = performance.now();
+      left -= now - mark; mark = now;
+      if (left <= 0) { left = 0; bonusOn(); return; }
+      timeEl.textContent = fmt(left);
+      const sec = Math.ceil(left / 1000);
+      tempo(heat());
+      if (step < SPEEDS.length && (ROUND - left) / 1000 >= SPEEDS[step][0]) {
+        banner(SPEEDS[step][1], 'speed'); sfx.faster(); step++;
+      }
+      foot.classList.toggle('hurry', sec <= 5);
+      /* the last five: the time goes pink and jumps with each tick */
+      if (sec <= 5 && sec !== lastSec) { lastSec = sec; sfx.tick(); bump(timeEl); }
+    }, 100);
+  };
+  const clockOff = () => {
+    if (!tick) return;
+    clearInterval(tick); tick = null;
+    left = Math.max(0, left - (performance.now() - mark));
+  };
+
+  /* the clock face back to a clock */
+  const clockFace = () => { timeCap.textContent = 'Time'; timeEl.textContent = fmt(left); };
+  const start = () => {
+    state = 'play'; score = 0; left = ROUND; lastSec = 99; passed = false; step = 0; extra = 0;
+    scoreEl.textContent = '0'; clockFace();
+    tempo(0);
+    bestEl.textContent = best; bestStat.classList.remove('live');
+    foot.classList.add('playing'); foot.classList.remove('over', 'hurry', 'bonus');
+    say(best ? 'Your best is ' + best + '. Go!' : 'Bonk as many as you can');
+    banner('Go!');
+    sfx.start();
+    clockOn();
+  };
+  /* time is up, but not the round: the clock becomes the bonus count */
+  const bonusOn = () => {
+    clockOff();
+    state = 'bonus'; extra = 0;
+    foot.classList.remove('hurry'); foot.classList.add('bonus');
+    timeCap.textContent = 'Bonus'; timeEl.textContent = '+0'; bump(timeEl);
+    banner('Bonus time!<small>Miss one and it&rsquo;s over</small>', 'bonus');
+    sfx.bonus();
+    say('Bonus time: every bonk still counts, until you miss');
+  };
+  const finish = () => {
+    clockOff();
+    state = 'over';
+    foot.classList.remove('playing', 'hurry', 'bonus'); foot.classList.add('over');
+    tempo(0);
+    /* everyone still up ducks back down, and no one comes up again until
+       Restart */
+    [...up].forEach(h => { if (!h.classList.contains('hit')) { cancel(h._down); down(h); } });
+    resetBtn.dataset.cursor = 'Play again';
+    const record = score > best;
+    if (record) {
+      best = score; store.set('bp-best', String(best));
+      bestEl.textContent = best; bump(bestEl);
+      confetti();
+    }
+    bestStat.classList.remove('live');
+    const tally = bonks(score) + (extra ? ', ' + extra + ' in bonus time' : '');
+    banner((record ? 'New best!' : 'Missed!') + '<small>' + tally + '</small>', 'end');
+    sfx.end(record);
+    say(record ? tally + '. Your new best! Press Restart to play again'
+               : tally + '. Your best is ' + best + '. Press Restart to play again');
+  };
+  const restart = () => {
+    clockOff();
+    const wasOver = state === 'over';
+    state = 'idle'; score = 0; left = ROUND; passed = false; step = 0; extra = 0;
+    scoreEl.textContent = '0'; clockFace();
+    tempo(0);
+    bestEl.textContent = best; bestStat.classList.remove('live');
+    foot.classList.remove('playing', 'over', 'hurry', 'bonus');
+    resetBtn.dataset.cursor = 'Restart';
+    say(HINT);
+    resetBtn.classList.remove('spin', 'poke'); void resetBtn.offsetWidth; resetBtn.classList.add('spin');
+    /* the molehills wake back up */
+    if (wasOver && active) { cancel(popT); popT = later(pop, 300); }
+  };
+  /* a press on the quiet field after Time points at Restart */
+  const poke = () => {
+    resetBtn.classList.remove('poke'); void resetBtn.offsetWidth; resetBtn.classList.add('poke');
+    setTimeout(() => resetBtn.classList.remove('poke'), 450);
+  };
+  resetBtn.addEventListener('click', restart);
+
+  /* ---- the molehills at work ---- */
+  const up = new Set();
+  let lastFace = -1;
+  /* calm while waiting. In a round it heats up all the way: the gap before
+     the next one goes from about 0.8s to 0.24s, a stay from 1.15s to 0.5s,
+     and from two up at once to three after 10 seconds and four after 20
+     (three at most on a phone's five molehills). In bonus time it is one at
+     a time, each a little quicker than the last */
+  const pace = () => {
+    if (state === 'bonus') return { gap: 240 + Math.random() * 220, stay: Math.max(430, 820 - 30 * extra), max: 1 };
+    if (state !== 'play') return { gap: 850 + Math.random() * 650, stay: 1300 + Math.random() * 450, max: 2 };
+    const k = heat();
+    return { gap: (800 - 560 * k) * (.8 + Math.random() * .4), stay: 1150 - 640 * k, max: 2 + step };
+  };
+  const down = h => {
+    if (!up.has(h)) return;
+    h.classList.remove('up');
+    up.delete(h);
+    h.dataset.rest = '1';
+    later(() => {
+      h.classList.remove('hit');
+      delete h.dataset.rest;
+      if (!up.has(h)) { h._img.removeAttribute('href'); h._paws.removeAttribute('href'); }
+    }, 340);
+  };
+  let popT = null;
+  const pop = () => {
+    if (state === 'over') { popT = null; return; }
+    const p = pace();
+    popT = later(pop, p.gap);
+    const open = live();
+    if (up.size >= Math.min(p.max, open.length - 2)) return;
+    const free = open.filter(h => !up.has(h) && !h.dataset.rest);
+    if (!free.length) return;
+    const h = free[Math.floor(Math.random() * free.length)];
+    let f;
+    do { f = Math.floor(Math.random() * faces.length); } while (f === lastFace && faces.length > 1);
+    lastFace = f;
+    h._face = faces[f];
+    h._img.setAttribute('href', h._face.idle);
+    h._paws.setAttribute('href', h._face.paws);
+    h.classList.add('up');
+    up.add(h);
+    /* in bonus time, one that gets away is a miss (those already up when
+       the clock ran out are let off) */
+    const counts = state === 'bonus';
+    h._down = later(() => {
+      down(h);
+      if (counts && state === 'bonus') { const at = spot(h, .78); puff(at.x, at.y, 'dust'); finish(); }
+    }, p.stay);
+  };
+
+  const TENS = { 10: 'Nice!', 20: 'Great!', 30: 'Amazing!', 40: 'Unreal!' };
+  const juice = (h, at, scored) => {
+    const head = spot(h, .3), s = head.s;
+    shake();
+    put('bp-pow', at.x, at.y, POW, 440, { '--s': s.toFixed(3) });
+    const n = still.matches ? 0 : 9;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.random() * .5;
+      const d = (48 + Math.random() * 40) * Math.max(.7, s);
+      put('bp-bit' + (i % 3 ? '' : ' sq'), at.x, at.y, i % 3 ? STAR : '', 740, {
+        '--dx': (Math.cos(a) * d).toFixed(1) + 'px', '--dy': (Math.sin(a) * d * .8 - 10).toFixed(1) + 'px',
+        '--r': Math.round(Math.random() * 360 - 180) + 'deg', '--c': BITS[i % BITS.length],
+      });
+    }
+    put('bp-dizzy', head.x, spot(h, .26).y, '<i>' + STAR + '</i><i>' + STAR + '</i><i>' + STAR + '</i>', 760, { '--s': s.toFixed(3) });
+    setTimeout(() => { const rim = spot(h, .8); puff(rim.x, rim.y, 'dust'); }, 500);
+    if (scored) put('bp-plus', head.x, spot(h, .1).y, '+1', 950, { '--s': s.toFixed(3) });
+  };
+  const bop = (h, e) => {
+    if (state === 'over' || !up.has(h) || h.classList.contains('hit')) return false;
+    if (state === 'idle') start();
+    cancel(h._down);
+    h.classList.add('hit');
+    h._img.setAttribute('href', h._face.bonk);
+    const now = performance.now();
+    quick = now - lastHit < 1400 ? quick + 1 : 1;
+    lastHit = now;
+    const scored = state === 'play' || state === 'bonus';
+    juice(h, e ? pointAt(e) : spot(h, .45), scored);
+    if (scored) {
+      score += 1;
+      scoreEl.textContent = score; bump(scoreEl);
+      if (state === 'bonus') { extra += 1; timeEl.textContent = '+' + extra; bump(timeEl); }
+      if (best && score > best) {
+        bestEl.textContent = score;
+        if (!passed) {
+          passed = true;
+          bestStat.classList.add('live'); bump(bestEl);
+          banner('New best!', 'cheer'); sfx.best();
+        }
+      } else if (TENS[score]) banner(score + '<small>' + TENS[score] + '</small>', 'cheer');
+    }
+    sfx.hit(quick);
+    if (e && e.pointerType === 'touch' && navigator.vibrate) navigator.vibrate(12);
+    /* a moment to see it dizzy, then down it goes */
+    h._down = later(() => down(h), 480);
+    return true;
+  };
+  const whiff = e => {
+    const p = pointAt(e);
+    puff(p.x, p.y, 'grass');
+    sfx.whiff();
+    quick = 0;
+  };
+  /* the press, not the click, so a quick tap lands while the character is
+     still up; only the character's own shape (.m-hit) counts */
+  field.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    const hit = e.target.closest && e.target.closest('.m-hit');
+    const h = hit && hit.closest('.bp-hole');
+    if (h && bop(h, e)) return;
+    /* another press on one already bonked is neither a point nor a miss */
+    if (h && h.classList.contains('hit')) return;
+    whiff(e);
+    if (state === 'bonus') finish();
+    else if (state === 'over') poke();
+  });
+  /* the keyboard: Tab to a molehill, Enter or Space */
+  holes.forEach(h => h.addEventListener('click', e => { if (e.detail === 0) bop(h, null); }));
+
+  /* the mallet, only over the field */
+  field.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') body.classList.add('bp-aim'); });
+  field.addEventListener('pointerleave', () => body.classList.remove('bp-aim'));
+
+  /* ---- only while it can be seen ---- */
+  let seen = false, active = false;
+  const run = () => {
+    const want = seen && ready && !document.hidden;
+    if (!seen) body.classList.remove('bp-aim');
+    if (want === active) return;
+    active = want;
+    if (want) {
+      popT = later(pop, 250);
+      clockOn();
+    } else {
+      clearAll();
+      clockOff();
+      holes.forEach(h => {
+        h.classList.remove('up', 'hit'); delete h.dataset.rest;
+        h._img.removeAttribute('href'); h._paws.removeAttribute('href');
+      });
+      up.clear();
+    }
+  };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) load(); }, { rootMargin: '600px 0px' }).observe(foot);
+    new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; run(); }, { threshold: .2 }).observe(field);
+  } else {
+    seen = true; load();
+  }
+  document.addEventListener('visibilitychange', run);
 })();
 </script>
 </body>
