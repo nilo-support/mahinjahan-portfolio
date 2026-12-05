@@ -4087,45 +4087,431 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
   }
   @media (prefers-reduced-motion: reduce) { .lb-media { transition: none; } }
 
+  /* ---------- the carnival: a livelier nav, Stack-a-Jobi ----------
+     The site is a small fair: a weather mascot, the Jobiverse, a game at
+     the bottom of home. The chrome joins in, but only by moving, never by
+     dressing up: the clock's figures roll over like a scoreboard, the
+     links' blocks swing down like hinged signs and their letters hop, and
+     beside Playground a green key opens a side panel with a second game,
+     Stack-a-Jobi, as plain and white as the page. */
+
+  /* --- the clock: each figure rolls up to the next, a scoreboard's tick --- */
+  .hp-clock .ck-d, .hp-clock .ck-c { display: inline-grid; vertical-align: top; }
+  .hp-clock .ck-d { overflow: hidden; }
+  .hp-clock .ck-c b { font-weight: inherit; }
+  .hp-clock .ck-d b { grid-area: 1 / 1; font-weight: inherit; }
+  .hp-clock .ck-d b.in { animation: ckIn .5s cubic-bezier(.3, 1.45, .5, 1) both; }
+  .hp-clock .ck-d b.out { animation: ckOut .32s cubic-bezier(.6, 0, .9, .5) forwards; }
+  @keyframes ckIn { from { transform: translateY(85%); } to { transform: none; } }
+  @keyframes ckOut { to { transform: translateY(-85%); opacity: 0; } }
+
+  /* --- the links: a sign that swings down on its hinge, letters that hop --- */
+  .hp-nav-items > a .lw { display: inline-block; }
+  @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+    /* folded up out of sight at rest (edge-on it would still show as a
+       sliver, so it fades once it is up) */
+    html body .hp-nav-items a:not(.nav-out)::before {
+      transform: perspective(140px) rotateX(-95deg); transform-origin: 50% 0; opacity: 0;
+      transition: transform .55s cubic-bezier(.3, 1.55, .45, 1), opacity .12s linear .28s;
+    }
+    html body .hp-nav-items a:not(.nav-out):hover::before {
+      transform: perspective(140px) rotateX(0deg); opacity: 1;
+      transition: transform .55s cubic-bezier(.3, 1.55, .45, 1), opacity 0s;
+    }
+    html body[data-page="about"] .hp-nav-items a[data-page="about"]::before,
+    html body[data-page="playground"] .hp-nav-items a[data-page="playground"]::before { transform: none; opacity: 1; }
+    .hp-nav-items > a:hover .lw { animation: navHop .46s cubic-bezier(.3, 1.6, .5, 1) calc(var(--i) * 26ms) both; }
+  }
+  @keyframes navHop { 0% { transform: none; } 38% { transform: translateY(-4px); } 100% { transform: none; } }
+
+  /* --- the Stack key: a deep green game key with white Fredoka lettering
+     (5.3:1), a darker bottom edge, and a little tower whose top block
+     slides, drops and lands with a squash, the way the game's do. On hover
+     the key lifts, its letters hop like the links' and a shine runs
+     across; now and then the shine runs on its own --- */
+  .nav-play {
+    appearance: none; position: relative; display: inline-flex; align-items: center; gap: 8px; overflow: hidden;
+    height: 34px; margin: -3px 0; padding: 0 13px 3px 10px; border: 0; border-radius: 0;
+    background: #0E7A52; color: #FFFFFF; cursor: pointer;
+    font: 600 16px/1 'Fredoka', var(--font); letter-spacing: .02em;
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .3);
+    transition: transform .22s var(--ease-out), box-shadow .1s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-play:hover { transform: translateY(-2px); }
+  .nav-play:active { transform: translateY(1px); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .3); transition-duration: .06s; }
+  .nav-play:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .nav-play .np-word .lw { display: inline-block; }
+  .nav-play::after {
+    content: ''; position: absolute; top: -4px; bottom: -4px; left: -14px; width: 12px; pointer-events: none;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .42), rgba(255, 255, 255, 0));
+    transform: skewX(-20deg); opacity: 0;
+  }
+  .np-tower { --np-up: -5px; --np-dx: 5px; position: relative; display: block; width: 18px; height: 15px; flex: none; transform: translateY(1px); }
+  .np-tower i { position: absolute; display: block; height: 4px; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .22); }
+  .np-tower i:nth-child(1) { left: 1px; bottom: 0; width: 16px; background: #F5B83D; }
+  .np-tower i:nth-child(2) { left: 3px; bottom: 5px; width: 12px; background: #EF476F; }
+  .np-tower i:nth-child(3) { left: 4px; bottom: 10px; width: 10px; background: #FFFFFF; transform-origin: 50% 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .np-tower i:nth-child(3) { animation: npDrop 3.4s ease-in-out infinite; }
+    .np-tower i:nth-child(2) { animation: npDip 3.4s ease-out infinite; }
+    .nav-play:hover .np-tower i:nth-child(3) { animation: npDrop2 1.3s ease-in-out infinite; }
+    .nav-play:hover .np-tower i:nth-child(2) { animation: npDip2 1.3s ease-out infinite; }
+    .nav-play::after { animation: npShine 7s ease-in-out 2.5s infinite; }
+    .nav-play:hover::after { animation: npShine2 .7s ease-out both; }
+  }
+  @media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .nav-play:hover .np-word .lw { animation: navHop .46s cubic-bezier(.3, 1.6, .5, 1) calc(var(--i) * 30ms) both; }
+  }
+  /* the top block: slides one way and the other over the tower, drops,
+     squashes as it lands (the block under it dipping), then starts again */
+  @keyframes npDrop {
+    0% { transform: translate(calc(var(--np-dx) * -1), var(--np-up)); opacity: 1; }
+    26% { transform: translate(var(--np-dx), var(--np-up)); }
+    44% { transform: translate(0, var(--np-up)); animation-timing-function: cubic-bezier(.55, 0, 1, .55); }
+    52% { transform: translate(0, 0) scale(1.2, .6); animation-timing-function: ease-out; }
+    60% { transform: translate(0, 0) scale(.94, 1.12); }
+    68%, 86% { transform: none; opacity: 1; }
+    93% { transform: none; opacity: 0; }
+    94%, 100% { transform: translate(calc(var(--np-dx) * -1), var(--np-up)); opacity: 0; }
+  }
+  @keyframes npDrop2 {
+    0% { transform: translate(calc(var(--np-dx) * -1), var(--np-up)); opacity: 1; }
+    26% { transform: translate(var(--np-dx), var(--np-up)); }
+    44% { transform: translate(0, var(--np-up)); animation-timing-function: cubic-bezier(.55, 0, 1, .55); }
+    52% { transform: translate(0, 0) scale(1.2, .6); animation-timing-function: ease-out; }
+    60% { transform: translate(0, 0) scale(.94, 1.12); }
+    68%, 86% { transform: none; opacity: 1; }
+    93% { transform: none; opacity: 0; }
+    94%, 100% { transform: translate(calc(var(--np-dx) * -1), var(--np-up)); opacity: 0; }
+  }
+  @keyframes npDip { 0%, 51%, 64%, 100% { transform: none; } 55% { transform: translateY(1px); } }
+  @keyframes npDip2 { 0%, 51%, 64%, 100% { transform: none; } 55% { transform: translateY(1px); } }
+  @keyframes npShine { 0%, 86% { opacity: 1; transform: skewX(-20deg) translateX(0); } 100% { opacity: 1; transform: skewX(-20deg) translateX(130px); } }
+  @keyframes npShine2 { from { opacity: 1; transform: skewX(-20deg) translateX(0); } to { opacity: 1; transform: skewX(-20deg) translateX(130px); } }
+  @media (max-width: 700px) {
+    .hp-nav .hp-nav-items > .nav-play {
+      height: auto; margin: 0 -10px 6px; padding: 0 10px; gap: 14px; isolation: isolate;
+      background: none; box-shadow: none; color: var(--mascot-ink); overflow: visible;
+      font-family: var(--font); font-weight: 400; font-size: 44px; line-height: 1.14; letter-spacing: -.025em;
+    }
+    .hp-nav .hp-nav-items > .nav-play::after { display: none; }
+    .hp-nav .hp-nav-items > .nav-play::before {
+      content: ''; position: absolute; inset: 0; z-index: -1; background: #2FBF85;
+      transform: scaleX(0); transform-origin: left center; transition: transform .3s var(--ease-out);
+    }
+    .hp-nav .hp-nav-items > .nav-play:active::before { transform: scaleX(1); }
+    .hp-nav .hp-nav-items > .nav-play:active { color: #14141B; }
+    .hp-nav .hp-nav-items > .nav-play .np-tower { --np-up: -8px; --np-dx: 7px; width: 30px; height: 26px; transform: translateY(2px); }
+    .hp-nav .hp-nav-items > .nav-play .np-tower i { height: 7px; }
+    .hp-nav .hp-nav-items > .nav-play .np-tower i:nth-child(1) { left: 1px; width: 28px; }
+    .hp-nav .hp-nav-items > .nav-play .np-tower i:nth-child(2) { left: 5px; bottom: 9px; width: 20px; }
+    .hp-nav .hp-nav-items > .nav-play .np-tower i:nth-child(3) { left: 7px; bottom: 18px; width: 16px; }
+  }
+
+  /* --- Stack-a-Jobi, in a panel from the right ---
+     Set out like a phone game: the whole panel is the scene, the weather
+     filling all of it, the weather mascot big at the top centre, the
+     figures small in one top corner and the keys in the other. It opens on
+     a title over a tower that builds itself, cycling the weathers, with a
+     Play key; a fall ends on a card with Play again. Lettered like the
+     footer's game: Fredoka, filled and edged in white, for the name, the
+     figures and the shouts; mono capitals for the captions; square keys
+     with a darker bottom edge. */
+  .sg-scrim {
+    position: fixed; inset: 0; z-index: 85; background: rgba(16, 18, 30, .32);
+    opacity: 0; transition: opacity .3s ease;
+  }
+  .sg-scrim.on { opacity: 1; }
+  .sg {
+    --sg-bg: #FFFFFF; --sg-ink: #14141B; --sg-cap: #5E5E6C; --sg-title: #138A5C; --sg-edge: #FFFFFF;
+    --sg-pip: rgba(20, 20, 27, .12); --sg-fig: var(--accent); --sg-chip: rgba(255, 255, 255, .8);
+    --sg-top: max(64px, 11%); --sg-lift: 164px; --sg-figs: 112px;
+    --sg-display: 'Fredoka', var(--font);
+    --sg-mono: var(--hp-mono, ui-monospace, 'SF Mono', Menlo, Consolas, monospace);
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 86;
+    width: min(460px, 100vw); overflow: hidden;
+    background: var(--sg-bg); color: var(--sg-ink);
+    box-shadow: -18px 0 50px rgba(16, 18, 30, .16);
+    transform: translateX(104%); transition: transform .5s var(--spring-drawer, var(--ease-out));
+    font-family: var(--font); font-size: 15px; line-height: 1.5;
+    -webkit-user-select: none; user-select: none;
+  }
+  .sg.open { transform: none; }
+  .sg[hidden], .sg-scrim[hidden] { display: none; }
+  body.mascot-moon:has(.nightfall.on) .sg {
+    --sg-bg: #101B33; --sg-ink: #EEF4FF; --sg-cap: #B7C2DA; --sg-title: #8EE6B8; --sg-edge: #0A1226;
+    --sg-pip: rgba(234, 241, 255, .16); --sg-chip: rgba(8, 14, 34, .55);
+  }
+  /* the dark stretches of weather (thunder, night) take light type */
+  .sg:is([data-wx="night"], [data-wx="thunder"]) {
+    --sg-ink: #EEF4FF; --sg-cap: #C9D4EC; --sg-pip: rgba(234, 241, 255, .2); --sg-fig: #FDD989; --sg-edge: #0A1226; --sg-title: #8EE6B8;
+    --sg-chip: rgba(8, 14, 34, .55);
+  }
+  body.sg-open { overflow: hidden; }
+  .sg p { margin: 0; }
+  .sg-stat-best, .sg-tagline, .sg-hint, .sg-wx, .sg-menu-best {
+    font-family: var(--sg-mono); font-size: 11px; line-height: 1.45; font-weight: 400;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--sg-cap); transition: color .8s ease;
+  }
+
+  /* the scene, the whole panel */
+  .sg-play {
+    position: absolute; inset: 0; outline: none;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  }
+  .sg-play:focus-visible { box-shadow: inset 0 0 0 3px var(--accent); }
+  .sg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .sg-jobi {
+    position: absolute; left: 0; top: 0; height: auto; max-width: none; pointer-events: none;
+    transform-origin: 50% 88%; will-change: transform;
+  }
+  .sg-jobi:not([src]) { visibility: hidden; }
+
+  /* the top, kept simple: sound in one corner, retry and close in the
+     other, and in play the height big under the mascot, with the best and
+     the run of perfect drops small beneath it */
+  .sg-hud {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 3; pointer-events: none;
+    display: flex; align-items: flex-start; justify-content: space-between; padding: 16px 16px 0;
+  }
+  .sg-hud > * { pointer-events: auto; }
+  .sg-figs {
+    position: absolute; left: 50%; top: var(--sg-figs); z-index: 3; pointer-events: none;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    transform: translateX(-50%); transition: opacity .4s ease, transform .5s var(--ease-out);
+  }
+  .sg.menu .sg-figs { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+  .sg-height {
+    display: block; font: 700 46px/1 var(--sg-display); color: var(--sg-fig); font-variant-numeric: tabular-nums;
+    -webkit-text-stroke: 7px var(--sg-edge); paint-order: stroke fill; transform-origin: 50% 80%;
+    filter: drop-shadow(0 0 .6px rgba(20, 20, 27, .3)); transition: color .8s ease;
+  }
+  .sg-height.bump, .sg-stat-best b.bump, .sg-menu-best b.bump { animation: bpBump .3s cubic-bezier(.3, 1.6, .5, 1); }
+  .sg-sub { display: flex; align-items: center; gap: 10px; }
+  .sg-stat-best b {
+    display: inline-block; margin-left: .5em; font-family: var(--sg-display); font-size: 14px; font-weight: 600;
+    letter-spacing: 0; color: var(--sg-ink); transition: color .8s ease;
+  }
+  .sg-stat-best.live b { color: var(--sg-fig); }
+  /* the run of perfect drops: three pips, and at three the block grows */
+  .sg-pips { display: flex; align-items: center; gap: 3px; }
+  .sg-pips i {
+    display: block; width: 8px; height: 8px; background: var(--sg-pip);
+    transition: background-color .18s ease, transform .35s cubic-bezier(.3, 1.6, .5, 1);
+  }
+  .sg-pips i.on { background: var(--sg-fig); transform: translateY(-2px); }
+  .sg-pips.full i { animation: sgPip .9s ease-in-out infinite alternate; }
+  .sg-pips.full i:nth-child(2) { animation-delay: .12s; }
+  .sg-pips.full i:nth-child(3) { animation-delay: .24s; }
+  @keyframes sgPip { from { transform: translateY(-2px); } to { transform: translateY(-5px); } }
+  .sg-keys { display: flex; gap: 8px; }
+  .sg-key {
+    appearance: none; display: grid; place-items: center; width: 38px; height: 38px; margin: 0; padding: 0;
+    border: 0; border-radius: 0; background: var(--k-bg); color: var(--k-ink); cursor: pointer;
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .2);
+    transition: transform .22s var(--ease-out), box-shadow .1s ease, opacity .3s ease; -webkit-tap-highlight-color: transparent;
+  }
+  .sg-key:hover { transform: translateY(-2px); }
+  .sg-key:active { transform: translateY(1px); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .2); transition-duration: .06s; }
+  .sg-key:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .sg-key svg { display: block; width: 52%; height: 52%; }
+  .sg-close { --k-bg: #14141B; --k-ink: #FFFFFF; }
+  .sg:is([data-wx="night"], [data-wx="thunder"]) .sg-close, body.mascot-moon:has(.nightfall.on) .sg-close { --k-bg: #EEF4FF; --k-ink: #14141B; }
+  .sg-sound { --k-bg: #F5B83D; --k-ink: #14141B; }
+  .sg-sound .off, .sg-sound[aria-pressed="false"] .on { display: none; }
+  .sg-sound[aria-pressed="false"] .off { display: block; }
+  .sg-reset { --k-bg: #EF476F; --k-ink: #FFFFFF; }
+  .sg-reset.spin svg { animation: bpSpin .5s var(--ease-out); }
+  .sg.menu .sg-reset { display: none; }
+
+  /* the weather up there: the site's own mascot, cloud, sun or moon, at
+     the top, crossfading as it turns, the cloud taking each weather's
+     colour and manner as it does on the home page. On the title it is
+     bigger and lower, just over the name, and springs up into place as
+     play begins. (Its line, for screen readers, is kept out of sight: the
+     banner says what each weather does as it arrives.) */
+  .sg-sky {
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%); transform-origin: 50% 0; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; pointer-events: none;
+    transition: top .75s cubic-bezier(.3, 1.2, .5, 1), transform .75s cubic-bezier(.3, 1.2, .5, 1);
+  }
+  .sg.menu .sg-sky { top: var(--sg-top); transform: translateX(-50%) scale(1.5); }
+  .sg-mascots { position: relative; display: block; width: 172px; height: 100px; }
+  .sg-mascot {
+    position: absolute; left: 50%; bottom: 0; width: auto; height: 94px; overflow: visible;
+    opacity: 0; transform: translateX(-50%) translateY(8px) scale(.8);
+    transition: opacity .8s ease, transform 1s cubic-bezier(.3, 1.4, .5, 1);
+  }
+  .sg-mascot.sun-mascot { height: 136px; bottom: -18px; }
+  .sg-mascot.moon-mascot { height: 106px; bottom: -4px; }
+  .sg-mascot .cloud-hand, .sg-mascot .cloud-hand-hide, .sg-mascot .star-hand, .sg-mascot .headphones { display: none; }
+  .sg-sky[data-m="cloud"] .sg-m-cloud, .sg-sky[data-m="sun"] .sg-m-sun, .sg-sky[data-m="moon"] .sg-m-moon {
+    opacity: 1; transform: translateX(-50%);
+  }
+  .sg-m-cloud [fill="#D7E2F3"] { transition: fill 1.2s ease; }
+  .sg-sky[data-wx="wind"] .sg-m-cloud [fill="#D7E2F3"] { fill: #C9DAEE; }
+  .sg-sky[data-wx="rain"] .sg-m-cloud [fill="#D7E2F3"] { fill: #A6B4CA; }
+  .sg-sky[data-wx="snow"] .sg-m-cloud [fill="#D7E2F3"] { fill: #E4EBF6; }
+  .sg-sky[data-wx="fog"] .sg-m-cloud [fill="#D7E2F3"] { fill: #D7DBE2; }
+  .sg-sky[data-wx="thunder"] .sg-m-cloud [fill="#D7E2F3"] { fill: #7E8898; }
+  .sg-sky[data-wx="fog"] .sg-m-cloud .eyes-open { clip-path: inset(40% 0 0 0); animation: none; }
+  .sg-sky:is([data-wx="snow"], [data-wx="wind"]) .sg-m-cloud .eyes-open { opacity: 0; animation: none; }
+  .sg-sky:is([data-wx="snow"], [data-wx="wind"]) .sg-m-cloud .eyes-happy { opacity: 1; }
+  .sg-sky[data-wx="thunder"] .sg-m-cloud .cloud-mouth { transform: scale(1); opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sg-sky[data-wx="cloud"] .sg-m-cloud .mascot-inner { animation: mascotBob 3s ease-in-out infinite; }
+    .sg-sky[data-wx="wind"] .sg-m-cloud .mascot-inner { animation: windLean 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 82%; }
+    .sg-sky[data-wx="snow"] .sg-m-cloud .mascot-inner { animation: snowShiver 3.2s ease-in-out infinite; }
+    .sg-sky[data-wx="thunder"] .sg-m-cloud .mascot-inner { animation: thunderFlinch 3.1s ease-out infinite; }
+    .sg-sky[data-wx="sun"] .sg-m-sun .mascot-inner { animation: sunPulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .sg-sky.turn .sg-mascots { animation: sgTurn .9s cubic-bezier(.3, 1.5, .5, 1); }
+  }
+  @keyframes sgTurn { 0% { transform: scale(1); } 30% { transform: scale(1.16) rotate(-4deg); } 100% { transform: none; } }
+  .sg-wx {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+
+  /* the title: the mascot over the name, a line, a big Play key and the
+     best so far as a small badge, over the tower building itself; they
+     come in one after another as the panel opens */
+  .sg-menu {
+    position: absolute; left: 0; right: 0; z-index: 4;
+    display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 20px;
+  }
+  .sg-menu { top: calc(var(--sg-top) + var(--sg-lift)); transition: opacity .35s ease, transform .55s var(--ease-out), visibility 0s; }
+  .sg:not(.menu) .sg-menu {
+    opacity: 0; transform: translateY(-16px) scale(.96); pointer-events: none; visibility: hidden;
+    transition: opacity .3s ease, transform .5s var(--ease-out), visibility 0s .5s;
+  }
+  .sg-name {
+    font-family: var(--sg-display); font-weight: 700; line-height: 1.02; letter-spacing: 0; white-space: nowrap;
+    -webkit-text-stroke: .16em var(--sg-edge); paint-order: stroke fill;
+    filter: drop-shadow(0 0 .6px rgba(20, 20, 27, .3)) drop-shadow(0 4px 0 rgba(20, 20, 27, .07));
+  }
+  .sg-name { font-size: clamp(44px, 12vw, 58px); color: var(--sg-title); transition: color .8s ease; }
+  @keyframes sgFloat { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-6px) rotate(1.5deg); } }
+  .sg-tagline { margin-top: 10px !important; }
+  .sg-go {
+    appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-width: 188px; height: 60px; margin: 26px 0 0; padding: 0 34px 3px 28px; border: 0; border-radius: 0;
+    background: #2FBF85; color: #14141B; cursor: pointer;
+    font: 600 24px/1 var(--sg-display); letter-spacing: .01em;
+    box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .2);
+    transition: transform .22s var(--ease-out), box-shadow .1s ease; -webkit-tap-highlight-color: transparent;
+  }
+  .sg-go svg { width: 20px; height: 20px; }
+  .sg-go:hover { transform: translateY(-3px); }
+  .sg-go:active { transform: translateY(1px); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .2); transition-duration: .06s; }
+  .sg-go:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  @keyframes sgBreathe { 0%, 100% { transform: none; } 50% { transform: translateY(-3px) scale(1.03); } }
+  .sg-menu-best {
+    display: inline-flex; align-items: center; gap: 7px; height: 30px; margin-top: 18px !important; padding: 0 12px 0 10px;
+    background: var(--sg-chip); box-shadow: inset 0 -2px 0 rgba(20, 20, 27, .08); transition: color .8s ease, background-color .8s ease;
+  }
+  .sg-menu-best[hidden] { display: none; }
+  .sg-menu-best svg { width: 13px; height: 13px; color: #F5B83D; }
+  .sg-menu-best b { font-family: var(--sg-display); font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--sg-ink); }
+  @keyframes sgIn { from { opacity: 0; translate: 0 16px; scale: .9; } to { opacity: 1; translate: 0 0; scale: 1; } }
+  @keyframes sgDrop { from { opacity: 0; translate: 0 -36px; } to { opacity: 1; translate: 0 0; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .sg.open.menu .sg-sky { animation: sgDrop .8s cubic-bezier(.3, 1.4, .5, 1) .06s both; }
+    .sg.open.menu .sg-name { animation: sgIn .6s cubic-bezier(.3, 1.4, .5, 1) .16s both, sgFloat 3.2s ease-in-out .9s infinite; }
+    .sg.open.menu .sg-tagline { animation: sgIn .5s var(--ease-out) .26s both; }
+    .sg.open.menu .sg-start { animation: sgIn .6s cubic-bezier(.3, 1.5, .5, 1) .34s both, sgBreathe 2.4s ease-in-out 1.1s infinite; }
+    .sg.open.menu .sg-menu-best { animation: sgIn .5s var(--ease-out) .42s both; }
+  }
+
+  /* the call-outs, the ring round a perfect drop, and confetti */
+  .sg-fx { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+  .sg-fx > span { position: absolute; display: block; }
+  .sg-shout {
+    transform: translate(-50%, -50%); white-space: nowrap; text-align: center;
+    font: 700 32px/1 var(--sg-display); color: var(--sg-fig);
+    -webkit-text-stroke: 7px var(--sg-edge); paint-order: stroke fill;
+    animation: bpPlus .95s cubic-bezier(.2, .8, .3, 1) forwards;
+  }
+  .sg-shout.big { font-size: 48px; -webkit-text-stroke-width: 10px; animation: bpBanner 1.3s cubic-bezier(.2, .9, .3, 1) forwards; }
+  .sg-shout.wx { color: #EF476F; animation-duration: 2s; }
+  .sg-shout small {
+    display: block; margin-top: .16em; font-size: .38em; font-weight: 600;
+    color: var(--sg-ink); -webkit-text-stroke-width: 6px;
+  }
+  .sg-ring { width: 0; height: 0; animation: sgRing .5s cubic-bezier(.2, .8, .3, 1) forwards; }
+  .sg-ring::before {
+    content: ''; position: absolute; left: calc(var(--w) / -2 - 6px); top: calc(var(--h) / -2 - 6px);
+    width: calc(var(--w) + 12px); height: calc(var(--h) + 12px); box-sizing: border-box;
+    border: 3px solid #FFFFFF; box-shadow: 0 0 0 2px var(--accent);
+  }
+  @keyframes sgRing { from { opacity: 1; transform: scale(.9); } to { opacity: 0; transform: scale(1.18); } }
+  .sg-conf {
+    width: 8px; height: 12px; margin: -6px 0 0 -4px; background: var(--c);
+    animation: bpConf 1.4s cubic-bezier(.15, .6, .35, 1) var(--delay, 0ms) both;
+  }
+  /* the hint, under the weather's line */
+  .sg-hint {
+    position: absolute; left: 18px; right: 18px; top: max(214px, calc(40% - 24px)); z-index: 2; text-align: center;
+    transition: opacity .3s ease, color .8s ease;
+  }
+  .sg-hint b { font-weight: 400; }
+  .sg.menu .sg-hint, .sg.over .sg-hint, .sg.playing:not(.tip) .sg-hint { opacity: 0; }
+  .sg.playing.tip .sg-hint { opacity: 1; color: var(--sg-ink); }
+
+  @media (max-width: 700px) {
+    .hp-nav.open .hp-nav-items > :nth-child(6) { transition-delay: .44s; }
+    .sg { --sg-lift: 140px; --sg-figs: 98px; }
+    .sg-hud { padding: 14px 14px 0; }
+    .sg-key { width: 36px; height: 36px; }
+    .sg-keys { gap: 6px; }
+    .sg-height { font-size: 40px; }
+    .sg-mascots { width: 132px; height: 84px; }
+    .sg-mascot { height: 78px; }
+    .sg-mascot.sun-mascot { height: 114px; bottom: -15px; }
+    .sg-mascot.moon-mascot { height: 88px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .np-tower i:nth-child(3), .hp-clock .ck-d b, .sg-pips i { animation: none !important; }
+    .hp-nav-items > a:hover .lw { animation: none; }
+    .sg { transition-duration: .01s; }
+  }
+
   /* ---------- the footer: Bonk-a-Jobi ----------
-     A meadow across the bottom of home, so the page ends somewhere, with a
-     whack-a-mole in it. It comes up out of the page rather than sitting on
-     it: the far hills start as a haze and only firm up as they come nearer,
-     so there is no edge between the last row of work and the grass. It meets
-     the page halfway: the captions, keys and colours are the portfolio's
-     (mono capitals, square keys with a darker bottom edge, a square tile by
-     the name like the headline's, the mascot's colour for the score), and
-     only what the game shouts (its name, the figures, the points and the
-     banners) is in Fredoka, a round face that suits the characters,
-     filled with colour and edged in white. Light by day; under the night sky the
-     same scene goes moonlit, with fireflies. Everything is painted from the
-     palette below. */
+     The bottom of home: one hairline to say the work has ended, then a small
+     whack-a-mole on the page's own white. It meets the page halfway: the
+     captions, keys and colours are the portfolio's (mono capitals, square
+     keys with a darker bottom edge, a square tile by the name like the
+     headline's, the mascot's colour for the score), and only what the game
+     shouts (its name, the figures, the points and the banners) is in
+     Fredoka, a round face that suits the characters, filled with colour and
+     edged in white. The holes are drawn flat, a pale rim round a dark
+     opening, and the characters carry a faint line so they hold on white.
+     Under the night sky it sits on the dusk at the foot of the page. */
   #home .hp { padding-bottom: 0; }
   .bp {
     --bp-display: 'Fredoka', var(--font);
-    --bp-far: #E8F4E0; --bp-mid: #D7EDCA; --bp-near: #C6E6B3; --bp-grass: #BBE1A6; --bp-grass-2: #B2DC9B;
-    --bp-tuft: #87C870; --bp-tuft-2: #73B95D;
-    --bp-tree: #9FD688; --bp-tree-lo: #8ACA72; --bp-tree-hi: #C2E8AE; --bp-trunk: #C1956B;
-    --bp-dirt-hi: #F5D8AC; --bp-dirt-top: #E2B07A; --bp-dirt: #C98D56; --bp-dirt-dark: #AE7142;
-    --bp-pit-1: #714729; --bp-pit-2: #3F2617; --bp-pit-3: #22130A;
-    --bp-shade: rgba(50, 112, 36, .16);
-    --bp-soil: #F2E1C3; --bp-soil-dot: #E7CEA6;
-    --bp-ink: #14141B; --bp-cap: #485A4A; --bp-base-ink: #6E4D30;
-    --bp-track: rgba(20, 50, 20, .13); --bp-edge: #FFFFFF; --bp-title: #138A5C;
-    position: relative; align-self: stretch; box-sizing: border-box; margin-top: clamp(150px, 13vw, 230px);
+    --bp-rule: rgba(20, 20, 27, .12);
+    --bp-rim: #F1F1F4; --bp-rim-side: #E2E2E8; --bp-rim-hi: #FFFFFF;
+    --bp-pit-1: #484852; --bp-pit-2: #2B2B34; --bp-pit-3: #17171D;
+    --bp-ink: var(--ink); --bp-cap: var(--case-cap); --bp-base-ink: var(--case-cap);
+    --bp-puff: #E4E4EA; --bp-edge: #FFFFFF; --bp-title: #138A5C;
+    position: relative; align-self: stretch; box-sizing: border-box;
+    margin-top: clamp(110px, 10vw, 170px); padding-top: clamp(52px, 4.6vw, 76px);
     color: var(--bp-ink); font-family: var(--font); font-size: 15px; line-height: 1.5; letter-spacing: .014em;
   }
-  /* under the night sky: the same meadow by moonlight */
+  /* the divider: one hairline, the width of the work above it */
+  .bp::before {
+    content: ''; position: absolute; top: 0; left: var(--edge); right: var(--edge);
+    height: 1px; background: var(--bp-rule);
+  }
+  /* under the night sky: the same, in the dusk's colours. The last row sits
+     on the pale band at the very foot, so it keeps dark type */
   body.home-active.mascot-moon:has(.nightfall.on) .bp {
-    --bp-far: #24384A; --bp-mid: #27434A; --bp-near: #2A4C46; --bp-grass: #2E5747; --bp-grass-2: #2B5243;
-    --bp-tuft: #3E7257; --bp-tuft-2: #35654C;
-    --bp-tree: #2F5E4C; --bp-tree-lo: #284F41; --bp-tree-hi: #3F765E; --bp-trunk: #5B4434;
-    --bp-dirt-hi: #AC8666; --bp-dirt-top: #88644B; --bp-dirt: #6F4F3A; --bp-dirt-dark: #573B2A;
-    --bp-pit-1: #3E291C; --bp-pit-2: #22160E; --bp-pit-3: #120B06;
-    --bp-shade: rgba(0, 0, 0, .26);
-    --bp-soil: #2A2433; --bp-soil-dot: #362D41;
-    --bp-ink: #EEF4FF; --bp-cap: #B7C9BE; --bp-base-ink: #D3C6B8;
-    --bp-track: rgba(255, 255, 255, .14); --bp-edge: #10192E; --bp-title: #8EE6B8;
+    --bp-rule: rgba(234, 241, 255, .22);
+    --bp-rim: rgba(234, 241, 255, .13); --bp-rim-side: rgba(234, 241, 255, .07); --bp-rim-hi: rgba(234, 241, 255, .36);
+    --bp-pit-1: #121C3E; --bp-pit-2: #0B122B; --bp-pit-3: #060B1B;
+    --bp-ink: #EEF4FF; --bp-cap: #C3CFEA; --bp-base-ink: #16233F;
+    --bp-puff: rgba(234, 241, 255, .42); --bp-edge: #10192E; --bp-title: #8EE6B8;
   }
   .bp p { margin: 0; }
   .bp-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -4133,96 +4519,45 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
   #bp-pit .s2 { stop-color: var(--bp-pit-2); }
   #bp-pit .s3 { stop-color: var(--bp-pit-3); }
 
-  /* the hills, in three depths. The far and middle ones are faded in from
-     nothing at their tops, so they rise out of whatever the page is showing
-     (white, the sun's wash, the rain, the night) without an edge */
-  .bp-sky { position: relative; height: clamp(130px, 13vw, 220px); }
-  .bp-layer { position: absolute; inset: 0; }
-  .bp-layer.far {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 18%, #000 80%);
-            mask-image: linear-gradient(to bottom, transparent 18%, #000 80%);
-  }
-  .bp-layer.mid {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 42%, #000 82%);
-            mask-image: linear-gradient(to bottom, transparent 42%, #000 82%);
-  }
-  .bp-hills { position: absolute; left: 0; bottom: -1px; width: 100%; height: calc(100% + 1px); display: block; }
-  .bp-hills .h-far { fill: var(--bp-far); }
-  .bp-hills .h-mid { fill: var(--bp-mid); }
-  .bp-hills .h-near { fill: var(--bp-near); }
-  .bp-hills .h-lawn { fill: var(--bp-grass); }
-  .bp-prop { position: absolute; display: block; overflow: visible; transform: translateX(-50%); }
-  .bp-prop .t-lo { fill: var(--bp-tree-lo); }
-  .bp-prop .t-mid { fill: var(--bp-tree); }
-  .bp-prop .t-hi { fill: var(--bp-tree-hi); }
-  .bp-prop .t-trunk { fill: var(--bp-trunk); }
-  .bp-tree { width: clamp(34px, 3.6vw, 58px); }
-  .bp-tree.sm { width: clamp(24px, 2.4vw, 40px); }
-  .bp-bush { width: clamp(44px, 4.6vw, 74px); }
-
-  /* the lawn: mown stripes that widen toward you, so it lies down flat */
-  .bp-meadow {
-    position: relative; padding: 0 var(--edge) clamp(34px, 3.4vw, 50px);
-    background: linear-gradient(to bottom,
-      var(--bp-grass) 0 7%, var(--bp-grass-2) 7% 14%, var(--bp-grass) 14% 23%,
-      var(--bp-grass-2) 23% 34%, var(--bp-grass) 34% 47%, var(--bp-grass-2) 47% 62%,
-      var(--bp-grass) 62% 80%, var(--bp-grass-2) 80% 100%);
+  .bp-stage {
+    position: relative; padding: 0 var(--edge) clamp(40px, 3.8vw, 60px);
     -webkit-user-select: none; user-select: none;
-  }
-  .bp-garden { position: absolute; inset: 0; pointer-events: none; }
-  .bp-fl { position: absolute; width: 18px; height: 18px; transform: translate(-50%, -50%); }
-  .bp-fl.sm { width: 13px; height: 13px; }
-  .bp-flies { display: none; position: absolute; inset: 0; }
-  body.home-active.mascot-moon:has(.nightfall.on) .bp-flies { display: block; }
-  .bp-flies i {
-    position: absolute; width: 5px; height: 5px; border-radius: 50%;
-    background: #FFF4A6; box-shadow: 0 0 9px 3px rgba(255, 233, 120, .5);
-    animation: bpFirefly 7s ease-in-out infinite;
-  }
-  .bp-flies i:nth-child(2n) { animation-duration: 9s; animation-delay: -3s; }
-  .bp-flies i:nth-child(3n) { animation-duration: 8s; animation-delay: -5s; }
-  @keyframes bpFirefly {
-    0%, 100% { transform: translate(0, 0); opacity: .15; }
-    25% { transform: translate(14px, -10px); opacity: 1; }
-    50% { transform: translate(-6px, -22px); opacity: .45; }
-    75% { transform: translate(-16px, -6px); opacity: 1; }
   }
 
   /* the bar, set like the home's own captions: the name, a mono line under
-     it, the counters as mono labels over figures, and two keys */
+     it, the counters as mono labels over figures, and two keys; it runs the
+     width of the divider, so the tile starts where the line does */
   .bp-bar {
     position: relative; z-index: 2; display: flex; align-items: flex-end; flex-wrap: wrap;
-    gap: 18px 36px; max-width: 1180px; margin: 0 auto;
+    gap: 18px 36px;
   }
-  /* the title as a lockup: the tile, then the name over its mono line,
-     the tile's white edge lined up with the edge of the page's content */
   .bp-title { display: flex; align-items: center; gap: clamp(14px, 1.3vw, 20px); margin-right: auto; }
   /* the tile, a cousin of the headline's spark and eyes in the CV key's
-     green, edged in white like the name, with the real Jobi popping up out
-     of the bottom of it */
+     green, with the real Jobi popping up out of the bottom of it */
   .bp-tile {
     position: relative; flex: none; display: block; overflow: hidden;
-    width: clamp(66px, 5.8vw, 92px); height: clamp(66px, 5.8vw, 92px);
-    margin-left: clamp(3px, .3vw, 5px); background: #2FBF85;
-    box-shadow: 0 0 0 clamp(3px, .3vw, 5px) var(--bp-edge);
+    width: clamp(66px, 5.8vw, 92px); height: clamp(66px, 5.8vw, 92px); background: #2FBF85;
   }
   .bp-tile img {
-    position: absolute; left: -12%; top: -8%; width: 124%; height: auto; max-width: none;
+    position: absolute; left: 4%; top: 10%; width: 92%; height: auto; max-width: none;
     animation: bpTilePeek 3.4s cubic-bezier(.3, .9, .4, 1) infinite;
   }
   .bp-tile img:not([src]) { visibility: hidden; }
   /* the name is lettered like the game's own shouts (+1, Faster!, Time!):
-     the round face, filled, edged in white; in green, the meadow's own */
+     the round face, filled, edged in white, and a hairline round the edge
+     so it still reads as a sticker on the white page */
   .bp-name {
     font-family: var(--bp-display); font-size: clamp(38px, 3.6vw, 62px); font-weight: 700;
     line-height: 1.05; letter-spacing: 0; white-space: nowrap;
     color: var(--bp-title); -webkit-text-stroke: .16em var(--bp-edge); paint-order: stroke fill;
+    filter: drop-shadow(0 0 .6px rgba(20, 20, 27, .3)) drop-shadow(0 3px 0 rgba(20, 20, 27, .06));
   }
+  body.home-active.mascot-moon:has(.nightfall.on) .bp-name { filter: none; }
   @keyframes bpTilePeek {
-    0%, 6%    { transform: translateY(72%); }
+    0%, 6%    { transform: translateY(86%); }
     18%       { transform: translateY(-3%); }
     24%, 66%  { transform: none; }
-    78%, 100% { transform: translateY(72%); }
+    78%, 100% { transform: translateY(86%); }
   }
   .bp-tagline, .bp-stat span, .bp-hint {
     font-family: var(--hp-mono); font-size: 11.5px; line-height: 1.45; font-weight: 400;
@@ -4260,7 +4595,7 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
   .bp-reset { --k-bg: #EF476F; --k-ink: #FFFFFF; }
   .bp-reset.spin svg { animation: bpSpin .5s var(--ease-out); }
   @keyframes bpSpin { from { transform: rotate(-300deg); } to { transform: none; } }
-  /* after Time the molehills go quiet, and Restart hops now and then to say
+  /* after Time the holes go quiet, and Restart hops now and then to say
      it is the way back in; a press on the field gives it a shake */
   .bp.over .bp-reset { animation: bpNudge 1.7s cubic-bezier(.3, .7, .4, 1) infinite; }
   .bp.over .bp-reset.poke { animation: bpPoke .42s linear; }
@@ -4278,7 +4613,7 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
   .bp-sound .off, .bp-sound[aria-pressed="false"] .on { display: none; }
   .bp-sound[aria-pressed="false"] .off { display: block; }
 
-  /* the field: molehills at fixed spots, the effects drawn over them */
+  /* the field: holes at fixed spots, the effects drawn over them */
   .bp-field {
     position: relative; z-index: 1; width: 100%; max-width: 1040px; aspect-ratio: 1000 / 259;
     margin: 36px auto 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
@@ -4304,26 +4639,27 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
   .bp-hole[data-slot="f3"] { --x: 62.5%; --w: 23%;   --t: 25.9%; }
   .bp-hole[data-slot="f4"] { --x: 87.5%; --w: 23%;   --t: 25.9%; }
   .bp-hole svg { display: block; width: 100%; height: 100%; overflow: visible; }
-  .bp-hole .m-shade { fill: var(--bp-shade); }
-  .bp-hole .m-base, .bp-hole .m-lip { fill: var(--bp-dirt-dark); }
-  .bp-hole .m-top, .bp-hole .m-lip-top { fill: var(--bp-dirt-top); }
-  .bp-hole .m-edge { fill: none; stroke: var(--bp-dirt-hi); stroke-width: 3.5; stroke-linecap: round; }
-  .bp-hole .m-pebble { fill: var(--bp-dirt); }
-  .bp-hole .m-tuft { fill: var(--bp-tuft); }
-  .bp-hole .m-tuft.b { fill: var(--bp-tuft-2); }
+  /* a hole: a pale rim with a slightly darker band under it for its
+     thickness, like the keys' bottom edge, round a dark opening */
+  .bp-hole .m-base { fill: var(--bp-rim-side); }
+  .bp-hole .m-top { fill: var(--bp-rim); }
+  .bp-hole .m-edge { fill: none; stroke: var(--bp-rim-hi); stroke-width: 3; stroke-linecap: round; }
   .bp-hole .m-hit { fill: none; pointer-events: all; }
-  .bp-hole:focus-visible .m-top, .bp-hole:focus-visible .m-lip-top { stroke: var(--accent); stroke-width: 6; }
+  .bp-hole:focus-visible .m-top { stroke: var(--accent); stroke-width: 6; }
+  /* the characters are nearly white, so each carries a faint outline: two
+     silhouettes (body, arms) drawn behind it, so the line runs round the
+     outside of the pair and never across the body where an arm lies on it */
   /* the character: down in the ground, up to peek with a little stretch,
      and squashed flat, then wobbling, when it is bonked. --bp-tempo runs
      from 1 down to about .6 through a round, so they pop quicker as it
      speeds up. The arms are a second layer over the front lip: they show
      once it is up, hands on the rim, and go a beat before it ducks, so
-     they are never seen sliding into the dirt */
+     they are never seen sliding into the hole */
   .bp-hole .m-rise { transform: translateY(228px); transition: transform calc(.22s * var(--bp-tempo, 1)) cubic-bezier(.5, 0, .85, .4) .05s; }
   .bp-hole.up .m-rise { transform: translateY(0); transition: transform calc(.36s * var(--bp-tempo, 1)) cubic-bezier(.22, 1.5, .45, 1); }
   .bp-hole.hit:not(.up) .m-rise { transition: transform .17s cubic-bezier(.6, 0, 1, .55) .05s; }
-  .bp-hole .m-paws { opacity: 0; transition: opacity .05s linear; }
-  .bp-hole.up .m-paws { opacity: 1; transition: opacity .1s linear calc(.19s * var(--bp-tempo, 1)); }
+  .bp-hole :is(.m-paws, .m-line-p) { opacity: 0; transition: opacity .05s linear; }
+  .bp-hole.up :is(.m-paws, .m-line-p) { opacity: 1; transition: opacity .1s linear calc(.19s * var(--bp-tempo, 1)); }
   .bp-hole .m-squash { transform-box: view-box; transform-origin: 150px 198px; }
   .bp-hole.up:not(.hit) .m-squash { animation: bpPeek .5s cubic-bezier(.3, .8, .4, 1) both; }
   @keyframes bpPeek {
@@ -4352,7 +4688,7 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
     left: calc(-75px * var(--s, 1)); top: calc(-75px * var(--s, 1));
     animation: bpPow .4s cubic-bezier(.2, .8, .3, 1) forwards;
   }
-  .bp-pow .ring { fill: none; stroke: #FFFFFF; stroke-width: 5; }
+  .bp-pow .ring { fill: none; stroke: #F5B83D; stroke-width: 3.5; opacity: .55; }
   .bp-pow .burst { fill: #FFE7A8; stroke: #F5B83D; stroke-width: 5; stroke-linejoin: round; }
   .bp-pow .core { fill: #FFFFFF; }
   @keyframes bpPow {
@@ -4392,7 +4728,7 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
   }
   @keyframes bpDizzy { 0% { opacity: 0; } 12% { opacity: 1; } 74% { opacity: 1; } 100% { opacity: 0; } }
   /* the point: the round face, in the mascot's colour, edged so it holds
-     on the grass and the characters alike */
+     on the page and the characters alike */
   .bp-plus {
     transform: translate(-50%, -50%); white-space: nowrap;
     font: 700 max(26px, calc(42px * var(--s, 1)))/1 var(--bp-display); letter-spacing: -.01em;
@@ -4431,10 +4767,8 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
   .bp-puff { width: 0; height: 0; }
   .bp-puff i {
     position: absolute; left: 0; top: 0; width: 20px; height: 20px; margin: -10px; border-radius: 50%;
-    background: var(--pf); animation: bpPuff .5s cubic-bezier(.2, .7, .3, 1) forwards;
+    background: var(--bp-puff); animation: bpPuff .5s cubic-bezier(.2, .7, .3, 1) forwards;
   }
-  .bp-puff.grass { --pf: rgba(255, 255, 255, .85); }
-  .bp-puff.dust { --pf: #F4E3C9; }
   .bp-puff i:nth-child(1) { --dx: -22px; --dy: -6px; }
   .bp-puff i:nth-child(2) { --dx: 20px; --dy: -8px; }
   .bp-puff i:nth-child(3) { --dx: -4px; --dy: -18px; width: 26px; height: 26px; margin: -13px; }
@@ -4454,19 +4788,16 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
   }
 
   .bp-hint { position: relative; z-index: 2; max-width: 1180px; margin: 26px auto 0 !important; text-align: center; }
+  /* at night the hint lands on the slate part of the dusk, where neither
+     light nor dark type holds, so it gets a tag of the deep sky behind it */
+  body.home-active.mascot-moon:has(.nightfall.on) .bp-hint {
+    width: fit-content; padding: 5px 10px 6px; background: rgba(8, 14, 34, .5); color: #DCE6FA;
+  }
 
-  /* the ground under the lawn: the sign, and the weather credit */
+  /* the last row: the sign, and the weather credit */
   .bp-base {
     position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 32px; flex-wrap: wrap;
-    padding: 36px var(--edge) 24px;
-    background-color: var(--bp-soil);
-    background-image: radial-gradient(circle, var(--bp-soil-dot) 1.8px, transparent 2.3px), radial-gradient(circle, var(--bp-soil-dot) 1.2px, transparent 1.7px);
-    background-size: 38px 24px, 27px 19px; background-position: 6px 32px, 19px 43px;
-    color: var(--bp-base-ink);
-  }
-  .bp-base::before {
-    content: ''; position: absolute; left: 0; right: 0; top: 0; height: 15px;
-    background: radial-gradient(circle at 50% 0, var(--bp-grass-2) 14px, transparent 14.6px) 0 0 / 32px 15px repeat-x;
+    padding: 18px var(--edge) 26px; color: var(--bp-base-ink);
   }
   .bp-sign { font-size: 13.6px; }
   /* the weather note, out of the page's corner and into the footer's last
@@ -4474,13 +4805,13 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
   #home .bp .hp-mode { position: static; max-width: 58ch; margin: 0; color: var(--bp-base-ink); text-align: right; }
 
   @media (max-width: 900px) {
-    .bp { margin: 110px -20px 0; }
-    .bp-sky { height: 120px; }
-    .bp-meadow { padding: 0 20px 28px; }
+    .bp { margin: 96px -20px 0; padding-top: 44px; }
+    .bp::before { left: 20px; right: 20px; }
+    .bp-stage { padding: 0 20px 30px; }
     .bp-bar { gap: 18px 20px; }
     .bp-title { width: 100%; }
     .bp-name { font-size: 36px; }
-    .bp-tile { width: 60px; height: 60px; margin-left: 3px; box-shadow: 0 0 0 3px var(--bp-edge); }
+    .bp-tile { width: 60px; height: 60px; }
     .bp-stats { gap: 22px; margin-right: auto; }
     .bp-stat { min-width: 0; }
     .bp-stat b { font-size: 28px; }
@@ -4492,13 +4823,12 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
     .bp-hole[data-slot="f2"] { --x: 50%;   --w: 33%; --t: 26.1%; }
     .bp-hole[data-slot="f3"] { --x: 83%;   --w: 33%; --t: 26.1%; }
     .bp-hole[data-slot="b3"], .bp-hole[data-slot="f4"] { display: none; }
-    .bp-fl.wide { display: none; }
-    .bp-base { padding: 30px 20px 22px; flex-direction: column; align-items: flex-start; }
+    .bp-base { padding: 14px 20px 22px; flex-direction: column; align-items: flex-start; }
     #home .bp .hp-mode { text-align: left; }
   }
   @media (prefers-reduced-motion: reduce) {
     .bp-hole .m-rise, .bp-hole.up .m-rise, .bp-hole.hit:not(.up) .m-rise { transition-duration: .1s; transition-timing-function: linear; }
-    .bp-hole.up:not(.hit) .m-squash, .bp-hole.hit .m-squash, .bp-flies i,
+    .bp-hole.up:not(.hit) .m-squash, .bp-hole.hit .m-squash,
     .bp-tile img, .bp.over .bp-reset { animation: none; }
   }
 
@@ -4681,6 +5011,7 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
       <a href="/" data-page="home">Home</a>
       <a href="/about" data-page="about">About</a>
       <a href="/playground" data-page="playground">Playground</a>
+      <button class="nav-play" type="button" aria-haspopup="dialog" aria-controls="sg" aria-expanded="false" data-cursor="Play"><span class="np-tower" aria-hidden="true"><i></i><i></i><i></i></span><span class="np-word">Stack</span></button>
       <!-- on phones only, in the sheet: the work as a ledger under the pages,
            and the person's links at the foot. On desktop the home page
            carries both. -->
@@ -4697,6 +5028,42 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
       </div>
     </div>
   </nav>
+
+  <!-- Stack-a-Jobi: a second game, in a panel from the right, opened by the
+       nav's Stack key, and set out like a phone game: the whole panel is
+       the scene, the weather mascot big at the top with the height under
+       it, sound in one corner and retry and close in the other. It opens on a title and a Play key
+       over a tower that builds itself; the rules are in the script. -->
+  <div class="sg-scrim" hidden></div>
+  <aside class="sg menu" id="sg" role="dialog" aria-modal="true" aria-labelledby="sg-title" data-wx="cloud" hidden>
+    <div class="sg-play" tabindex="0" data-cursor="Drop!" role="application" aria-label="The tower. Press space, or tap, to drop the block">
+      <canvas class="sg-canvas"></canvas>
+      <img class="sg-jobi" alt="" width="468" height="528">
+      <div class="sg-sky" data-m="cloud" data-wx="cloud">
+        <span class="sg-mascots" aria-hidden="true"></span>
+        <p class="sg-wx" aria-live="polite"><b>Cloudy</b> <span>Calm, for now</span></p>
+      </div>
+      <div class="sg-fx" aria-hidden="true"></div>
+      <p class="sg-hint" aria-live="polite"><b>Tap, click or press space to drop</b></p>
+    </div>
+    <div class="sg-hud">
+      <button class="sg-key sg-sound" type="button" aria-pressed="true" aria-label="Sound" data-cursor="Mute"><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.6h3.2L12 5.6v12.8l-4.8-4H4Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6M17.9 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.6h3.2L12 5.6v12.8l-4.8-4H4Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.6 9.6l4.8 4.8M20.4 9.6l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      <div class="sg-keys">
+        <button class="sg-key sg-reset" type="button" aria-label="Retry" data-cursor="Retry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12.6a7 7 0 1 1-2.1-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M17.6 3.6v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="sg-key sg-close" type="button" aria-label="Close the game" data-cursor="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M15 4v16" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7.6 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <div class="sg-figs">
+      <b class="sg-height" aria-label="Height">0</b>
+      <p class="sg-sub"><span class="sg-stat-best">Best<b class="sg-best">0</b></span><b class="sg-pips" role="img" aria-label="Perfect streak 0"><i></i><i></i><i></i></b></p>
+    </div>
+    <div class="sg-menu">
+      <p class="sg-name" id="sg-title">Stack-a-Jobi</p>
+      <p class="sg-tagline">How high can Jobi go?</p>
+      <button class="sg-go sg-start" type="button" data-cursor="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Play</button>
+      <p class="sg-menu-best"><svg viewBox="6 6 28 28" aria-hidden="true"><path d="M20 7C21.4 15 25 18.6 33 20C25 21.4 21.4 25 20 33C18.6 25 15 21.4 7 20C15 18.6 18.6 15 20 7Z" fill="currentColor"/></svg>Best <b class="sg-menu-best-n">0</b></p>
+    </div>
+  </aside>
 
 <div id="curtain"></div>
 <div id="cursor-orb" aria-hidden="true"><svg class="cur-arrow" viewBox="0 0 22 22"><path d="M2 2 L20 8.6 L12 11.6 L8.8 19.8 Z"/></svg><svg class="cur-hammer" viewBox="0 0 80 80"><defs><linearGradient id="mh-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB8C8"/><stop offset=".3" stop-color="#F8728F"/><stop offset=".7" stop-color="#EF476F"/><stop offset="1" stop-color="#C42F55"/></linearGradient><linearGradient id="mh-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEDBE"/><stop offset=".35" stop-color="#F9C95E"/><stop offset=".75" stop-color="#F5B83D"/><stop offset="1" stop-color="#D19320"/></linearGradient><linearGradient id="mh-wood" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#FFEBCB"/><stop offset=".5" stop-color="#EDBB7E"/><stop offset="1" stop-color="#C48A50"/></linearGradient><linearGradient id="mh-grip" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#6FE0B2"/><stop offset=".5" stop-color="#2FBF85"/><stop offset="1" stop-color="#1F9A69"/></linearGradient></defs><g transform="translate(28 28) rotate(-45)" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"><rect x="-4.5" y="11" width="9" height="42" rx="4.5" fill="url(#mh-wood)"/><rect x="-5.75" y="33" width="11.5" height="19" rx="5.5" fill="url(#mh-grip)"/><path d="M-4.6 39.5 4.6 36.6M-4.6 45 4.6 42.1M-4.6 50.3 4.6 47.6" fill="none" stroke="#1F9A69" stroke-width="2" stroke-linecap="round"/><circle cy="56.5" r="5.5" fill="url(#mh-pink)"/><rect x="-17" y="-13" width="34" height="26" rx="7" fill="url(#mh-pink)"/><rect x="-24.5" y="-15.5" width="10" height="31" rx="5" fill="url(#mh-gold)"/><rect x="14.5" y="-15.5" width="10" height="31" rx="5" fill="url(#mh-gold)"/><path d="M0-6.6 2-2.4 6.5-1.9 3.2 1.2 4.1 5.6 0 3.4-4.1 5.6-3.2 1.2-6.5-1.9-2-2.4Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.6"/><g stroke="none" fill="#FFFFFF"><rect x="-11" y="-9.5" width="17" height="3.6" rx="1.8" opacity=".75"/><rect x="-22.2" y="-12" width="3" height="11" rx="1.5" opacity=".8"/><rect x="16.8" y="-12" width="3" height="11" rx="1.5" opacity=".8"/></g></g></svg><span class="cur-tag">You</span></div>
@@ -4952,11 +5319,11 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
 
     <div class="hp-strip" id="hp-strip" aria-label="Selected work"></div>
 
-    <!-- the footer: a meadow across the bottom of home with a small game in
-         it. The Jobiverse peek out of molehills; the first one you bonk starts
-         a 30-second round that speeds up as it goes, and after Time only
-         Restart brings them back. The molehills are drawn, and Jobi put in
-         the title's tile, by the script at the end of the page. -->
+    <!-- the footer: a hairline, then a small game on the page's white. The
+         Jobiverse peek out of seven holes; the first one you bonk starts a
+         30-second round that speeds up as it goes, and after Time only
+         Restart brings them back. The holes are drawn, and Jobi put in the
+         title's tile, by the script at the end of the page. -->
     <footer class="bp" id="bp" aria-label="Bonk-a-Jobi, a small game">
       <svg class="bp-defs" aria-hidden="true" focusable="false">
         <defs>
@@ -4965,40 +5332,17 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
                down it disappears behind the front lip of the hole -->
           <clipPath id="bp-clip" clipPathUnits="userSpaceOnUse"><path d="M-60-240H360V196H232A82 25 0 0 1 68 196H-60Z"/></clipPath>
           <linearGradient id="bp-pit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s1"/><stop offset=".42" class="s2"/><stop offset="1" class="s3"/></linearGradient>
-          <linearGradient id="bp-depth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A0E07" stop-opacity="0"/><stop offset=".3" stop-color="#1A0E07" stop-opacity=".12"/><stop offset="1" stop-color="#1A0E07" stop-opacity=".6"/></linearGradient>
-          <symbol id="bp-flower-w" viewBox="-10 -10 20 20"><g fill="#FFFFFF"><circle cy="-4.6" r="3.8"/><circle cx="4.4" cy="-1.4" r="3.8"/><circle cx="2.7" cy="3.7" r="3.8"/><circle cx="-2.7" cy="3.7" r="3.8"/><circle cx="-4.4" cy="-1.4" r="3.8"/></g><circle r="2.8" fill="#F5B83D"/></symbol>
-          <symbol id="bp-flower-p" viewBox="-10 -10 20 20"><g fill="#FFB5C6"><circle cy="-4.6" r="3.8"/><circle cx="4.4" cy="-1.4" r="3.8"/><circle cx="2.7" cy="3.7" r="3.8"/><circle cx="-2.7" cy="3.7" r="3.8"/><circle cx="-4.4" cy="-1.4" r="3.8"/></g><circle r="2.8" fill="#FFF1A8"/></symbol>
+          <linearGradient id="bp-depth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0B12" stop-opacity="0"/><stop offset=".3" stop-color="#0B0B12" stop-opacity=".12"/><stop offset="1" stop-color="#0B0B12" stop-opacity=".6"/></linearGradient>
+          <!-- a character's outline: its silhouette grown a little and filled
+               faintly, drawn behind it, so only the outer edge shows -->
+          <filter id="bp-sil" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="grow"/>
+            <feFlood flood-color="#14141B" flood-opacity=".2"/>
+            <feComposite in2="grow" operator="in"/>
+          </filter>
         </defs>
       </svg>
-      <div class="bp-sky" aria-hidden="true">
-        <div class="bp-layer far">
-          <svg class="bp-hills" viewBox="0 0 1440 200" preserveAspectRatio="none"><path class="h-far" d="M0 200V92C130 58 270 44 410 62C560 82 650 46 800 42C950 38 1050 78 1190 72C1300 67 1380 50 1440 54V200Z"/></svg>
-        </div>
-        <div class="bp-layer mid">
-          <svg class="bp-hills" viewBox="0 0 1440 200" preserveAspectRatio="none"><path class="h-mid" d="M0 200V128C150 104 300 96 450 116C580 134 700 110 850 108C1000 106 1100 132 1240 126C1330 122 1400 112 1440 114V200Z"/></svg>
-          <svg class="bp-prop bp-bush" viewBox="0 0 60 30" style="left:30%;bottom:39%"><path class="t-lo" d="M2 30A12 12 0 0 1 16 14A15 15 0 0 1 44 14A12 12 0 0 1 58 30Z"/><path class="t-mid" d="M7 30A10 10 0 0 1 18 17A13 13 0 0 1 42 17A10 10 0 0 1 53 30Z"/><circle class="t-hi" cx="24" cy="11" r="3"/></svg>
-          <svg class="bp-prop bp-bush" viewBox="0 0 60 30" style="left:76%;bottom:36%"><path class="t-lo" d="M2 30A12 12 0 0 1 16 14A15 15 0 0 1 44 14A12 12 0 0 1 58 30Z"/><path class="t-mid" d="M7 30A10 10 0 0 1 18 17A13 13 0 0 1 42 17A10 10 0 0 1 53 30Z"/><circle class="t-hi" cx="24" cy="11" r="3"/></svg>
-        </div>
-        <div class="bp-layer near">
-          <svg class="bp-hills" viewBox="0 0 1440 200" preserveAspectRatio="none"><path class="h-near" d="M0 200V160C160 142 320 138 480 152C620 164 760 150 900 148C1060 146 1180 164 1320 158C1380 156 1420 152 1440 152V200Z"/><path class="h-lawn" d="M0 200V184C240 176 480 180 720 182C960 184 1200 176 1440 182V200Z"/></svg>
-          <svg class="bp-prop bp-tree" viewBox="0 0 40 56" style="left:4%;bottom:20%"><rect class="t-trunk" x="17" y="30" width="6" height="26" rx="3"/><circle class="t-lo" cx="20" cy="21" r="18"/><circle class="t-mid" cx="18.5" cy="19" r="15.5"/><circle class="t-hi" cx="13" cy="12" r="4.5"/></svg>
-          <svg class="bp-prop bp-tree sm" viewBox="0 0 40 56" style="left:7.4%;bottom:19%"><rect class="t-trunk" x="17" y="30" width="6" height="26" rx="3"/><circle class="t-lo" cx="20" cy="21" r="18"/><circle class="t-mid" cx="18.5" cy="19" r="15.5"/><circle class="t-hi" cx="13" cy="12" r="4.5"/></svg>
-          <svg class="bp-prop bp-tree" viewBox="0 0 40 56" style="left:95%;bottom:19%"><rect class="t-trunk" x="17" y="30" width="6" height="26" rx="3"/><circle class="t-lo" cx="20" cy="21" r="18"/><circle class="t-mid" cx="18.5" cy="19" r="15.5"/><circle class="t-hi" cx="13" cy="12" r="4.5"/></svg>
-        </div>
-      </div>
-      <div class="bp-meadow">
-        <div class="bp-garden" aria-hidden="true">
-          <svg class="bp-fl wide" style="left:3%;top:42%"><use href="#bp-flower-w"/></svg>
-          <svg class="bp-fl sm wide" style="left:5.5%;top:55%"><use href="#bp-flower-p"/></svg>
-          <svg class="bp-fl wide" style="left:2.5%;top:76%"><use href="#bp-flower-p"/></svg>
-          <svg class="bp-fl sm" style="left:9%;top:93%"><use href="#bp-flower-w"/></svg>
-          <svg class="bp-fl wide" style="left:96.5%;top:48%"><use href="#bp-flower-p"/></svg>
-          <svg class="bp-fl sm wide" style="left:94%;top:63%"><use href="#bp-flower-w"/></svg>
-          <svg class="bp-fl wide" style="left:97%;top:84%"><use href="#bp-flower-w"/></svg>
-          <svg class="bp-fl sm" style="left:88%;top:95%"><use href="#bp-flower-p"/></svg>
-          <svg class="bp-fl sm" style="left:52%;top:96%"><use href="#bp-flower-w"/></svg>
-          <span class="bp-flies"><i style="left:4%;top:40%"></i><i style="left:14%;top:72%"></i><i style="left:31%;top:30%"></i><i style="left:47%;top:88%"></i><i style="left:66%;top:34%"></i><i style="left:81%;top:80%"></i><i style="left:95%;top:46%"></i><i style="left:58%;top:12%"></i></span>
-        </div>
+      <div class="bp-stage">
         <div class="bp-bar">
           <div class="bp-title">
             <span class="bp-tile" aria-hidden="true"><img alt="" width="468" height="528" decoding="async"></span>
@@ -5017,7 +5361,7 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
             <button class="bp-key bp-reset" type="button" aria-label="Restart" data-cursor="Restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12.6a7 7 0 1 1-2.1-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M17.6 3.6v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
         </div>
-        <div class="bp-field" data-cursor="Bonk!" role="group" aria-label="Molehills; bonk a Jobi while it is up">
+        <div class="bp-field" data-cursor="Bonk!" role="group" aria-label="Seven holes; bonk a Jobi while it is up">
           <div class="bp-holes"></div>
           <div class="bp-fx" aria-hidden="true"></div>
         </div>
@@ -6543,15 +6887,38 @@ strip.addEventListener('click', e => {
   }, { passive: true });
 })();
 
-/* ---------- London clock ---------- */
-/* the home footer that carried it is gone; the script stays harmless in case
-   the clock returns somewhere else */
+/* ---------- London clock ----------
+   Each figure that changes rolls up to the next, like a scoreboard's: the
+   old one slides out of the top of its slot as the new one springs in from
+   below. Built once into a slot per character, so only the figures that
+   change move. Still, when motion is turned down. */
 const clockEl = document.getElementById('clock');
 if (clockEl) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const fmt = () => new Date().toLocaleTimeString('en-GB', { timeZone: 'Europe/London', hour12: false });
+  let shown = '', slots = [];
   const tick = () => {
-    clockEl.textContent = new Date().toLocaleTimeString('en-GB', {
-      timeZone: 'Europe/London', hour12: false,
+    const now = fmt();
+    if (now.length !== shown.length) {
+      clockEl.innerHTML = [...now].map(ch => '<span class="' + (/\d/.test(ch) ? 'ck-d' : 'ck-c') + '"><b>' + ch + '</b></span>').join('');
+      slots = [...clockEl.children];
+      shown = now;
+      return;
+    }
+    [...now].forEach((ch, i) => {
+      if (ch === shown[i]) return;
+      const slot = slots[i];
+      if (calm.matches || document.hidden) { slot.innerHTML = '<b>' + ch + '</b>'; return; }
+      [...slot.children].forEach(b => {
+        if (b.classList.contains('out')) { b.remove(); return; }
+        b.classList.remove('in'); b.classList.add('out');
+        setTimeout(() => b.remove(), 340);
+      });
+      const b = document.createElement('b');
+      b.className = 'in'; b.textContent = ch;
+      slot.appendChild(b);
     });
+    shown = now;
   };
   tick();
   setInterval(tick, 1000);
@@ -7669,7 +8036,7 @@ updateRail();
     if (fetching || !window.fetch) return;
     fetching = true;
     fetch('https://api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278' +
-          '&current=weather_code,is_day,wind_speed_10m,temperature_2m&timezone=Europe%2FLondon')
+          '&current=weather_code,is_day,wind_speed_10m,wind_direction_10m,temperature_2m&timezone=Europe%2FLondon')
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         var c = d && d.current;
@@ -7677,6 +8044,7 @@ updateRail();
         try {
           localStorage.setItem('wx', JSON.stringify({
             t: Date.now(), code: c.weather_code, isDay: c.is_day === 1, wind: c.wind_speed_10m || 0,
+            dir: typeof c.wind_direction_10m === 'number' ? c.wind_direction_10m : null,
             temp: typeof c.temperature_2m === 'number' ? Math.round(c.temperature_2m) : null,
           }));
         } catch (e) {}
@@ -8446,17 +8814,1276 @@ updateRail();
 </script>
 
 <script>
+/* ---------- the carnival: hopping links, Stack-a-Jobi ----------
+   The links' letters are split so they can hop in turn under the pointer.
+   Stack-a-Jobi is the rest: a panel from the right, set out like a phone
+   game. The whole panel is the scene, a canvas with the tower on a design
+   canvas's dot grid and the weather over all of it; the real Jobi rig, as
+   an image, rides the top; the site's own weather mascot sits big at the
+   top centre and turns as the tower climbs, each kind of weather playing a
+   trick on the blocks, a harder one the higher you go. It opens on a title
+   over a tower that builds itself, cycling the weathers, with a Play key. */
+(() => {
+  const body = document.body;
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  };
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const COLORS = ['#F5B83D', '#EF476F', '#2FBF85', '#3DBEF0'];
+
+  /* ---- the links' letters, to hop in turn ---- */
+  document.querySelectorAll('.hp-nav-items > a[data-page]').forEach(a => {
+    const word = a.textContent.trim();
+    a.setAttribute('aria-label', word);
+    a.innerHTML = [...word].map((ch, i) => '<span class="lw" aria-hidden="true" style="--i:' + i + '">' + ch + '</span>').join('');
+  });
+
+  /* the Stack key's letters too */
+  document.querySelectorAll('.nav-play .np-word').forEach(w => {
+    w.setAttribute('aria-hidden', 'true'); w.parentNode.setAttribute('aria-label', 'Stack: play Stack-a-Jobi');
+    w.innerHTML = [...w.textContent.trim()].map((ch, i) => '<span class="lw" style="--i:' + i + '">' + ch + '</span>').join('');
+  });
+
+  /* ---------- Stack-a-Jobi ---------- */
+  const key = document.querySelector('.nav-play');
+  const panel = document.getElementById('sg');
+  const scrim = document.querySelector('.sg-scrim');
+  if (!key || !panel || !scrim) return;
+  const $ = s => panel.querySelector(s);
+  const play = $('.sg-play');
+  const cv = $('.sg-canvas');
+  const ctx = cv.getContext('2d');
+  const jobi = $('.sg-jobi');
+  const fx = $('.sg-fx');
+  const hint = $('.sg-hint b');
+  const heightEl = $('.sg-height');
+  const bestEl = $('.sg-best');
+  const bestStat = $('.sg-stat-best');
+  const closeBtn = $('.sg-close');
+  const soundBtn = $('.sg-sound');
+  const resetBtn = $('.sg-reset');
+  const startBtn = $('.sg-start');
+  const menuEl = $('.sg-menu');
+  const menuBest = $('.sg-menu-best-n');
+  const menuBestTag = menuEl.querySelector('.sg-menu-best');
+  const pipBox = $('.sg-pips');
+  const pips = [...pipBox.children];
+  const READY = 'Tap, click or press space to drop';
+
+  /* Jobi, the real rig: always in his idle (the file's skip-to-idle rules
+     made unconditional), in his own skin, and a copy with his eyes squeezed
+     shut for the tumble */
+  const RIG = '/assets/case-jobi/companions/jobi-welcome.svg';
+  const SKIN = '--jobi-body:#F7F4F1;--jobi-leaf:#0B8C6E;--jobi-acc-bow:none;--jobi-acc-fedora:none;' +
+               '--jobi-acc-flower:none;--jobi-acc-tophat:none;--jobi-sprout:inline;--jobi-plant-leaf:inline;--jobi-plant-violets:none';
+  const SHUT = '<g fill="none" stroke="#232323" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">' +
+               '<path d="M150 240L190 262L150 284"/><path d="M270 240L230 262L270 284"/></g>';
+  let looks = null, loading = null;
+  const loadJobi = () => loading || (loading = (async () => {
+    try {
+      let t = await (await fetch(RIG)).text();
+      t = t.split('svg:has(#phase-idle:target) ').join('svg ').replace('<svg ', '<svg style="' + SKIN + '" ');
+      const url = s => URL.createObjectURL(new Blob([s], { type: 'image/svg+xml' }));
+      looks = {
+        idle: url(t),
+        shut: url(t.replace('<g id="idle-eyes">', '<g id="idle-eyes">' + SHUT).replace('</style>', '.idle-eye{display:none!important}</style>')),
+      };
+      if (!jobi.getAttribute('src')) jobi.src = looks.idle;
+    } catch (e) { loading = null; }
+  })());
+  const face = which => { if (looks && jobi.getAttribute('src') !== looks[which]) jobi.src = looks[which]; };
+
+  /* ---- sound, made on the spot; one mute for both games; the title's
+     tower plays in silence ---- */
+  let soundOn = store.get('bp-sound') !== 'off';
+  let demo = false;
+  let ac = null, master = null, hiss = null;
+  const audio = () => {
+    if (!soundOn || demo) return null;
+    if (!ac) {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      ac = new C();
+      master = ac.createGain(); master.gain.value = .4;
+      const comp = ac.createDynamicsCompressor();
+      master.connect(comp); comp.connect(ac.destination);
+    }
+    if (ac.state === 'suspended') ac.resume();
+    return ac;
+  };
+  const tone = (t, type, f0, f1, dur, vol, glide) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(f0, t);
+    if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + (glide || dur));
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + .006);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(master);
+    o.start(t); o.stop(t + dur + .03);
+  };
+  const noise = (t, dur, vol, f0, f1) => {
+    if (!hiss) {
+      hiss = ac.createBuffer(1, Math.floor(ac.sampleRate * .3), ac.sampleRate);
+      const d = hiss.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = hiss; f.type = 'bandpass'; f.Q.value = 1.2;
+    f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(master);
+    s.start(t); s.stop(t + dur + .02);
+  };
+  const STEPS = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
+  const sfx = {
+    drop(n) {
+      if (!audio()) return;
+      const t = ac.currentTime;
+      tone(t, 'sine', 180 + Math.min(n, 40) * 4, 60, .13, .5);
+      noise(t, .04, .22, 1800, 700);
+    },
+    slice() { if (audio()) noise(ac.currentTime + .01, .16, .16, 3200, 600); },
+    perfect(c) {
+      if (!audio()) return;
+      const t = ac.currentTime, f = 659.25 * Math.pow(2, STEPS[Math.min(c, STEPS.length) - 1] / 12);
+      tone(t, 'sine', 200, 70, .1, .4);
+      tone(t + .01, 'triangle', f, f, .16, .24);
+      tone(t + .07, 'sine', f * 2, f * 2, .2, .08);
+    },
+    fall() {
+      if (!audio()) return;
+      const t = ac.currentTime;
+      tone(t, 'triangle', 660, 140, .55, .2, .5);
+      noise(t + .4, .2, .12, 900, 300);
+    },
+    cheer() {
+      if (!audio()) return;
+      const t = ac.currentTime + .03;
+      [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => tone(t + i * .06, 'triangle', f, f, .16, .16));
+    },
+    land() { if (audio()) tone(ac.currentTime, 'sine', 240, 90, .1, .3); },
+    whoosh() { if (audio()) noise(ac.currentTime, .12, .1, 900, 2600); },
+    /* the old tower tumbling away */
+    topple() {
+      if (!audio()) return;
+      const t = ac.currentTime;
+      noise(t, .35, .16, 2400, 500);
+      [0, .07, .15, .22].forEach((d, i) => tone(t + d, 'sine', 220 - i * 30, 70, .1, .2));
+    },
+    go() {
+      if (!audio()) return;
+      const t = ac.currentTime + .02;
+      [523.25, 659.25, 783.99].forEach((f, i) => tone(t + i * .07, 'triangle', f, f, .14, .16));
+    },
+    grow(c) {
+      if (!audio()) return;
+      const t = ac.currentTime, f = 659.25 * Math.pow(2, STEPS[Math.min(c, STEPS.length) - 1] / 12);
+      tone(t, 'sine', 200, 70, .1, .4);
+      [1, 1.25, 1.5].forEach((k, i) => tone(t + .02 + i * .05, 'triangle', f * k, f * k, .14, .18));
+    },
+    thunder() {
+      if (!audio()) return;
+      const t = ac.currentTime;
+      noise(t, .09, .3, 3000, 1200);
+      noise(t + .06, 1.1, .32, 420, 70);
+      tone(t + .05, 'sine', 70, 38, 1, .32);
+    },
+    /* a change of weather: two soft notes, the second a step up */
+    weather() {
+      if (!audio()) return;
+      const t = ac.currentTime + .02;
+      tone(t, 'triangle', 587.33, 587.33, .22, .14);
+      tone(t + .14, 'triangle', 880, 880, .34, .14);
+      tone(t + .14, 'sine', 1760, 1760, .3, .04);
+    },
+    blip() { if (audio()) tone(ac.currentTime, 'triangle', 880, 1320, .09, .2, .05); },
+  };
+  const paintSound = () => {
+    soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    soundBtn.dataset.cursor = soundOn ? 'Mute' : 'Sound on';
+  };
+  paintSound();
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    store.set('bp-sound', soundOn ? 'on' : 'off');
+    paintSound();
+    const d = demo; demo = false; sfx.blip(); demo = d;
+  });
+
+  /* ---- effects ---- */
+  const put = (cls, x, y, html, life, vars) => {
+    const el = document.createElement('span');
+    el.className = cls;
+    el.style.left = x + 'px'; el.style.top = y + 'px';
+    if (vars) for (const k in vars) el.style.setProperty(k, vars[k]);
+    if (html) el.innerHTML = html;
+    fx.appendChild(el);
+    setTimeout(() => el.remove(), life);
+    return el;
+  };
+  const bump = el => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); };
+
+  /* ---- the weather, as you climb ----
+     The mascot at the top of the panel is the weather up there, and it
+     turns every ten blocks, from calm to the hardest, each kind with its
+     own trick:
+       0   cloudy   calm
+       10  wind     each block drifts as it falls, so you aim upwind (it is
+                    London's own wind, live, when the mascot has a reading)
+       20  rain     each block slips a few pixels as it lands
+       30  snow     icy: the block in play skids, speeding up and slowing
+       40  fog      a haze over the top of the tower hides its edges
+       50  sun      glare whites out the top, clearing every couple of seconds
+       60  thunder  lightning flashes, and each strike jolts the block
+       70  night    dark, but for a lamp under the block in play
+     The mascot crossfades from one to the next and the effects fade with
+     it. When the climb ends the weather clears, to show the tower. */
+  const STAGES = [
+    { id: 'cloud',   m: 'cloud', name: 'Cloudy',  note: 'Calm, for now' },
+    { id: 'wind',    m: 'cloud', name: 'Wind',    note: 'Blocks drift as they fall' },
+    { id: 'rain',    m: 'cloud', name: 'Rain',    note: 'Blocks slip as they land' },
+    { id: 'snow',    m: 'cloud', name: 'Snow',    note: 'Icy, so blocks skid' },
+    { id: 'fog',     m: 'cloud', name: 'Fog',     note: 'Hard to see the edges' },
+    { id: 'sun',     m: 'sun',   name: 'Sun',     note: 'Glare, clearing now and then' },
+    { id: 'thunder', m: 'cloud', name: 'Thunder', note: 'Lightning jolts the block' },
+    { id: 'night',   m: 'moon',  name: 'Night',   note: 'Only the lamp lights the top' },
+  ];
+  /* the title's tower turns the weather every three blocks instead, and
+     starts again at the top */
+  const DEMO_EVERY = 3, DEMO_TOP = STAGES.length * DEMO_EVERY;
+  const stageOf = s => demo ? Math.floor(s / DEMO_EVERY) % STAGES.length : Math.min(STAGES.length - 1, Math.floor(s / 10));
+  /* each weather's sky over the whole panel: top colour and strength,
+     bottom colour and strength */
+  const SKY = {
+    cloud:   ['218,231,249', .9,  '255,255,255', 0],
+    wind:    ['190,210,236', .92, '230,238,247', .4],
+    rain:    ['104,121,150', .8,  '164,177,198', .55],
+    snow:    ['188,203,228', .85, '234,240,248', .62],
+    fog:     ['204,209,218', .9,  '228,231,236', .8],
+    sun:     ['255,198,98',  .55, '255,238,204', .32],
+    thunder: ['30,36,52',    .95, '76,84,104',   .9],
+    night:   ['7,13,36',     1,   '24,38,76',    1],
+  };
+  const DARK = { thunder: 1, night: 1 };
+  const lv = {};
+  STAGES.forEach(s => { lv[s.id] = 0; });
+  let stage = 0;
+
+  /* the copies of the site's own mascots (cloud, sun, moon), with ids of
+     their own so their gradients never lean on the originals */
+  const sky = $('.sg-sky');
+  const skyBox = $('.sg-mascots');
+  const wxName = $('.sg-wx b');
+  const wxNote = $('.sg-wx span');
+  [['cloud', '.hello-wrap .hello-svg.cloud-mascot:not(.sun-mascot):not(.moon-mascot)', ''],
+   ['sun', '.hello-wrap .hello-svg.sun-mascot', ' sun-mascot'],
+   ['moon', '.hello-wrap .hello-svg.moon-mascot', ' moon-mascot']].forEach(([k, sel, cls]) => {
+    const src = document.querySelector(sel);
+    if (!src || !skyBox) return;
+    const c = src.cloneNode(true);
+    c.removeAttribute('aria-label'); c.removeAttribute('role'); c.setAttribute('aria-hidden', 'true');
+    c.setAttribute('class', 'sg-mascot sg-m-' + k + ' cloud-mascot' + cls);
+    if (k === 'cloud') c.setAttribute('viewBox', '0 0 180 130');
+    const ids = {};
+    c.querySelectorAll('[id]').forEach(el => { ids[el.id] = el.id + '-sg'; el.id += '-sg'; });
+    c.querySelectorAll('*').forEach(el => [...el.attributes].forEach(a => {
+      if (a.value.indexOf('url(#') > -1) a.value = a.value.replace(/url\(#([^)]+)\)/g, (s, id) => ids[id] ? 'url(#' + ids[id] + ')' : s);
+      if (/href$/.test(a.name) && a.value[0] === '#' && ids[a.value.slice(1)]) a.value = '#' + ids[a.value.slice(1)];
+    }));
+    skyBox.appendChild(c);
+  });
+
+  /* ---- the world ----
+     x across the panel, y up from the ground, in CSS pixels. Block k sits on
+     block k-1; the podium (k = 0) is a block and a half tall. The block in
+     play slides in a lane above Jobi's head; dropped, it falls onto the
+     tower and Jobi hops up onto it as it lands. */
+  let W = 0, H = 0, dpr = 1, ground = 0, bh = 34, baseH = 48, w0 = 200, jw = 70, lift = 90;
+  let stack = [], mover = null, faller = null, debris = [], cam = 0, zoom = 1, camEase = 0;
+  let state = 'title', streak = 0, perfects = 0, score = 0, passed = false, canRestart = false;
+  let nextStar = 8, taught = false, previewing = false, demoEnd = 0;
+  let best = Number(store.get('sg-best')) || 0;
+  const paintBest = () => { bestEl.textContent = best; menuBest.textContent = best; menuBestTag.hidden = !best; };
+  paintBest();
+  let night = false;
+  /* the mascot's centre and size, for the sun's rays and the moon's halo,
+     and where the title and the end card stop, to keep the tower below them */
+  const mc = { x: 230, y: 58, s: 1 };
+  let menuBottom = 0;
+  const J = { x: 0, y: 0, mode: 'gone', t0: 0, fx: 0, fy: 0, tx: 0, ty: 0, arc: 0, vy: 0, sq: 0, rot: 0 };
+  const topOf = k => baseH + k * bh;
+  const laneOf = k => topOf(k) + lift;
+  /* the lane sits under the title on the title screen, higher in play */
+  const laneAt = () => demo ? Math.min(.8, Math.max(.6, (menuBottom + 26 - bh) / H)) : .4;
+  /* world to screen; at the end the view pulls back (zoom < 1) about the
+     middle of the ground line, so the whole tower fits */
+  const sx = x => W / 2 + (x - W / 2) * zoom;
+  const sy = wy => ground - (wy - cam) * zoom;
+  const feet = () => { const k = stack.length - 1, b = stack[k]; return { x: b.x + b.w / 2, y: topOf(k) }; };
+  const jh = () => jw * 528 / 468;
+  /* the night's dark, drawn apart so the lamp can cut through it */
+  const dk = document.createElement('canvas');
+  const dctx = dk.getContext('2d');
+
+  const sizes = () => {
+    const r = play.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const oldW = W;
+    W = r.width; H = r.height;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = dk.width = Math.round(W * dpr); cv.height = dk.height = Math.round(H * dpr);
+    ground = H - Math.max(40, Math.round(H * .075));
+    bh = Math.round(Math.max(30, Math.min(40, H / 19)));
+    baseH = Math.round(bh * 1.4);
+    w0 = Math.round(Math.min(W * .54, 236));
+    jw = Math.round(Math.max(58, Math.min(78, W * .17)));
+    lift = Math.round(jh() * .8 + 22);
+    jobi.style.width = jw + 'px';
+    menuBottom = menuEl.offsetTop + menuEl.offsetHeight;
+    if (oldW && oldW !== W) {
+      const k = W / oldW;
+      stack.forEach(b => { b.x *= k; b.w *= k; });
+      [mover, faller].forEach(o => { if (o) { o.x *= k; o.w *= k; } });
+    }
+  };
+
+  /* London's wind, live, for the wind: the reading the mascot caches, or
+     one asked for here if that has no direction yet. ?wind=kmh,degrees
+     previews one, like ?wx= does for the mascot. Only its east-west part
+     pushes, since the tower is seen side on: a westerly blows right. */
+  let wind = null, windNow = null;
+  const readWind = () => {
+    const q = (window.mascotParams || new URLSearchParams(location.search)).get('wind');
+    if (q) { const [k, d] = q.split(',').map(Number); if (isFinite(k)) return { kmh: k, dir: isFinite(d) ? d : 270 }; }
+    try {
+      const w = JSON.parse(store.get('wx') || 'null');
+      if (w && typeof w.dir === 'number' && Date.now() - w.t < 36e5) return { kmh: w.wind || 0, dir: w.dir };
+    } catch (e) {}
+    return null;
+  };
+  let asking = false;
+  const askWind = () => {
+    if (asking || !window.fetch) return;
+    asking = true;
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&current=wind_speed_10m,wind_direction_10m&timezone=Europe%2FLondon')
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { const c = d && d.current; if (c && typeof c.wind_speed_10m === 'number') wind = { kmh: c.wind_speed_10m, dir: c.wind_direction_10m || 0 }; })
+      .catch(() => {})
+      .then(() => { asking = false; });
+  };
+  /* the wind for this stretch: London's if it is blowing across, kept
+     between a breeze and a gale, or a made-up one */
+  const pickWind = () => {
+    const u = wind ? -wind.kmh * Math.sin(wind.dir * Math.PI / 180) : 0;
+    windNow = Math.abs(u) >= 2 ? { kmh: Math.sign(u) * Math.max(12, Math.min(30, Math.abs(u))), live: true }
+                               : { kmh: (Math.random() < .5 ? -1 : 1) * (14 + Math.random() * 10), live: false };
+  };
+  /* a block's gust in the wind: km/h for its label, px it will be pushed */
+  const gust = () => {
+    if (STAGES[stage].id !== 'wind' || !windNow) return { kmh: 0, drift: 0 };
+    const k = windNow.kmh * (.8 + Math.random() * .4);
+    return { kmh: k, drift: Math.max(-46, Math.min(46, k * 1.15)) };
+  };
+
+  /* a new stretch of weather: the mascot crossfades, the caption changes,
+     and it is called out */
+  const thunder = { next: 0, flash: 0, shake: 0, bolt: null, t0: 0, again: 0 };
+  /* the sun's glare and the fog thin out now and then, for a moment */
+  const gap = { next: 0, at: 0, till: 0 };
+  const enterStage = (i, quiet) => {
+    stage = i;
+    const s = STAGES[i];
+    if (s.id === 'wind') pickWind();
+    if (s.id === 'thunder') thunder.next = performance.now() + (demo ? 700 : 1600);
+    sky.dataset.m = s.m; sky.dataset.wx = s.id; panel.dataset.wx = s.id;
+    wxName.textContent = s.name;
+    wxNote.textContent = s.id === 'wind' && windNow && windNow.live ? 'Blocks drift · London’s wind, live' : s.note;
+    sky.classList.remove('turn'); void sky.offsetWidth; sky.classList.add('turn');
+    if (!quiet) { say('big wx', s.name + '<small>' + wxNote.textContent + '</small>', 2000); sfx.weather(s.id); }
+  };
+
+  /* ---- the rules ----
+     Drop each block on the one below; whatever hangs over is cut off, and
+     a block that misses altogether ends the climb. Height is the score.
+     A perfect drop (within a few pixels) keeps the full width, and three
+     in a row win width back, a little more with every perfect after that;
+     the pips by the height show the run. It gets a little faster with each
+     stretch of weather. Now and then a star block comes round, a little
+     slower: land it perfectly and the tower goes back to its full width. */
+  const spawn = () => {
+    const n = stack.length, prev = stack[n - 1], dir = n % 2 ? 1 : -1;
+    const s = stageOf(n - 1);
+    if (s !== stage) enterStage(s, state !== 'play');
+    const star = n === nextStar;
+    if (star) nextStar += 8 + Math.floor(Math.random() * 5);
+    /* by panel width, so a phone is no harder */
+    let speed = Math.min(125 + 20 * Math.floor((n - 1) / 10) + 1.6 * ((n - 1) % 10), 320) * (.58 + .42 * W / 440);
+    if (star) speed *= .85;
+    /* the title's tower aims for perfect, mostly, and now and then a little off */
+    const aim = demo && Math.random() > .7 ? (Math.random() < .5 ? -1 : 1) * prev.w * (.04 + Math.random() * .07) : 0;
+    mover = Object.assign({ w: prev.w, x: dir > 0 ? -prev.w * .15 : W - prev.w * .85, dir, speed, aim, born: performance.now(),
+              c: COLORS[(n - 1) % 4], star, p1: Math.random() * 6, p2: Math.random() * 6 }, gust());
+    if (star && !taught && state === 'play') {
+      hint.textContent = 'Land the star perfectly for full width';
+      panel.classList.add('tip');
+    }
+  };
+  const paintPips = () => {
+    pips.forEach((p, i) => p.classList.toggle('on', i < streak));
+    pipBox.classList.toggle('full', streak >= 3);
+    pipBox.setAttribute('aria-label', 'Perfect streak ' + streak);
+  };
+  const label = () => {
+    play.dataset.cursor = state === 'title' ? 'Play' : state === 'over' ? 'Whoops!' : 'Drop!';
+    play.setAttribute('aria-label', state === 'title' ? 'Stack-a-Jobi. Press space, or tap, to play'
+      : state === 'over' ? 'Game over' : 'The tower. Press space, or tap, to drop the block');
+  };
+  /* a fresh tower. Soft, the view eases down from wherever it was while
+     the old tower tumbles away and Jobi drops in after it */
+  const reset = soft => {
+    stack = [{ x: Math.round((W - w0) / 2), w: w0, c: 'podium' }];
+    mover = null; faller = null; debris = []; streak = 0; perfects = 0; score = 0; passed = false; canRestart = false; demoEnd = 0;
+    if (soft) camEase = performance.now() + 750;
+    else { cam = 0; zoom = 1; }
+    nextStar = 7 + Math.floor(Math.random() * 3);
+    state = demo ? 'title' : 'ready';
+    heightEl.textContent = '0';
+    paintBest(); bestStat.classList.remove('live');
+    panel.classList.toggle('menu', demo);
+    panel.classList.remove('playing', 'over', 'tip');
+    [...fx.children].forEach(e => e.remove());
+    hint.textContent = READY;
+    paintPips();
+    enterStage(0, true);
+    label();
+    /* ?stack=40 starts the tower 40 high, to preview the weather up there */
+    const pre = demo ? 0 : Math.max(0, Math.min(200, Math.floor(Number((window.mascotParams || new URLSearchParams(location.search)).get('stack')) || 0)));
+    for (let i = 1; i <= pre; i++) stack.push({ x: stack[0].x, w: w0, c: COLORS[(i - 1) % 4] });
+    score = pre; heightEl.textContent = String(pre); previewing = pre > 0;
+    spawn();
+    if (!soft) cam = Math.max(0, laneOf(stack.length) + bh - ground + H * laneAt());
+    /* Jobi drops in from above onto the podium, or falls from where he was */
+    const f = feet();
+    if (soft && J.mode !== 'gone') Object.assign(J, { mode: 'drop', x: f.x, y: Math.max(J.y, f.y + 40), vy: 240, sq: 0 });
+    else Object.assign(J, { mode: 'drop', x: f.x, y: f.y + H * .7, vy: 0, sq: 0, rot: 0 });
+    face('idle');
+  };
+  /* the old tower, knocked flying */
+  const topple = (old, extra) => {
+    old.forEach((b, i) => debris.push({ x: b.x, y: topOf(i) , w: b.w, h: bh, c: b.c, star: b.star,
+      vx: (Math.random() - .5) * 380, vy: 140 + Math.random() * 300, r: 0, vr: (Math.random() - .5) * 8 }));
+    if (extra) debris.push(Object.assign({ h: bh, r: 0, vx: (Math.random() - .5) * 380, vy: 300, vr: (Math.random() - .5) * 8 }, extra));
+    if (old.length) sfx.topple();
+  };
+  const lastOne = () => mover ? { x: mover.x, y: laneOf(stack.length) - bh, w: mover.w, c: mover.c, star: mover.star }
+                      : faller ? { x: faller.x, y: faller.y - bh, w: faller.w, c: faller.c, star: faller.star } : null;
+  /* Play, Play again and Retry: the old tower tumbles and a climb begins */
+  const startGame = () => {
+    const old = stack.slice(1), extra = lastOne();
+    demo = false;
+    reset(true);
+    topple(old, extra);
+    sfx.go();
+    play.focus({ preventScroll: true });
+  };
+  /* the title's tower: it builds itself, and at the top it tumbles and
+     starts again */
+  const attract = soft => {
+    const old = stack.slice(1), extra = lastOne();
+    demo = true;
+    reset(soft);
+    if (soft) topple(old, extra);
+  };
+
+  /* what a drop will come to, worked out as it is let go (it falls
+     straight down, give or take the wind, so nothing changes on the way) */
+  const judge = m => {
+    const prev = stack[stack.length - 1];
+    const L = Math.max(m.x, prev.x), R = Math.min(m.x + m.w, prev.x + prev.w), ov = R - L;
+    if (ov <= 0) return { miss: true };
+    const tol = Math.max(3, prev.w * .035);
+    if (Math.abs(m.x - prev.x) <= tol) return { perfect: true, x: prev.x, w: prev.w };
+    return { x: L, w: ov, cut: m.x < prev.x ? { x: m.x, w: L - m.x, side: -1 } : { x: R, w: m.x + m.w - R, side: 1 } };
+  };
+  const drop = () => {
+    if (!mover || faller) return;
+    if (state === 'ready') { state = 'play'; panel.classList.add('playing'); }
+    const m = mover, n = stack.length;
+    mover = null;
+    const res = judge(Object.assign({}, m, { x: m.x + m.drift }));
+    faller = Object.assign({}, m, { x0: m.x, y: laneOf(n), vy: -120, n, res });
+    sfx.whoosh();
+    /* Jobi hops as it comes down, and lands on it */
+    const f = feet();
+    const tx = res.miss ? f.x : res.x + res.w / 2, ty = res.miss ? f.y : topOf(n);
+    Object.assign(J, { mode: 'jump', t0: performance.now(), fx: J.x, fy: J.y, tx, ty, arc: res.miss ? 16 : 34 + bh * .5 });
+  };
+  /* a tap, a click, space or enter: play, drop, or play again */
+  const act = () => {
+    if (state === 'title') startGame();
+    else if (state === 'over') return;
+    else drop();
+  };
+
+  /* the call-outs, all in one place under the mascot, away from the tower */
+  const say = (cls, html, life) => {
+    if (demo) return null;
+    [...fx.querySelectorAll('.sg-shout')].forEach(e => e.remove());
+    return put('sg-shout ' + cls, W / 2, Math.round(Math.max(226, H * .3)), html, life);
+  };
+  const confetti = (x, y, n) => {
+    if (demo) return;
+    for (let i = 0; i < n; i++) {
+      const a = Math.PI * (1.1 + Math.random() * .8);
+      put('sg-conf', x, y, '', 1500, {
+        '--c': COLORS[i % 4], '--dx': Math.round(Math.cos(a) * (60 + Math.random() * 90)) + 'px',
+        '--dy': Math.round(Math.sin(a) * (70 + Math.random() * 80)) + 'px', '--r': Math.round(Math.random() * 720 - 360) + 'deg',
+        '--delay': Math.round(Math.random() * 90) + 'ms',
+      });
+    }
+  };
+  const land = () => {
+    const m = faller, res = m.res, n = m.n;
+    faller = null;
+    let { x, w } = res, note = null;
+    const yb = topOf(n - 1), now = performance.now(), wx = STAGES[stage].id;
+    if (res.perfect) {
+      streak++; perfects++;
+      if (m.star) {
+        /* the star, landed: back to full width */
+        const g = w0 - w; x -= g / 2; w = w0;
+        note = g > 1 ? 'full' : 'star';
+      } else if (streak >= 3 && w < w0) {
+        const g = Math.min(w0 - w, Math.round(w0 * .08)); x -= g / 2; w += g;
+        note = 'grow';
+      }
+    } else {
+      streak = 0;
+      const c = res.cut;
+      debris.push({ x: c.x, y: yb, w: c.w, h: bh, c: m.c, star: m.star, vx: c.side * 80, vy: 60, r: 0, vr: c.side * 3.4 });
+    }
+    if (m.star && !taught && !demo) { taught = true; panel.classList.remove('tip'); }
+    /* a block laid in the snow keeps its cap of snow */
+    const b = { x, w, c: m.c, star: m.star, t: now, snow: wx === 'snow' };
+    /* in the rain it slips a little as it lands, one way or the other */
+    if (wx === 'rain') {
+      const s = (Math.random() < .5 ? -1 : 1) * (2 + Math.random() * 3.5) * bh / 34;
+      b.sx0 = x; b.x = x + s; b.st = now;
+    }
+    stack.push(b);
+    score = stack.length - 1;
+    J.sq = Math.max(J.sq, .5);
+    const cx = sx(x + w / 2), cy = sy(yb + bh / 2);
+    if (res.perfect) put('sg-ring', cx, cy, '', 520, { '--w': w * zoom + 'px', '--h': bh * zoom + 'px' });
+    if (demo) {
+      if (score >= DEMO_TOP) demoEnd = now + 1200;
+      else spawn();
+      return;
+    }
+    heightEl.textContent = score; bump(heightEl);
+    paintPips();
+    /* what to call out, the biggest news first (a change of weather, in
+       spawn, comes after and outranks all of these) */
+    const record = !previewing && best && score === best + 1;
+    if (record) passed = true;
+    if (!previewing && best && score > best) { bestEl.textContent = score; bestStat.classList.add('live'); bump(bestEl); }
+    if (note === 'full') {
+      say('big', 'Full width!', 1300); confetti(cx, cy, 16); sfx.cheer();
+    } else if (record) {
+      say('big', 'New best!', 1300); confetti(W / 2, Math.max(226, H * .3), 12); sfx.cheer();
+    } else if (note === 'grow') {
+      say('', 'Bigger!', 950); sfx.grow(streak);
+    } else if (res.perfect) {
+      say('', streak > 1 ? 'Perfect &times;' + streak : 'Perfect!', 950); sfx.perfect(streak);
+    } else {
+      sfx.land(); sfx.slice();
+    }
+    spawn();
+  };
+  const lose = () => {
+    const m = faller;
+    faller = null;
+    debris.push({ x: m.x, y: m.y - bh, w: m.w, h: bh, c: m.c, star: m.star, vx: (m.drift ? Math.sign(m.drift) : m.dir) * 60, vy: m.vy, r: 0, vr: m.dir * 2.6 });
+    state = 'over'; canRestart = false;
+    panel.classList.remove('playing', 'tip');
+    sfx.fall();
+    face('shut');
+    J.sq = 1;
+    const record = !previewing && score > best;
+    if (record) { best = score; store.set('sg-best', String(best)); }
+    /* the shout, then back to the start screen, the tower tumbling away */
+    panel.classList.add('over');
+    label();
+    say(record ? 'big' : 'big wx', (record ? 'New best!' : 'Whoops!') + '<small>' + score + ' high</small>', 1700);
+    if (record) { confetti(W / 2, Math.max(226, H * .3), 22); sfx.cheer(); }
+    setTimeout(() => {
+      if (state !== 'over') return;
+      attract(true);
+      if (record) setTimeout(() => bump(menuBest), 500);
+    }, 1600);
+  };
+
+  /* ---- the drawing ----
+     As plain as the page and set like a design canvas: a faint dot grid
+     that climbs with the tower, a ruler up the side every ten blocks, a
+     hairline for the ground, a light grey podium, and a dashed line at the
+     best so far, under the weather's sky. The blocks are the headline's
+     tiles: flat, with the keys' darker bottom edge, each colour with its
+     mark (the amber spark, the pink eyes, which watch the block in play
+     and blink, Jobi's sprout on the green and a cloud on the blue). The
+     star block is the amber spark the other way round. */
+  const MONO = '500 10.5px ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", Menlo, Consolas, monospace';
+  const SPARK = new Path2D('M20 7C21.4 15 25 18.6 33 20C25 21.4 21.4 25 20 33C18.6 25 15 21.4 7 20C15 18.6 18.6 15 20 7Z');
+  const INK = '#14141B';
+  let pal = null;
+  const paint = () => {
+    pal = night
+      ? { bg: '#101B33', podium: '#1F2B4A', star: '#EEF4FF', fog: '64,78,108', glare: '255,246,220', wash: .35 }
+      : { bg: '#FFFFFF', podium: '#ECECF0', star: INK, fog: '240,242,246', glare: '255,251,236', wash: 1 };
+  };
+  const mix = (c1, c2, t, a) => 'rgba(' + c1.map((v, i) => Math.round(v + (c2[i] - v) * t)).join(',') + ',' + (+a).toFixed(3) + ')';
+  const rnd = n => Array.from({ length: n }, () => ({ x: Math.random(), y: Math.random(), l: Math.random(), v: Math.random(), p: Math.random() * 6 }));
+  const DROPS = rnd(130), FLAKES = rnd(110), BLOBS = rnd(9), STARS = rnd(120), STREAKS = rnd(28), LEAVES = rnd(9), RAYS = rnd(11);
+  const PUFFS = rnd(5).map(p => Object.assign(p, { x: p.x * 600 - 100, y: .2 + p.y * .42, s: .7 + p.l * .7 }));
+  let splashes = [], splashAcc = 0, shoot = null, nextShoot = 0;
+  let lookX = 0, tNow = 0, shX = 0, shY = 0, glareA = 0, sheen = 0, puffA = .3;
+  const mark = (b, x, y, w, h, k) => {
+    if (w < h * 1.5) return;
+    const cx = x + w / 2, cy = y + (h - 3) / 2;
+    ctx.save();
+    if (b.star) {
+      const s = h * .78 / 26 * (b === mover ? 1 + .08 * Math.sin(tNow * .009) : 1);
+      ctx.translate(cx - 20 * s, cy - 20 * s); ctx.scale(s, s);
+      ctx.fillStyle = '#F5B83D'; ctx.fill(SPARK);
+    } else if (b.c === '#F5B83D') {
+      const s = h * .6 / 26;
+      ctx.translate(cx - 20 * s, cy - 20 * s); ctx.scale(s, s);
+      ctx.fillStyle = INK; ctx.fill(SPARK);
+    } else if (b.c === '#EF476F') {
+      /* the eyes: they follow the block in play, and blink in turn */
+      const blink = ((tNow + k * 613) % 4300) < 110 ? .14 : 1;
+      const dx = Math.max(-1, Math.min(1, (lookX - cx) / (W * .45))) * h * .055;
+      ctx.fillStyle = '#FFFFFF';
+      [-1, 1].forEach(e => { ctx.beginPath(); ctx.ellipse(cx + e * h * .17, cy, h * .13, h * .16 * blink, 0, 0, 7); ctx.fill(); });
+      if (blink === 1) {
+        ctx.fillStyle = INK;
+        [-1, 1].forEach(e => { ctx.beginPath(); ctx.arc(cx + e * h * .17 + dx, cy + h * .02, h * .066, 0, 7); ctx.fill(); });
+      }
+    } else if (b.c === '#2FBF85') {
+      /* Jobi's sprout: a stem and two leaves */
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(cx - h * .03, cy - h * .02, h * .06, h * .26);
+      [-1, 1].forEach(e => { ctx.beginPath(); ctx.ellipse(cx + e * h * .12, cy - h * .05, h * .13, h * .072, e * -.5, 0, 7); ctx.fill(); });
+    } else if (b.c === '#3DBEF0') {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(cx - h * .12, cy + h * .04, h * .1, 0, 7); ctx.arc(cx + h * .02, cy - h * .035, h * .145, 0, 7); ctx.arc(cx + h * .145, cy + h * .05, h * .095, 0, 7);
+      ctx.fill();
+      ctx.fillRect(cx - h * .12, cy + h * .04, h * .265, h * .105);
+    }
+    ctx.restore();
+  };
+  const block = (b, x, y, w, h, flash, k) => {
+    ctx.fillStyle = b.star ? pal.star : b.c; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = b.star && night ? 'rgba(0,0,0,.12)' : b.star ? 'rgba(255,255,255,.1)' : 'rgba(0,0,0,.18)';
+    ctx.fillRect(x, y + h - 3, w, 3);
+    mark(b, x, y, w, h, k);
+    /* wet: a shine along the top */
+    if (sheen > .02) { ctx.fillStyle = 'rgba(255,255,255,' + (.45 * sheen).toFixed(3) + ')'; ctx.fillRect(x, y, w, 1.5); }
+    if (flash > 0) { ctx.fillStyle = 'rgba(255,255,255,' + (flash * .7).toFixed(2) + ')'; ctx.fillRect(x, y, w, h); }
+  };
+  const rr = (c, x, y, w, h, r) => { c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); c.fill(); };
+  const smooth = (a, b, t) => { const k = Math.max(0, Math.min(1, (t - a) / (b - a))); return k * k * (3 - 2 * k); };
+  const wrap = (v, m) => ((v % m) + m) % m;
+  /* a puff of cloud, for the calm and the wind */
+  const puff = (x, y, s) => {
+    ctx.beginPath();
+    ctx.arc(x, y, 20 * s, 0, 7); ctx.arc(x + 24 * s, y - 11 * s, 27 * s, 0, 7); ctx.arc(x + 52 * s, y - 2 * s, 21 * s, 0, 7);
+    ctx.fill();
+    ctx.fillRect(x, y - 2 * s, 52 * s, 22 * s);
+  };
+  /* a bolt of lightning: a trunk, and a few branches off it */
+  const makeBolt = () => {
+    const segs = [];
+    let x = W * (.12 + Math.random() * .76), y = -10;
+    const trunk = [[x, y]];
+    while (y < H * .64) { y += 16 + Math.random() * 24; x += (Math.random() - .5) * 44; trunk.push([x, y]); }
+    segs.push(trunk);
+    for (let b = 0; b < 3; b++) {
+      const i = 1 + Math.floor(Math.random() * (trunk.length - 3));
+      let [bx, by] = trunk[i];
+      const dir = Math.random() < .5 ? -1 : 1, br = [[bx, by]];
+      for (let j = 0, n = 3 + Math.floor(Math.random() * 3); j < n; j++) { by += 12 + Math.random() * 18; bx += dir * (8 + Math.random() * 20); br.push([bx, by]); }
+      segs.push(br);
+    }
+    return segs;
+  };
+  const stroke = (c, pts) => { c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.stroke(); };
+
+  const draw = () => {
+    if (!pal) paint();
+    tNow = performance.now();
+    const pr = play.getBoundingClientRect(), mr = skyBox.getBoundingClientRect();
+    if (mr.height) { mc.x = mr.left + mr.width / 2 - pr.left; mc.y = mr.top + mr.height / 2 - pr.top; mc.s = mr.height / 100; }
+    const live = mover || faller;
+    if (live) lookX += (live.x + live.w / 2 - lookX) * .2;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'butt';
+    ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
+    /* the sky: each weather's, over the whole panel, faded in by how much
+       of it is here */
+    for (const id in SKY) if (lv[id] > .005) {
+      const [c0, a0, c1, a1] = SKY[id], k = lv[id] * (DARK[id] ? 1 : pal.wash);
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, 'rgba(' + c0 + ',' + (a0 * k).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(' + c1 + ',' + (a1 * k).toFixed(3) + ')');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    }
+    const dark = night ? 1 : Math.min(1, lv.night + lv.thunder);
+    const capCol = mix([94, 94, 108], [205, 215, 238], dark, .78);
+    /* clouds drifting by, behind everything, in the calm and the wind */
+    /* (faint on the title and the end, behind the big mascot) */
+    puffA += ((state === 'title' || state === 'over' ? .3 : 1) - puffA) * .04;
+    const pa = Math.min(1, lv.cloud + lv.wind * .9) * puffA;
+    if (pa > .01) {
+      PUFFS.forEach(p => {
+        const x = wrap(p.x + 140, W + 280) - 140, y = p.y * H;
+        ctx.fillStyle = night ? 'rgba(5,10,26,' + (.3 * pa).toFixed(3) + ')' : 'rgba(170,188,218,' + (.32 * pa).toFixed(3) + ')'; puff(x, y + 4, p.s);
+        ctx.fillStyle = night ? 'rgba(30,45,82,' + (.9 * pa).toFixed(3) + ')' : 'rgba(255,255,255,' + (.96 * pa).toFixed(3) + ')'; puff(x, y, p.s);
+      });
+    }
+    /* the sun: a glow round the mascot and rays fanning down from it */
+    if (lv.sun > .01) {
+      const a = lv.sun, L = H * 1.3, R = 210 * Math.max(1, mc.s);
+      RAYS.forEach((r, i) => {
+        const ang = Math.PI / 2 - 1.2 + i * 2.4 / (RAYS.length - 1) + (still.matches ? 0 : Math.sin(tNow * .00022 + r.p) * .05);
+        const half = .025 + r.l * .04, pulse = .55 + .45 * Math.sin(tNow * .0011 * (.6 + r.v) + r.p);
+        const g = ctx.createLinearGradient(mc.x, mc.y, mc.x + Math.cos(ang) * L, mc.y + Math.sin(ang) * L);
+        g.addColorStop(0, 'rgba(255,206,104,' + (.36 * a * pulse).toFixed(3) + ')');
+        g.addColorStop(.5, 'rgba(255,220,140,' + (.12 * a * pulse).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(255,230,170,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.moveTo(mc.x, mc.y);
+        ctx.lineTo(mc.x + Math.cos(ang - half) * L, mc.y + Math.sin(ang - half) * L);
+        ctx.lineTo(mc.x + Math.cos(ang + half) * L, mc.y + Math.sin(ang + half) * L);
+        ctx.closePath(); ctx.fill();
+      });
+      const rg = ctx.createRadialGradient(mc.x, mc.y, 0, mc.x, mc.y, R);
+      rg.addColorStop(0, 'rgba(255,248,222,' + (.95 * a).toFixed(3) + ')');
+      rg.addColorStop(.3, 'rgba(255,222,140,' + (.5 * a).toFixed(3) + ')');
+      rg.addColorStop(1, 'rgba(255,212,120,0)');
+      ctx.fillStyle = rg; ctx.fillRect(mc.x - R, mc.y - R, R * 2, R * 2);
+    }
+    ctx.translate(shX, shY);
+    const gy = Math.round(sy(0)) + .5;
+    /* the dot grid, fixed to the world so it climbs with the tower */
+    const sp = 24 * zoom, ds = Math.max(1, 1.6 * zoom);
+    if (sp >= 6) {
+      ctx.fillStyle = mix([20, 20, 27], [234, 241, 255], dark, .1 + .03 * dark);
+      const y0 = gy - Math.ceil((gy + 4) / sp) * sp, x0 = W / 2 - Math.ceil(W / 2 / sp) * sp;
+      for (let y = y0 + sp; y < gy - 4; y += sp) for (let x = x0; x < W; x += sp) ctx.fillRect(x - ds / 2, y - ds / 2, ds, ds);
+    }
+    /* the ruler: a tick and a figure every ten blocks, sparser when far out */
+    ctx.font = MONO; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillStyle = capCol;
+    const step = 10 * bh * zoom < 26 ? (10 * bh * zoom < 11 ? 50 : 20) : 10;
+    for (let m = step; state === 'ready' || state === 'play'; m += step) {
+      const y = Math.round(sy(topOf(m))) + .5;
+      if (y < -10) break;
+      if (y > gy - 8) continue;
+      ctx.fillRect(0, y - .5, 10, 1);
+      ctx.fillText(String(m), 15, y);
+    }
+    /* the best so far, dashed, until it is passed */
+    if (best > 0 && score < best && state !== 'over' && !demo) {
+      const y = Math.round(sy(topOf(best))) + .5;
+      if (y > 196 && y < gy - 2) {
+        const bc = dark > .5 ? '#FDD989' : '#EF476F';
+        ctx.strokeStyle = bc; ctx.lineWidth = 1; ctx.setLineDash([5, 5]);
+        ctx.beginPath(); ctx.moveTo(44, y); ctx.lineTo(W - 12, y); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = bc; ctx.textAlign = 'right';
+        ctx.fillText('BEST ' + best, W - 12, y - 10);
+      }
+    }
+    if (gy < H) { ctx.fillStyle = mix([20, 20, 27], [234, 241, 255], dark, .14 + .08 * dark); ctx.fillRect(0, gy - .5, W, 1); }
+    /* a bolt of lightning, far off behind the tower, flickering twice */
+    if (thunder.bolt) {
+      const age = tNow - thunder.t0;
+      if (age > 230) thunder.bolt = null;
+      else if (age < 70 || age > 120) {
+        ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+        thunder.bolt.forEach((seg, i) => {
+          const k = i ? .55 : 1;
+          ctx.strokeStyle = 'rgba(160,186,255,.3)'; ctx.lineWidth = 9 * k; stroke(ctx, seg);
+          ctx.strokeStyle = 'rgba(214,226,255,.8)'; ctx.lineWidth = 3.4 * k; stroke(ctx, seg);
+          ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.6 * k; stroke(ctx, seg);
+        });
+      }
+    }
+    /* the tower and everything moving, in world space */
+    sheen = Math.max(lv.rain, lv.thunder * .8);
+    ctx.save();
+    ctx.translate(W / 2, ground); ctx.scale(zoom, zoom); ctx.translate(-W / 2, -ground);
+    const y = wy => ground - (wy - cam);
+    const p = stack[0];
+    if (p) {
+      ctx.fillStyle = pal.podium; ctx.fillRect(p.x, y(baseH), p.w, baseH);
+      ctx.fillStyle = 'rgba(0,0,0,.07)'; ctx.fillRect(p.x, y(baseH) + baseH - 3, p.w, 3);
+    }
+    /* only what is on screen: the screen's top and bottom, in world space */
+    const vTop = ground - ground / zoom, vBot = ground + (H - ground) / zoom;
+    for (let k = 1; k < stack.length; k++) {
+      const b = stack[k], top = y(topOf(k));
+      if (top > vBot || top + bh < vTop) continue;
+      let bx = b.x;
+      if (b.st) { const q = Math.min(1, (tNow - b.st) / 260); bx = b.sx0 + (b.x - b.sx0) * (1 - (1 - q) * (1 - q)); if (q >= 1) b.st = 0; }
+      block(b, bx, top, b.w, bh, b.t ? 1 - (tNow - b.t) / 220 : 0, k);
+    }
+    /* snow on every ledge left bare while it snows, and for good on the
+       blocks laid in it */
+    for (let k = 0; k < stack.length; k++) {
+      const b = stack[k], a = Math.max(lv.snow, b.snow ? 1 : 0);
+      if (a < .02) continue;
+      const top = k ? y(topOf(k)) : y(baseH);
+      if (top > vBot || top < vTop - 10) continue;
+      const u = stack[k + 1];
+      const segs = u ? [[b.x, Math.min(b.x + b.w, u.x)], [Math.max(b.x, u.x + u.w), b.x + b.w]] : [[b.x, b.x + b.w]];
+      segs.forEach(([x0, x1]) => {
+        if (x1 - x0 < 2) return;
+        ctx.globalAlpha = a;
+        ctx.fillStyle = 'rgba(140,162,200,.6)'; rr(ctx, x0 - 1, top - 2, x1 - x0 + 2, 5.5, 2.5);
+        ctx.fillStyle = '#FFFFFF'; rr(ctx, x0 - 1, top - 3.5, x1 - x0 + 2, 5.5, 2.5);
+      });
+      ctx.globalAlpha = 1;
+    }
+    if (mover) block(mover, mover.x, y(laneOf(stack.length)), mover.w, bh, 0, stack.length);
+    if (faller) block(faller, faller.x, y(faller.y), faller.w, bh, 0, faller.n);
+    debris.forEach(d => {
+      ctx.save(); ctx.translate(d.x + d.w / 2, y(d.y + d.h) + d.h / 2); ctx.rotate(d.r);
+      block({ c: d.c, star: d.star }, -d.w / 2, -d.h / 2, d.w, d.h, 0, 0);
+      ctx.restore();
+    });
+    ctx.restore();
+
+    /* ---- the weather over it all ---- */
+    const topY = sy(topOf(stack.length - 1)), laneY = sy(laneOf(stack.length));
+    const gm = mover || faller;
+    /* wind: streaks and leaves across the whole panel, its way, at its
+       speed, and the gust the block in play will meet, by the lane */
+    if (lv.wind > .01 && windNow) {
+      const sgn = Math.sign(windNow.kmh), v = 110 + Math.abs(windNow.kmh) * 10;
+      ctx.fillStyle = capCol;
+      STREAKS.forEach(s => {
+        ctx.globalAlpha = lv.wind * (.2 + .4 * s.l);
+        const x = wrap(s.x * (W + 200) + sgn * tNow * v / 1000 * (.7 + .7 * s.v), W + 200) - 100;
+        ctx.fillRect(x, 130 + s.y * (H - 140), 26 + s.l * 64, 1.3);
+      });
+      LEAVES.forEach(l => {
+        const x = wrap(l.x * (W + 120) + sgn * tNow * v * 1.25 / 1000 * (.8 + .5 * l.v), W + 120) - 60;
+        const yy = 130 + l.y * (H - 170) + Math.sin(tNow * .003 + l.p * 3) * 18;
+        ctx.save(); ctx.translate(x, yy); ctx.rotate(tNow * .007 * (.5 + l.v) * sgn + l.p);
+        ctx.globalAlpha = lv.wind * .95;
+        ctx.fillStyle = l.l > .5 ? '#2FBF85' : '#0B8C6E';
+        ctx.beginPath(); ctx.ellipse(0, 0, 7, 3, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillRect(-6, -.4, 12, .8);
+        ctx.restore();
+      });
+      ctx.globalAlpha = lv.wind;
+      if (gm && gm.kmh && state === 'play') {
+        ctx.font = MONO; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillStyle = capCol;
+        const g = Math.sign(gm.kmh);
+        ctx.fillText((g < 0 ? '← ' : '') + 'WIND ' + Math.round(Math.abs(gm.kmh)) + ' KM/H' + (g > 0 ? ' →' : ''), W - 12, laneY - 16);
+      }
+      ctx.globalAlpha = 1;
+    }
+    /* rain, slanting, and splashing on the top of the tower and the
+       ground; harder in the thunder */
+    const ra = Math.max(lv.rain, lv.thunder);
+    if (ra > .01) {
+      const th = lv.thunder / ra, slant = .12 + .2 * th;
+      const rc = mix([64, 86, 128], [210, 222, 248], th, .55 * ra);
+      ctx.strokeStyle = rc; ctx.lineWidth = 1.3; ctx.lineCap = 'round';
+      ctx.beginPath();
+      DROPS.forEach(d => {
+        const l = 12 + d.l * 14 + th * 6, yy = wrap(d.y * (H + 60) + tNow * (760 + d.v * 420 + th * 300) / 1000, H + 60) - 30;
+        const xx = wrap(d.x * (W + 80) - yy * slant, W + 80) - 40;
+        ctx.moveTo(xx, yy); ctx.lineTo(xx - l * slant, yy + l);
+      });
+      ctx.stroke();
+      ctx.lineWidth = 1; ctx.fillStyle = rc;
+      splashes.forEach(s => {
+        const q = (tNow - s.t0) / 340;
+        if (q >= 1 || q < 0) return;
+        const x = sx(s.x), yy = sy(s.wy), r = 1.5 + 7 * q;
+        ctx.globalAlpha = 1 - q;
+        ctx.beginPath(); ctx.ellipse(x, yy, r, r * .32, 0, 0, 7); ctx.stroke();
+        const up = yy - 9 * q + 14 * q * q;
+        ctx.fillRect(x - 3 - 7 * q, up, 1.6, 1.6); ctx.fillRect(x + 2 + 7 * q, up, 1.6, 1.6);
+      });
+      ctx.globalAlpha = 1;
+    }
+    /* snow: flakes drifting down, each with a soft edge so it shows on white */
+    if (lv.snow > .01) {
+      const sn = lv.snow, F = FLAKES.map(f => [
+        f.x * W + Math.sin(tNow * .0011 + f.p) * 16,
+        wrap(f.y * (H + 20) + tNow * (26 + f.v * 48) / 1000, H + 20) - 10, 1.2 + f.l * 2.6]);
+      ctx.fillStyle = 'rgba(130,152,192,' + (.26 * sn).toFixed(3) + ')';
+      ctx.beginPath(); F.forEach(([x, yy, r]) => { ctx.moveTo(x + r * 1.8, yy); ctx.arc(x, yy, r * 1.8, 0, 7); }); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,' + (.98 * sn).toFixed(3) + ')';
+      ctx.beginPath(); F.forEach(([x, yy, r]) => { ctx.moveTo(x + r, yy); ctx.arc(x, yy, r, 0, 7); }); ctx.fill();
+    }
+    /* fog: nearly solid over the top of the tower, so its edges are lost,
+       and thick round the lane too; the cue is Jobi, faint but there,
+       standing in the middle of the top block. Now and then it thins for
+       a moment */
+    const clr = gap.till ? smooth(gap.at, gap.at + 110, tNow) * (1 - smooth(gap.till - 140, gap.till, tNow)) : 0;
+    if (lv.fog > .01) {
+      const f = pal.fog, k = lv.fog * (1 - .32 * clr);
+      const s0 = laneY - 90, s1 = topY + bh * zoom * 4 + 110, span = s1 - s0, at = v => Math.max(0, Math.min(1, (v - s0) / span));
+      const fa = v => 'rgba(' + f + ',' + (v * k).toFixed(3) + ')';
+      const g = ctx.createLinearGradient(0, s0, 0, s1);
+      g.addColorStop(0, fa(0)); g.addColorStop(at(laneY - 20), fa(.72)); g.addColorStop(at(topY - 40), fa(.8));
+      g.addColorStop(at(topY - 8), fa(.97)); g.addColorStop(at(topY + bh * zoom * 4), fa(.97)); g.addColorStop(1, fa(0));
+      ctx.fillStyle = g; ctx.fillRect(0, s0, W, span);
+      BLOBS.forEach(b => {
+        const xx = wrap(b.x * (W + 360) + tNow * (10 + b.v * 18) / 1000, W + 360) - 180;
+        const yy = s0 + b.y * span, r = 110 + b.l * 120;
+        const rg = ctx.createRadialGradient(xx, yy, 0, xx, yy, r);
+        rg.addColorStop(0, fa(.5)); rg.addColorStop(1, fa(0));
+        ctx.fillStyle = rg; ctx.fillRect(xx - r, yy - r, r * 2, r * 2);
+      });
+    }
+    /* sun: a blinding glare over the top few blocks, solid at their edges,
+       that clears for a moment every second or two; the block in play
+       stays in sight above it. A streak runs through it and flares drop
+       from the sun */
+    glareA = 0;
+    if (lv.sun > .01) {
+      glareA = Math.max(0, (1 - .8 * clr - .025 * (1 + Math.sin(tNow * .013))) * lv.sun);
+      const a = glareA, tb = stack[stack.length - 1], cx = sx(tb.x + tb.w / 2), cy = topY + bh * zoom * 1.3;
+      const rx = Math.max(W * .8, tb.w * 1.6), ry = bh * zoom * 3.4;
+      ctx.save(); ctx.translate(cx, cy); ctx.scale(1, ry / rx);
+      const rg = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+      rg.addColorStop(0, 'rgba(255,255,252,' + a.toFixed(3) + ')');
+      rg.addColorStop(.52, 'rgba(' + pal.glare + ',' + (a * .97).toFixed(3) + ')');
+      rg.addColorStop(.78, 'rgba(255,238,196,' + (a * .6).toFixed(3) + ')');
+      rg.addColorStop(1, 'rgba(255,228,160,0)');
+      ctx.fillStyle = rg; ctx.fillRect(-rx, -rx, rx * 2, rx * 2);
+      ctx.restore();
+      const sg = ctx.createLinearGradient(0, 0, W, 0);
+      sg.addColorStop(0, 'rgba(255,250,230,0)'); sg.addColorStop(.5, 'rgba(255,252,240,' + (.8 * a).toFixed(3) + ')'); sg.addColorStop(1, 'rgba(255,250,230,0)');
+      ctx.fillStyle = sg; ctx.fillRect(0, cy - ry * .55 - 1, W, 2);
+      ctx.globalAlpha = .3; ctx.fillRect(0, cy - ry * .55 - 8, W, 16); ctx.globalAlpha = 1;
+      /* flares, on a line from the sun that sways slowly across */
+      const fx2 = W * (.5 + .3 * Math.sin(tNow * .00035)), fy2 = H * .92;
+      [[.42, 30, '255,196,84', .16], [.6, 10, '255,255,255', .4], [.8, 54, '239,71,111', .08], [1.06, 20, '61,190,240', .14]].forEach(([t, rad, c, al]) => {
+        const px = mc.x + (fx2 - mc.x) * t, py = mc.y + (fy2 - mc.y) * t, k = al * lv.sun;
+        const fg = ctx.createRadialGradient(px, py, 0, px, py, rad);
+        fg.addColorStop(0, 'rgba(' + c + ',' + (k * .5).toFixed(3) + ')'); fg.addColorStop(.8, 'rgba(' + c + ',' + k.toFixed(3) + ')'); fg.addColorStop(1, 'rgba(' + c + ',0)');
+        ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(px, py, rad, 0, 7); ctx.fill();
+      });
+    }
+    /* night: the tower sinks into the dark but for a lamp under the block
+       in play, its cone lighting the top as it passes over; stars above,
+       the moon's halo, and now and then a shooting star */
+    if (lv.night > .01) {
+      const n = lv.night;
+      dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dctx.globalCompositeOperation = 'source-over';
+      dctx.clearRect(0, 0, W, H);
+      const dg = dctx.createLinearGradient(0, 0, 0, H);
+      dg.addColorStop(0, 'rgba(7,13,36,' + (.92 * n).toFixed(3) + ')'); dg.addColorStop(1, 'rgba(24,38,76,' + (.92 * n).toFixed(3) + ')');
+      dctx.fillStyle = dg; dctx.fillRect(0, 0, W, H);
+      let cone = null;
+      if (gm && state !== 'over') {
+        const lx = sx(gm.x + gm.w / 2), ly = (gm === mover ? laneY : sy(gm.y)) + bh * zoom;
+        const by = Math.max(ly + 30, topY + bh * 2.6), hw = Math.max(48, (by - ly) * .55 + 10);
+        cone = { lx, ly, by, hw };
+        dctx.globalCompositeOperation = 'destination-out';
+        const cg = dctx.createLinearGradient(0, ly, 0, by);
+        cg.addColorStop(0, 'rgba(0,0,0,.95)'); cg.addColorStop(.7, 'rgba(0,0,0,.85)'); cg.addColorStop(1, 'rgba(0,0,0,0)');
+        dctx.fillStyle = cg;
+        dctx.beginPath(); dctx.moveTo(lx - 6, ly); dctx.lineTo(lx + 6, ly); dctx.lineTo(lx + hw, by); dctx.lineTo(lx - hw, by); dctx.closePath(); dctx.fill();
+        const pool = dctx.createRadialGradient(lx, topY, 0, lx, topY, hw * 1.1);
+        pool.addColorStop(0, 'rgba(0,0,0,.9)'); pool.addColorStop(1, 'rgba(0,0,0,0)');
+        dctx.fillStyle = pool; dctx.fillRect(lx - hw * 1.1, topY - hw * 1.1, hw * 2.2, hw * 2.2);
+        const own = dctx.createRadialGradient(lx, ly - bh * zoom / 2, 0, lx, ly - bh * zoom / 2, gm.w * zoom * .75);
+        own.addColorStop(0, 'rgba(0,0,0,.9)'); own.addColorStop(.7, 'rgba(0,0,0,.6)'); own.addColorStop(1, 'rgba(0,0,0,0)');
+        dctx.fillStyle = own; dctx.fillRect(lx - gm.w, ly - bh * zoom / 2 - gm.w, gm.w * 2, gm.w * 2);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.drawImage(dk, 0, 0, W, H);
+      ctx.translate(shX, shY);
+      if (cone) {
+        const { lx, ly, by, hw } = cone;
+        const wg = ctx.createLinearGradient(0, ly, 0, by);
+        wg.addColorStop(0, 'rgba(255,214,140,' + (.22 * n).toFixed(3) + ')'); wg.addColorStop(1, 'rgba(255,214,140,0)');
+        ctx.fillStyle = wg;
+        ctx.beginPath(); ctx.moveTo(lx - 6, ly); ctx.lineTo(lx + 6, ly); ctx.lineTo(lx + hw, by); ctx.lineTo(lx - hw, by); ctx.closePath(); ctx.fill();
+        const lg = ctx.createRadialGradient(lx, ly, 0, lx, ly, 18);
+        lg.addColorStop(0, 'rgba(255,236,170,' + (.9 * n).toFixed(3) + ')'); lg.addColorStop(1, 'rgba(255,236,170,0)');
+        ctx.fillStyle = lg; ctx.fillRect(lx - 18, ly - 18, 36, 36);
+        ctx.fillStyle = 'rgba(255,246,206,' + n.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(lx, ly + 1, 2.6, 0, 7); ctx.fill();
+      }
+      /* the stars, only in the sky above the lane */
+      const sTop = Math.min(laneY - 26, H * .8);
+      ctx.fillStyle = '#FFFFFF';
+      STARS.forEach(s => {
+        const yy = 8 + s.y * H * .8;
+        if (yy > sTop) return;
+        const tw = .25 + .75 * Math.sin(tNow * .0017 * (.5 + s.v) + s.p) ** 2, z = .7 + s.l * 1.5;
+        ctx.globalAlpha = n * tw * (.45 + .55 * s.l);
+        ctx.fillRect(s.x * W - z / 2, yy - z / 2, z, z);
+        if (s.l > .92) { ctx.globalAlpha *= .6; ctx.fillRect(s.x * W - 4, yy - .4, 8, .8); ctx.fillRect(s.x * W - .4, yy - 4, .8, 8); }
+      });
+      ctx.globalAlpha = 1;
+      const HR = 160 * Math.max(1, mc.s);
+      const hg = ctx.createRadialGradient(mc.x, mc.y, 20, mc.x, mc.y, HR);
+      hg.addColorStop(0, 'rgba(214,226,255,' + (.34 * n).toFixed(3) + ')'); hg.addColorStop(.45, 'rgba(190,206,255,' + (.12 * n).toFixed(3) + ')');
+      hg.addColorStop(1, 'rgba(190,206,255,0)');
+      ctx.fillStyle = hg; ctx.fillRect(mc.x - HR, mc.y - HR, HR * 2, HR * 2);
+      if (shoot) {
+        const q = (tNow - shoot.t0) / 850;
+        if (q >= 1) shoot = null;
+        else {
+          const e = 1 - (1 - q) * (1 - q), hx = shoot.x + shoot.dx * e, hy = shoot.y + shoot.dy * e;
+          const len = Math.hypot(shoot.dx, shoot.dy), ux = shoot.dx / len, uy = shoot.dy / len;
+          const sgr = ctx.createLinearGradient(hx, hy, hx - ux * 90, hy - uy * 90);
+          sgr.addColorStop(0, 'rgba(255,255,255,' + (n * (1 - q)).toFixed(3) + ')'); sgr.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.strokeStyle = sgr; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx - ux * 90, hy - uy * 90); ctx.stroke();
+        }
+      }
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (thunder.flash > .01) { ctx.fillStyle = 'rgba(236,242,255,' + (thunder.flash * (still.matches ? .18 : .7)).toFixed(3) + ')'; ctx.fillRect(0, 0, W, H); }
+  };
+
+  const update = dt => {
+    const now = performance.now(), wx = STAGES[stage].id;
+    if (mover) {
+      /* on snow the block skids: its speed surges and eases */
+      const k = wx === 'snow' ? 1 + .6 * Math.sin(now * .0021 + mover.p1) * Math.sin(now * .0013 + mover.p2) : 1;
+      mover.x += mover.dir * mover.speed * k * dt;
+      if (mover.x + mover.w > W + mover.w * .15) { mover.x = W + mover.w * .15 - mover.w; mover.dir = -1; }
+      if (mover.x < -mover.w * .15) { mover.x = -mover.w * .15; mover.dir = 1; }
+      /* the title's tower drops itself, as the block passes its mark */
+      if (demo && state === 'title' && J.mode === 'stand' && now - mover.born > 420) {
+        const prev = stack[stack.length - 1], d = mover.x + mover.drift - (prev.x + mover.aim);
+        const crossed = mover.lastD !== undefined && Math.sign(d) !== Math.sign(mover.lastD) && Math.abs(d) < mover.speed * dt * 2 + 3;
+        if (Math.abs(d) < 2.5 || crossed) drop();
+        else mover.lastD = d;
+      }
+    }
+    if (demo && demoEnd && now > demoEnd) attract(true);
+    if (wx === 'fog' || wx === 'sun') {
+      if (!gap.next) gap.next = now + 1200;
+      if (now > gap.next) {
+        gap.at = now; gap.till = now + (wx === 'sun' ? 430 : 700);
+        gap.next = now + (wx === 'sun' ? 1300 + Math.random() * 900 : 2300 + Math.random() * 1300);
+      }
+    } else gap.next = 0;
+    /* thunder: a strike every few seconds, which jolts the block in play */
+    if (wx === 'thunder' && (state === 'play' || demo) && mover && now > thunder.next) {
+      thunder.next = now + 2200 + Math.random() * 2200;
+      thunder.flash = 1; thunder.shake = 1; thunder.again = now + 120;
+      thunder.bolt = makeBolt(); thunder.t0 = now;
+      const j = (Math.random() < .5 ? -1 : 1) * (12 + Math.random() * 16) * bh / 34;
+      mover.x = Math.max(-mover.w * .15, Math.min(W - mover.w * .85, mover.x + j));
+      sfx.thunder();
+    }
+    if (thunder.again && now > thunder.again) { thunder.flash = Math.max(thunder.flash, .65); thunder.again = 0; }
+    thunder.flash = Math.max(0, thunder.flash - dt * 3.4);
+    thunder.shake = Math.max(0, thunder.shake - dt * 3);
+    shX = still.matches ? 0 : (Math.random() - .5) * 8 * thunder.shake; shY = still.matches ? 0 : (Math.random() - .5) * 6 * thunder.shake;
+    if (faller) {
+      faller.vy -= 4200 * dt; faller.y += faller.vy * dt;
+      const at = topOf(faller.n);
+      faller.x = faller.x0 + faller.drift * Math.max(0, Math.min(1, (laneOf(faller.n) - faller.y) / lift));
+      if (faller.y <= at) {
+        if (faller.res.miss) lose();
+        else { faller.y = at; land(); }
+      }
+    }
+    debris = debris.filter(d => {
+      d.vy -= 1700 * dt; d.y += d.vy * dt; d.x += d.vx * dt; d.r += d.vr * dt;
+      return sy(d.y) < H + 160 || d.vy > 0;
+    });
+    /* the weather fades between kinds, and clears at the end */
+    const fade = 1 - Math.exp(-dt * 1.8);
+    for (const id in lv) lv[id] += ((state !== 'over' && id === wx ? 1 : 0) - lv[id]) * fade;
+    /* the clouds drift, faster in the wind */
+    const push = lv.wind * (windNow ? windNow.kmh : 0) * 5;
+    PUFFS.forEach(p => { p.x += (7 + p.v * 6 + push * (.8 + p.v * .4)) * dt; });
+    /* the rain splashes on the top of the tower and the ground */
+    const ra = Math.max(lv.rain, lv.thunder);
+    splashes = splashes.filter(s => now - s.t0 < 340);
+    if (ra > .05 && state !== 'over') {
+      splashAcc += dt * 30 * ra;
+      while (splashAcc > 1) {
+        splashAcc--;
+        const tb = stack[stack.length - 1];
+        if (Math.random() < .7) splashes.push({ x: tb.x + Math.random() * tb.w, wy: topOf(stack.length - 1), t0: now });
+        else splashes.push({ x: Math.random() * W, wy: 0, t0: now });
+      }
+    }
+    /* now and then a shooting star, at night */
+    if (lv.night > .5 && !shoot && !still.matches && now > nextShoot) {
+      if (nextShoot) shoot = { x: W * (.45 + Math.random() * .5), y: 20 + Math.random() * H * .2, dx: -(200 + Math.random() * 140), dy: 70 + Math.random() * 60, t0: now };
+      nextShoot = now + 3500 + Math.random() * 4500;
+    }
+    /* the camera keeps the lane a little over a third of the way down (under
+       the title on the title screen), holds still at a fall, and on a fresh
+       climb eases back down */
+    if (state !== 'over') {
+      const want = Math.max(0, laneOf(stack.length) + bh - ground + H * laneAt());
+      const e = still.matches ? 1 : 1 - Math.exp(-dt * (now < camEase ? 2.6 : 6));
+      cam += (want - cam) * e; zoom += (1 - zoom) * e;
+    }
+    /* Jobi */
+    if (J.mode === 'stand') { const f = feet(); J.x += (f.x - J.x) * Math.min(1, dt * 12); J.y = f.y; }
+    else if (J.mode === 'jump') {
+      const p = Math.min(1, (now - J.t0) / 380), e = 1 - (1 - p) * (1 - p);
+      J.x = J.fx + (J.tx - J.fx) * e;
+      J.y = J.fy + (J.ty - J.fy) * p + Math.sin(Math.PI * p) * J.arc;
+      if (p >= 1) { J.mode = 'stand'; J.sq = Math.max(J.sq, .8); }
+    } else if (J.mode === 'drop') {
+      J.vy -= 1900 * dt; J.y += J.vy * dt;
+      const f = feet();
+      J.x += (f.x - J.x) * Math.min(1, dt * 8);
+      if (J.y <= f.y) { J.y = f.y; J.mode = 'stand'; J.sq = 1.2; sfx.land(); }
+    }
+    /* Jobi leans into the wind; at the end, a small sway of dismay */
+    const lean = mover && mover.kmh ? Math.max(-7, Math.min(7, -mover.kmh / 5)) + Math.sin(now * .004) * 1.2 : 0;
+    const sway = state === 'over' && J.mode === 'stand' ? Math.sin(now * .006) * 3 * Math.max(0, 1 - (now - J.t0 - 800) / 2400) : 0;
+    J.rot += ((state === 'over' ? sway : lean) - J.rot) * Math.min(1, dt * 6);
+    J.sq *= Math.exp(-dt * 8);
+  };
+  /* a faint outline round Jobi's silhouette, so his white body reads on
+     the light skies (snow, fog, the glare, the calm) */
+  const OUTLINE = 'drop-shadow(0 0 .8px rgba(20,20,27,.55)) drop-shadow(0 0 .8px rgba(20,20,27,.3))';
+  let lastFilter = '';
+  const placeJobi = () => {
+    const h = jh(), s = J.sq, air = J.mode === 'jump' ? .05 : 0;
+    const kx = (1 + .16 * s - air) * zoom, ky = (1 - .16 * s + air) * zoom;
+    jobi.style.opacity = J.mode === 'gone' ? '0' : ((1 - .42 * lv.fog) * (1 - .72 * glareA)).toFixed(2);
+    jobi.style.transform = 'translate(' + (sx(J.x) - jw / 2 + shX).toFixed(1) + 'px,' + (sy(J.y) - h * .879 + shY).toFixed(1) + 'px) rotate(' +
+                           J.rot.toFixed(1) + 'deg) scale(' + kx.toFixed(3) + ',' + ky.toFixed(3) + ')';
+    /* the weather on Jobi too: lit only by the lamp at night, washed out
+       in the fog, bleached in the glare, dimmed by the storm */
+    let b = 1, c = 1, sat = 1;
+    if (lv.night > .01) {
+      const gm = mover || faller, r1 = Math.max(lift * 1.15, (gm ? gm.w : w0) * .78);
+      const lit = gm && state !== 'over' ? Math.max(0, 1 - Math.abs(lookX - J.x) / r1) : 0;
+      b *= 1 - lv.night * .78 * (1 - lit);
+    }
+    if (lv.fog > .01) { c *= 1 - .25 * lv.fog; b *= 1 + .08 * lv.fog; }
+    if (glareA > .01) { b *= 1 + .75 * glareA; sat *= 1 - .55 * glareA; }
+    if (lv.thunder > .01) b *= 1 - .12 * lv.thunder + .7 * thunder.flash;
+    const f = (Math.abs(b - 1) + Math.abs(c - 1) + Math.abs(sat - 1) > .01
+      ? 'brightness(' + b.toFixed(2) + ') contrast(' + c.toFixed(2) + ') saturate(' + sat.toFixed(2) + ') ' : '') + OUTLINE;
+    if (f !== lastFilter) { jobi.style.filter = f; lastFilter = f; }
+  };
+
+  let loop = 0, lastT = 0, open = false;
+  const frame = t => {
+    const dt = Math.min(.05, (t - lastT) / 1000 || 0);
+    lastT = t;
+    update(dt); draw(); placeJobi();
+    loop = open ? requestAnimationFrame(frame) : 0;
+  };
+
+  /* ---- the panel ---- */
+  let held = 0, back = null;
+  const openPanel = () => {
+    if (open) return;
+    /* on a phone the key is in the menu's sheet: that goes first */
+    const nav = document.querySelector('.hp-nav');
+    if (nav && nav.classList.contains('open')) { const b = nav.querySelector('.hp-burger'); if (b) b.click(); }
+    held = document.scrollingElement.scrollTop;
+    back = document.activeElement;
+    night = body.classList.contains('mascot-moon') && !!document.querySelector('.nightfall.on');
+    paint();
+    panel.hidden = false; scrim.hidden = false;
+    body.classList.add('sg-open');
+    document.scrollingElement.scrollTop = held;
+    open = true;
+    key.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(() => { panel.classList.add('open'); scrim.classList.add('on'); });
+    sizes();
+    wind = readWind() || wind;
+    if (!wind) askWind();
+    /* it opens on the title every time, in calm weather */
+    for (const id in lv) lv[id] = id === 'cloud' ? 1 : 0;
+    thunder.flash = thunder.shake = 0; thunder.bolt = null; shoot = null; splashes = []; gap.next = 0;
+    attract(false);
+    loadJobi();
+    lastT = performance.now();
+    if (!loop) loop = requestAnimationFrame(frame);
+    setTimeout(() => { if (open) { sizes(); play.focus({ preventScroll: true }); } }, 80);
+  };
+  const closePanel = () => {
+    if (!open) return;
+    open = false;
+    key.setAttribute('aria-expanded', 'false');
+    panel.classList.remove('open'); scrim.classList.remove('on');
+    body.classList.remove('sg-open');
+    document.scrollingElement.scrollTop = held;
+    setTimeout(() => { if (!open) { panel.hidden = true; scrim.hidden = true; } }, 520);
+    if (back && back.focus && document.contains(back)) back.focus({ preventScroll: true });
+  };
+  const retry = () => {
+    if (state !== 'title') { resetBtn.classList.remove('spin'); void resetBtn.offsetWidth; resetBtn.classList.add('spin'); }
+    startGame();
+  };
+  key.addEventListener('click', e => { e.stopPropagation(); openPanel(); });
+  key.addEventListener('pointerenter', loadJobi);
+  closeBtn.addEventListener('click', closePanel);
+  resetBtn.addEventListener('click', retry);
+  startBtn.addEventListener('click', startGame);
+  scrim.addEventListener('click', closePanel);
+  addEventListener('popstate', closePanel);
+  addEventListener('resize', () => { if (open) sizes(); });
+  play.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    if (document.activeElement !== play) play.focus({ preventScroll: true });
+    act();
+  });
+  document.addEventListener('keydown', e => {
+    if (!open) return;
+    if (e.key === 'Escape') { e.preventDefault(); closePanel(); return; }
+    if (e.key === 'Tab') {
+      const ring = [play, soundBtn].concat(state === 'title' ? [closeBtn, startBtn]
+        : [resetBtn, closeBtn]);
+      const i = ring.indexOf(document.activeElement);
+      if (i < 0 || (e.shiftKey ? i === 0 : i === ring.length - 1)) {
+        e.preventDefault(); ring[i < 0 ? 0 : e.shiftKey ? ring.length - 1 : 0].focus();
+      } else { e.preventDefault(); ring[i + (e.shiftKey ? -1 : 1)].focus(); }
+      return;
+    }
+    const a = document.activeElement;
+    if ((e.key === 'r' || e.key === 'R') && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); retry(); return; }
+    if ((e.key === ' ' || e.key === 'Enter') && (a === play || a === body || !panel.contains(a))) {
+      e.preventDefault();
+      if (!e.repeat) act();
+    }
+  });
+})();
+</script>
+<script>
 /* ---------- the footer: Bonk-a-Jobi ----------
    Whack-a-mole with the Jobiverse, and one question: how many can you bonk
-   in 30 seconds? Seven molehills (five on a phone) in two staggered rows;
+   in 30 seconds? Seven holes (five on a phone) in two staggered rows;
    the characters peek out of them while it waits, and the first one bonked
    starts the clock. Every bonk is a point. The round gets faster as it
    goes: they come up sooner and stay up for less, more of them at once
    after 10 and after 20 seconds, and the last five tick down in pink.
    Then bonus time: they keep coming, one at a time and quicker with each
    bonk, every bonk still a point, until the first miss (a swing at the
-   grass, or one that gets away). That ends the round and its score is the
-   one kept. After that the molehills stay quiet until Restart. The best
+   page, or one that gets away). That ends the round and its score is the
+   one kept. After that the holes stay quiet until Restart. The best
    score is kept, and passing it mid-round is called out there and then.
    The tile by the name is the real Jobi, popping in and out of it.
    The characters are the Jobi case study's own welcome rigs, rewritten once
@@ -8470,7 +10097,7 @@ updateRail();
    sparkles, stars round the head, a shake, the point, and a note that
    climbs while the bonks keep coming quickly. The sounds are made on the
    spot with Web Audio and have their own key. Nothing loads until the
-   meadow is near, and nothing moves while it is out of sight. */
+   footer is near, and nothing moves while it is out of sight. */
 (() => {
   const foot = document.getElementById('bp');
   if (!foot) return;
@@ -8495,30 +10122,23 @@ updateRail();
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
   };
 
-  /* ---- the molehills ----
-     Drawn in a 300 x 250 box: a dirt mound with a dark opening (lighter on
-     its far wall), the character in a clip that ends at the front lip, the
-     lip drawn over it, and a few tufts, pebbles and flowers for variety. */
+  /* ---- the holes ----
+     Drawn flat in a 300 x 250 box: a pale rim, a darker band under it for
+     its thickness, and a dark opening (lighter on its far wall). The
+     character is in a clip that ends at the front edge of the opening, so
+     going down it disappears into it; its arms are drawn after the rim. */
   const SLOTS = ['b1', 'b2', 'b3', 'f1', 'f2', 'f3', 'f4'];
-  const TUFT = 'M-9 0C-9-6-11-11-14-14C-8-12-5-8-4-4C-4-10-2-16 2-20C1-14 1-8 2-3C4-8 8-11 13-12C9-8 7-4 6 0Z';
-  const tuft = (x, y, s, cls) => '<path class="m-tuft' + (cls ? ' ' + cls : '') + '" d="' + TUFT + '" transform="translate(' + x + ' ' + y + ') scale(' + s + ' ' + Math.abs(s) + ')"/>';
-  const pebble = (x, y, r) => '<ellipse class="m-pebble" cx="' + x + '" cy="' + y + '" rx="' + r + '" ry="' + (r * .62).toFixed(2) + '"/>';
-  const flower = (id, x, y, w) => '<use href="#' + id + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + w + '"/>';
   /* where the rig sits: with its float stilled, this puts the hands on the
      rim either side of the opening */
   const FACE_Y = 3;
-  const DRESS = [
-    tuft(62, 233, 1.05) + tuft(236, 237, -1, 'b') + pebble(100, 224, 3.2) + pebble(204, 227, 2.4),
-    tuft(84, 239, 1.1, 'b') + flower('bp-flower-p', 176, 217, 22) + pebble(214, 229, 3),
-    tuft(54, 226, .95, 'b') + tuft(250, 229, -1.05) + pebble(140, 236, 2.8) + flower('bp-flower-w', 98, 221, 18),
-  ];
   pitEl.innerHTML = SLOTS.map((slot, i) =>
-    '<button class="bp-hole" type="button" data-slot="' + slot + '" aria-label="Molehill ' + (i + 1) + '">' +
+    '<button class="bp-hole" type="button" data-slot="' + slot + '" aria-label="Hole ' + (i + 1) + '">' +
       '<svg viewBox="0 0 300 250" aria-hidden="true" focusable="false">' +
-        '<ellipse class="m-shade" cx="150" cy="211" rx="128" ry="45"/>' +
         '<ellipse class="m-base" cx="150" cy="200" rx="116" ry="42"/>' +
         '<ellipse class="m-top" cx="150" cy="195" rx="108" ry="35"/>' +
         '<ellipse cx="150" cy="196" rx="82" ry="25" fill="url(#bp-pit)"/>' +
+        '<g clip-path="url(#bp-clip)"><g filter="url(#bp-sil)"><g class="m-rise"><g class="m-squash"><image class="m-line-b" x="32" y="' + FACE_Y + '" width="236" height="266"/></g></g></g></g>' +
+        '<g filter="url(#bp-sil)"><g class="m-rise"><g class="m-squash"><image class="m-line-p" x="32" y="' + FACE_Y + '" width="236" height="266"/></g></g></g>' +
         '<g clip-path="url(#bp-clip)">' +
           '<g class="m-rise">' +
             '<g class="m-squash"><image class="m-face" x="32" y="' + FACE_Y + '" width="236" height="266"/></g>' +
@@ -8526,15 +10146,22 @@ updateRail();
           '</g>' +
           '<path d="M232 196A82 25 0 0 1 68 196Z" fill="url(#bp-depth)"/>' +
         '</g>' +
-        '<path class="m-lip" d="M34 200A116 42 0 0 0 266 200L232 196A82 25 0 0 1 68 196Z"/>' +
-        '<path class="m-lip-top" d="M42 195A108 35 0 0 0 258 195L232 196A82 25 0 0 1 68 196Z"/>' +
         '<path class="m-edge" d="M232 196A82 25 0 0 1 68 196"/>' +
         '<g class="m-rise"><g class="m-squash"><image class="m-paws" x="32" y="' + FACE_Y + '" width="236" height="266"/></g></g>' +
-        DRESS[i % DRESS.length] +
       '</svg>' +
     '</button>').join('');
   const holes = [...pitEl.querySelectorAll('.bp-hole')];
-  holes.forEach(h => { h._img = h.querySelector('.m-face'); h._paws = h.querySelector('.m-paws'); });
+  holes.forEach(h => {
+    h._img = h.querySelector('.m-face'); h._paws = h.querySelector('.m-paws');
+    h._lines = [h.querySelector('.m-line-b'), h.querySelector('.m-line-p')];
+  });
+  /* put a character in a hole, or take it out: the body, its arms, and the
+     two silhouettes behind them that draw its outline */
+  const dress = (h, face) => {
+    const els = [h._img, h._lines[0], h._paws, h._lines[1]];
+    const src = face ? [face.idle, face.idle, face.paws, face.paws] : [];
+    els.forEach((el, i) => face ? el.setAttribute('href', src[i]) : el.removeAttribute('href'));
+  };
   const live = () => holes.filter(h => h.offsetWidth > 0);
 
   /* ---- the cast, as images ---- */
@@ -8751,7 +10378,7 @@ updateRail();
     const r = field.getBoundingClientRect();
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   };
-  /* a point on a molehill, fy down its box; s is its size against a 240px one */
+  /* a point on a hole, fy down its box; s is its size against a 240px one */
   const spot = (h, fy) => {
     const r = field.getBoundingClientRect(), b = h.getBoundingClientRect();
     return { x: b.left - r.left + b.width / 2, y: b.top - r.top + b.height * fy, s: b.width / 240 };
@@ -8888,7 +10515,7 @@ updateRail();
     resetBtn.dataset.cursor = 'Restart';
     say(HINT);
     resetBtn.classList.remove('spin', 'poke'); void resetBtn.offsetWidth; resetBtn.classList.add('spin');
-    /* the molehills wake back up */
+    /* the holes wake back up */
     if (wasOver && active) { cancel(popT); popT = later(pop, 300); }
   };
   /* a press on the quiet field after Time points at Restart */
@@ -8898,13 +10525,13 @@ updateRail();
   };
   resetBtn.addEventListener('click', restart);
 
-  /* ---- the molehills at work ---- */
+  /* ---- the holes at work ---- */
   const up = new Set();
   let lastFace = -1;
   /* calm while waiting. In a round it heats up all the way: the gap before
      the next one goes from about 0.8s to 0.24s, a stay from 1.15s to 0.5s,
      and from two up at once to three after 10 seconds and four after 20
-     (three at most on a phone's five molehills). In bonus time it is one at
+     (three at most on a phone's five holes). In bonus time it is one at
      a time, each a little quicker than the last */
   const pace = () => {
     if (state === 'bonus') return { gap: 240 + Math.random() * 220, stay: Math.max(430, 820 - 30 * extra), max: 1 };
@@ -8920,7 +10547,7 @@ updateRail();
     later(() => {
       h.classList.remove('hit');
       delete h.dataset.rest;
-      if (!up.has(h)) { h._img.removeAttribute('href'); h._paws.removeAttribute('href'); }
+      if (!up.has(h)) dress(h, null);
     }, 340);
   };
   let popT = null;
@@ -8937,8 +10564,7 @@ updateRail();
     do { f = Math.floor(Math.random() * faces.length); } while (f === lastFace && faces.length > 1);
     lastFace = f;
     h._face = faces[f];
-    h._img.setAttribute('href', h._face.idle);
-    h._paws.setAttribute('href', h._face.paws);
+    dress(h, h._face);
     h.classList.add('up');
     up.add(h);
     /* in bonus time, one that gets away is a miss (those already up when
@@ -9000,7 +10626,7 @@ updateRail();
   };
   const whiff = e => {
     const p = pointAt(e);
-    puff(p.x, p.y, 'grass');
+    puff(p.x, p.y, 'miss');
     sfx.whiff();
     quick = 0;
   };
@@ -9017,7 +10643,7 @@ updateRail();
     if (state === 'bonus') finish();
     else if (state === 'over') poke();
   });
-  /* the keyboard: Tab to a molehill, Enter or Space */
+  /* the keyboard: Tab to a hole, Enter or Space */
   holes.forEach(h => h.addEventListener('click', e => { if (e.detail === 0) bop(h, null); }));
 
   /* the mallet, only over the field */
@@ -9039,7 +10665,7 @@ updateRail();
       clockOff();
       holes.forEach(h => {
         h.classList.remove('up', 'hit'); delete h.dataset.rest;
-        h._img.removeAttribute('href'); h._paws.removeAttribute('href');
+        dress(h, null);
       });
       up.clear();
     }
