@@ -1582,6 +1582,17 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
     #home .hp-card video, #home .hp-card .shot > img { transition: transform .9s var(--ease-out); }
     #home .hp-card:hover video, #home .hp-card:focus-visible video { filter: none; transform: scale(1.018); }
     #home .hp-card:focus-visible { outline-offset: 6px; border-radius: 0; }
+    /* a project with no study yet: it plays, but does not lean in or point,
+       and a chip on the footage says why it does not open */
+    #home .hp-card.is-soon { cursor: default; }
+    #home .hp-card.is-soon .shot { position: relative; }
+    #home .hp-card.is-soon:hover video { transform: none; }
+    #home .hp-soon {
+      position: absolute; top: 14px; left: 14px; z-index: 1;
+      padding: 6px 9px 5px; background: #14141B; color: #FFFFFF;
+      font-family: var(--hp-mono); font-size: 11px; line-height: 1.2;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
 
     /* one row: the line about the project, and its name and status opposite */
     #home .hp-cap {
@@ -1666,6 +1677,7 @@ body.wx-snow .hello-wrap .eyes-happy, body.wx-wind .hello-wrap .eyes-happy { opa
     #home .hp-card .hp-title { display: none; }
     #home .hp-cap { padding-top: 14px; gap: 4px; }
     #home .hp-cap-line { font-size: 16px; }
+    #home .hp-soon { top: 10px; left: 10px; padding: 5px 7px 4px; font-size: 9.5px; }
   }
 
   /* ---------- Shared inner layout ---------- */
@@ -6794,6 +6806,12 @@ const projects = [
     /* the advert, the same file the case study's hero plays, so a visitor
        who opens the study does not fetch the footage twice */
     video: '/assets/videos/jobi-ad.mp4' },
+  /* Ribbon has no case study yet, so it is shown, not opened: second, so it
+     sits in the first row beside the newest study instead of under the
+     fold, while the first card anyone reaches still opens. */
+  { title: 'Ribbon', desc: 'Every race medal you\u2019ve earned, kept in 3D.',
+    meta: 'Founder \u00b7 Shipping 2027', when: '2027 \u00b7 Shipping', soon: true,
+    video: '/assets/videos/ribbon-trailer.mp4' },
   { title: 'Pactto', desc: 'Collaboration that doesn\u2019t end when the call does.',
     meta: 'Product design intern \u00b7 Shipped 2026', when: '2026 \u00b7 Shipped', page: 'pactto',
     mark: '/assets/case-pactto/pactto-wordmark-night.svg',
@@ -6818,10 +6836,11 @@ document.getElementById('hp-strip').innerHTML = projects.map(pr => {
   /* a card is a button only when there is a case study behind it. No
      aria-label: the words are on the card now, and they are the name. */
   const tag = pr.page ? 'button' : 'div';
-  return `<${tag} class="hp-card${pr.video ? '' : ' is-placeholder'}"${
-    pr.page ? ` data-page="${pr.page}"` : ''}>
+  return `<${tag} class="hp-card${pr.video ? '' : ' is-placeholder'}${pr.soon ? ' is-soon' : ''}"${
+    pr.page ? ` data-page="${pr.page}"` : ''}${pr.soon ? ' data-cursor="Coming soon"' : ''}>
     <span class="shot">${
-      pr.video ? `<video preload="none" src="${pr.video}" muted loop playsinline></video>` : ''}</span>
+      pr.video ? `<video preload="none" src="${pr.video}" muted loop playsinline></video>` : ''}${
+      pr.soon ? '<span class="hp-soon">Coming soon</span>' : ''}</span>
     <span class="hp-text">
       <span class="hp-title"><span class="hp-label">${pr.title}${
         pr.when ? `<span class="hp-when"> &mdash; ${pr.when}</span>` : ''}</span></span>
@@ -6832,7 +6851,7 @@ document.getElementById('hp-strip').innerHTML = projects.map(pr => {
           : `<span class="hp-mark hp-mark-type" aria-label="${pr.title}">${pr.title}</span>`}
         <span class="hp-desc">${pr.desc}</span>
         <span class="hp-meta-line">${pr.meta}</span>
-        <span class="hp-cta">View case study <span aria-hidden="true">&rarr;</span></span>
+        <span class="hp-cta">${pr.soon ? 'Coming soon' : 'View case study <span aria-hidden="true">&rarr;</span>'}</span>
       </span>
     </span>
   </${tag}>`;
